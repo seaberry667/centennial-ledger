@@ -1840,7 +1840,7 @@ ${body}
         </ul>
       </nav>
       <div class="footer-col">
-        <h3>Social</h3>
+        <h3>Stay Connected</h3>
         <ul>
           <li><a href="https://www.facebook.com/profile.php?id=61595978079628" target="_blank" rel="noopener">Facebook</a></li>
           <li><a href="https://www.instagram.com/centennialledger" target="_blank" rel="noopener">Instagram</a></li>
