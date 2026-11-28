@@ -1694,7 +1694,7 @@ table.admin-table{border-collapse:collapse;width:100%;margin:.5rem 0 1.4rem}
 .btn-subscribe{font-family:var(--font-bar);font-weight:800;font-size:12.5px;letter-spacing:.1em;line-height:1.25;padding:.31rem .6rem .17rem calc(.6rem + .1em)}
 `;
 
-function layout({ title, description, path, ogType = 'website', ogImage = '', articleMeta = null, jsonLd = [], activeNav = '', body }) {
+function layout({ title, description, path, ogType = 'website', ogImage = '', ogTitle = '', ogDescription = '', articleMeta = null, jsonLd = [], activeNav = '', body }) {
   const canonical = absUrl(path);
   const articleTags = articleMeta
     ? '<meta property="article:published_time" content="' + esc(articleMeta.published) + '">\n' +
@@ -1782,12 +1782,12 @@ function layout({ title, description, path, ogType = 'website', ogImage = '', ar
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="${esc(ogType)}">
 <meta property="og:site_name" content="${SITE_NAME}">
-<meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(description)}">
+<meta property="og:title" content="${esc(ogTitle || title)}">
+<meta property="og:description" content="${esc(ogDescription || description)}">
 <meta property="og:url" content="${esc(canonical)}">
 ${articleTags}${ogImage ? '<meta property="og:image" content="' + esc(ogImage) + '">\n' : ''}<meta name="twitter:card" content="summary_large_image">
-${ogImage ? '<meta name="twitter:image" content="' + esc(ogImage) + '">\n' : ''}<meta name="twitter:title" content="${esc(title)}">
-<meta name="twitter:description" content="${esc(description)}">
+${ogImage ? '<meta name="twitter:image" content="' + esc(ogImage) + '">\n' : ''}<meta name="twitter:title" content="${esc(ogTitle || title)}">
+<meta name="twitter:description" content="${esc(ogDescription || description)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600;1,8..60,700&display=swap" rel="stylesheet">
@@ -3149,14 +3149,33 @@ function briefPage(page, newer, older) {
   // Bottom leaderboard with the standard .final-ad spacing
   // (owner directive, 2026-11-21: every page gets one).
   body += '<div class="final-ad">' + leaderboardAdSlot() + '</div>';
+  /* SEO/social metadata (owner instructions, 2026-11-28): a page
+   * record may carry its own optimized seoTitle / seoDescription,
+   * written for search and served VERBATIM — never run through
+   * fitTitle / fitDescription, which would trim or pad them. The
+   * social title defaults to the editorial episode headline (more
+   * compelling for sharing than the search title); ogTitle /
+   * ogDescription on the record override it. The page's
+   * illustration is the social sharing image. Pages without seo
+   * fields keep the previous auto-built title and description. */
   return layout({
-    title: fitTitle('Colorado Daily News Brief: ' + page.episodeTitle, 70),
-    description: fitDescription(
-      page.intro ||
-        'Short versions of the stories from the ' +
-          page.episodeTitle +
-          ' episode of the Colorado Daily News Brief, each with its sources.'
-    ),
+    title: page.seoTitle
+      ? page.seoTitle
+      : fitTitle('Colorado Daily News Brief: ' + page.episodeTitle, 70),
+    description: page.seoDescription
+      ? page.seoDescription
+      : fitDescription(
+          page.intro ||
+            'Short versions of the stories from the ' +
+              page.episodeTitle +
+              ' episode of the Colorado Daily News Brief, each with its sources.'
+        ),
+    ogTitle: page.ogTitle || (page.seoTitle ? page.episodeTitle : ''),
+    ogDescription: page.ogDescription || '',
+    ogImage:
+      page.illustration && page.illustration.src
+        ? absUrl(page.illustration.src)
+        : '',
     path: '/podcast/' + page.date,
     jsonLd,
     body,
