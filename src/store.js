@@ -3155,6 +3155,14 @@ function normalizeBriefPage(raw) {
     aroundColorado,
     format,
     illustration,
+    /* SEO / social metadata (owner instructions, 2026-11-28):
+     * hand-optimized per-page title tag, meta description and
+     * Open Graph overrides, carried through ingest so briefPage()
+     * can serve them verbatim. Empty when a page has none. */
+    seoTitle: String(raw.seoTitle || '').trim(),
+    seoDescription: String(raw.seoDescription || '').trim(),
+    ogTitle: String(raw.ogTitle || '').trim(),
+    ogDescription: String(raw.ogDescription || '').trim(),
   };
 }
 
