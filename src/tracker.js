@@ -956,9 +956,9 @@ function renderTrackerPage(h) {
     timeline +
     sectionHead('The Bill', 'What These Cases Are Costing Taxpayers', esc) +
     billSection +
+    sectionHead('The Cases', 'The Cases in Chronological Order', esc) +
     '<figure class="trk-dugout"><img src="/images/dugout-despair.webp" alt="Editorial cartoon: Colorado\'s cases as a baseball dugout of dejected players — Romer, Secular Coalition, Masterpiece, 303 Creative, Trump, Patterson, Bella Health, NetChoice, Chiles, St. Mary\'s and Kelly Loving sit with heads in hands, while Baca, the state\'s lone win, raises a triumphant fist.">' +
     '<figcaption>The state\'s dugout: eleven heads in hands — and one fist in the air. Baca (2020) is Colorado\'s lone win on the board.</figcaption></figure>' +
-    sectionHead('The Cases', 'The Cases in Chronological Order', esc) +
     '<p class="trk-lede">The following cases have not all produced final Supreme Court decisions. Some involve permanent injunctions, some preliminary injunctions, and others ongoing litigation.</p>' +
     caseStack +
     sectionHead('Also on the Record', 'Related Colorado Court Cases', esc) +
