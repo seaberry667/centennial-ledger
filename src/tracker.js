@@ -707,30 +707,31 @@ function renderTrackerPage(h) {
   const { esc, layout, leaderboardAdSlot, featureDivider, absUrl, fitTitle, fitDescription } = h;
   const paras = (arr) => groupParas(arr).map((p) => '<p>' + esc(p) + '</p>').join('');
 
-  /* At a Glance band (owner redesign, 2026-11-27): the dashboard
-     strip from the owner's mockup — a label block plus the five
-     headline numbers for the whole tracker — over the Supreme
-     Court record bar. All figures are the tracker's own data. */
+  /* The Scoreboard (owner redesign, 2026-11-29): the old At a
+     Glance band restyled as a hand-operated green baseball
+     scoreboard — cream painted lettering on Fenway green, the
+     headline numbers hung in dark number slots, and the Supreme
+     Court record kept as a line score underneath. All figures
+     are the tracker's own data. */
   const scoreboard =
-    '<section class="trk-board" aria-label="At a glance: Colorado\'s major federal cases">' +
-    '<div class="trk-glance">' +
-    '<div class="trk-glance-label"><span class="trk-glance-kicker">At a Glance</span>' +
-    '<span class="trk-glance-title">Colorado\'s Major Federal Cases</span></div>' +
-    '<div class="trk-stat"><span class="trk-stat-num" data-count="12">12</span><span class="trk-stat-label">Total cases tracked</span></div>' +
-    '<div class="trk-stat"><span class="trk-stat-num trk-num-loss" data-count="9">9</span><span class="trk-stat-label">Decided against Colorado</span></div>' +
-    '<div class="trk-stat"><span class="trk-stat-num" data-count="1">1</span><span class="trk-stat-label">Colorado victory (Baca, 2020)</span></div>' +
-    '<div class="trk-stat"><span class="trk-stat-num trk-num-pending" data-count="2">2</span><span class="trk-stat-label">Pending cases</span></div>' +
-    '<div class="trk-stat trk-stat-cost"><span class="trk-stat-num trk-num-cost" data-count="7.82" data-decimals="2" data-prefix="$" data-suffix="M+">$7.82M+</span><span class="trk-stat-label">Documented taxpayer cost in fee settlements</span></div>' +
+    '<section class="trk-board" aria-label="The scoreboard: Colorado\'s major federal cases">' +
+    '<div class="trk-sb-head">' +
+    '<div class="trk-sb-title">The Scoreboard</div>' +
+    '<div class="trk-sb-sub">Colorado\'s Major Federal Cases</div>' +
     '</div>' +
-    '<div class="trk-rb-label">The Supreme Court record — seven cases, 1996–2026</div>' +
-    '<div class="trk-recordbar" role="img" aria-label="The Supreme Court record: 5 decided against Colorado, 1 Colorado victory, 1 awaiting a decision">' +
-    '<span class="trk-rb-seg trk-rb-loss" data-w="71.4" style="width:71.4%"></span>' +
-    '<span class="trk-rb-seg trk-rb-win" data-w="14.3" style="width:14.3%"></span>' +
-    '<span class="trk-rb-seg trk-rb-pending" data-w="14.3" style="width:14.3%"></span></div>' +
-    '<div class="trk-rb-legend">' +
-    '<span><i class="trk-legend-dot trk-legend-loss"></i>5 decided against Colorado</span>' +
-    '<span><i class="trk-legend-dot trk-legend-win"></i>1 Colorado victory</span>' +
-    '<span><i class="trk-legend-dot trk-legend-pending"></i>1 awaiting a decision</span>' +
+    '<div class="trk-sb-cols">' +
+    '<div class="trk-sb-col"><span class="trk-sb-label">Cases Tracked</span><span class="trk-sb-slot"><span class="trk-stat-num" data-count="12">12</span></span></div>' +
+    '<div class="trk-sb-col"><span class="trk-sb-label">Against Colorado</span><span class="trk-sb-slot"><span class="trk-stat-num" data-count="9">9</span></span></div>' +
+    '<div class="trk-sb-col"><span class="trk-sb-label">Colorado Won</span><span class="trk-sb-slot"><span class="trk-stat-num" data-count="1">1</span></span><span class="trk-sb-note">Baca, 2020</span></div>' +
+    '<div class="trk-sb-col"><span class="trk-sb-label">Pending</span><span class="trk-sb-slot"><span class="trk-stat-num" data-count="2">2</span></span></div>' +
+    '<div class="trk-sb-col trk-sb-col-cost"><span class="trk-sb-label">Taxpayer Cost</span><span class="trk-sb-slot"><span class="trk-stat-num" data-count="7.82" data-decimals="2" data-prefix="$" data-suffix="M+">$7.82M+</span></span><span class="trk-sb-note">Documented cost in fee settlements</span></div>' +
+    '</div>' +
+    '<div class="trk-sb-line">' +
+    '<span class="trk-sb-line-label">U.S. Supreme Court</span>' +
+    '<span class="trk-sb-cell"><span class="trk-sb-cell-label">Against</span><span class="trk-sb-cell-slot">5</span></span>' +
+    '<span class="trk-sb-cell"><span class="trk-sb-cell-label">Won</span><span class="trk-sb-cell-slot">1</span></span>' +
+    '<span class="trk-sb-cell"><span class="trk-sb-cell-label">Awaiting</span><span class="trk-sb-cell-slot">1</span></span>' +
+    '<span class="trk-sb-line-note">Seven cases · 1996–2026</span>' +
     '</div></section>';
 
   /* Horizontal case timeline (owner redesign, 2026-11-27): every

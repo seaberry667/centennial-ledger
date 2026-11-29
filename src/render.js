@@ -1297,6 +1297,26 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none}
 .trk-glance .trk-stat{border-left:1px solid rgba(244,238,223,.18);padding:.15rem .85rem}
 .trk-rb-label{font:600 .72rem 'Archivo',sans-serif;letter-spacing:.15em;text-transform:uppercase;color:rgba(244,238,223,.72);margin:1.05rem 0 .45rem}
 @media (max-width:900px){.trk-glance{grid-template-columns:1fr 1fr;row-gap:.9rem}.trk-glance-label{grid-column:1/-1}.trk-glance .trk-stat{border-left:none;padding:.1rem .5rem .1rem 0}}
+/* The Scoreboard (owner redesign, 2026-11-29): the tracker board restyled as a hand-operated green baseball scoreboard — Fenway green panels, cream painted lettering, numbers hung in dark inset slots, Supreme Court record as a line score. */
+.trk-board{background:linear-gradient(180deg,#437350 0%,#386040 45%,#2e5134 100%);border:5px solid #21402a;box-shadow:inset 0 0 0 2px rgba(246,240,220,.55),inset 0 2px 0 rgba(255,255,255,.16),0 10px 28px rgba(20,40,26,.28);color:#f6f0dc}
+.trk-sb-head{text-align:center;border-bottom:3px solid rgba(246,240,220,.85);padding-bottom:.85rem;margin-bottom:1.1rem}
+.trk-sb-title{font:800 1.9rem 'Archivo',sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#f6f0dc;text-indent:.34em}
+.trk-sb-sub{font:700 .8rem 'Archivo',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:rgba(246,240,220,.85);margin-top:.45rem;text-indent:.3em}
+.trk-sb-cols{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1.5fr}
+.trk-sb-col{display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:.2rem .7rem;border-left:2px solid rgba(246,240,220,.4)}
+.trk-sb-col:first-child{border-left:none}
+.trk-sb-label{font:700 .74rem 'Archivo',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#f6f0dc;text-align:center}
+.trk-sb-slot{display:flex;align-items:center;justify-content:center;background:#1d3323;border:1px solid rgba(246,240,220,.35);box-shadow:inset 0 3px 8px rgba(0,0,0,.6),inset 0 -1px 0 rgba(246,240,220,.12);padding:.35rem .8rem;min-width:4.6rem}
+.trk-sb-slot .trk-stat-num{font-family:'Archivo',sans-serif;font-size:2.3rem;font-weight:800;line-height:1.05;color:#f6f0dc;font-variant-numeric:tabular-nums}
+.trk-sb-col-cost .trk-sb-slot{min-width:9.5rem}
+.trk-sb-note{font:600 .68rem 'Archivo',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:rgba(246,240,220,.78);text-align:center}
+.trk-sb-line{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;border-top:3px solid rgba(246,240,220,.85);margin-top:1.15rem;padding-top:.95rem}
+.trk-sb-line-label{font:800 1.02rem 'Archivo',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#f6f0dc}
+.trk-sb-cell{display:flex;align-items:center;gap:.55rem}
+.trk-sb-cell-label{font:700 .72rem 'Archivo',sans-serif;letter-spacing:.15em;text-transform:uppercase;color:rgba(246,240,220,.88)}
+.trk-sb-cell-slot{display:inline-flex;align-items:center;justify-content:center;background:#1d3323;border:1px solid rgba(246,240,220,.35);box-shadow:inset 0 3px 8px rgba(0,0,0,.6);font:800 1.45rem 'Archivo',sans-serif;color:#f6f0dc;padding:.12rem .55rem;min-width:2.6rem;font-variant-numeric:tabular-nums}
+.trk-sb-line-note{margin-left:auto;font:600 .72rem 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(246,240,220,.78)}
+@media (max-width:900px){.trk-sb-cols{grid-template-columns:1fr 1fr;row-gap:1rem}.trk-sb-col{border-left:none}.trk-sb-col-cost{grid-column:1/-1}.trk-sb-title{font-size:1.4rem;letter-spacing:.24em;text-indent:.24em}.trk-sb-line-note{margin-left:0}}
 .trk-tl-scroll{overflow-x:auto;padding:.2rem .1rem .9rem;scrollbar-width:thin}
 .trk-tl-h{display:grid;grid-template-columns:repeat(12,1fr);min-width:940px;position:relative}
 .trk-tl-h::before{content:'';position:absolute;left:4.2%;right:4.2%;top:34px;height:2px;background:#c9bfa5}
