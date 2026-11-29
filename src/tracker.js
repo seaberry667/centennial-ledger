@@ -961,8 +961,8 @@ function renderTrackerPage(h) {
     '<figcaption>The state\'s dugout: eleven heads in hands — and one fist in the air. Baca (2020) is Colorado\'s lone win on the board. AI illustration.</figcaption></figure>' +
     '<p class="trk-lede">The following cases have not all produced final Supreme Court decisions. Some involve permanent injunctions, some preliminary injunctions, and others ongoing litigation.</p>' +
     caseStack +
-    '<figure class="trk-dugout"><img src="/images/coach-challenge.webp" alt="Editorial cartoon: a Colorado coach argues nose to nose with an umpire holding the U.S. Constitution, insisting, Well, we passed a law saying that doesn\'t count! The scoreboard behind them reads CO 0, FED 9.">' +
-    '<figcaption>&ldquo;Well, we passed a law saying that doesn\'t count!&rdquo; — Colorado\'s whole defense, argued nose to nose with the Constitution itself. AI illustration.</figcaption></figure>' +
+    '<figure class="trk-dugout"><img src="/images/constitutional-limits.webp" alt="Editorial cartoon: a State of Colorado pitcher throws pitch after pitch wide of a strike zone labeled Constitutional Limits, while the umpire shrugs and says, It\'s been in the same place since 1789.">' +
+    '<figcaption>Pitch after pitch wide of the Constitutional Limits — a strike zone that hasn\'t moved since 1789. AI illustration.</figcaption></figure>' +
     sectionHead('Also on the Record', 'Related Colorado Court Cases', esc) +
     '<p class="trk-lede">These cases involve important constitutional or civil-rights questions, but they are separated from the main federal tracker because they were decided in Colorado state courts or did not result in a federal ruling on the constitutional merits.</p>' +
     RELATED_CASES.map(
@@ -983,8 +983,8 @@ function renderTrackerPage(h) {
         '<p class="trk-theme-cases">' + esc(t.cases) + '</p>' + paras(t.paras) + '</section>'
     ).join('') +
     '</div>' +
-    '<figure class="trk-dugout"><img src="/images/constitutional-limits.webp" alt="Editorial cartoon: a State of Colorado pitcher throws pitch after pitch wide of a strike zone labeled Constitutional Limits, while the umpire shrugs and says, It\'s been in the same place since 1789.">' +
-    '<figcaption>Pitch after pitch wide of the Constitutional Limits — a strike zone that hasn\'t moved since 1789. AI illustration.</figcaption></figure>' +
+    '<figure class="trk-dugout"><img src="/images/coach-challenge.webp" alt="Editorial cartoon: a Colorado coach argues nose to nose with an umpire holding the U.S. Constitution, insisting, Well, we passed a law saying that doesn\'t count! The scoreboard behind them reads CO 0, FED 9.">' +
+    '<figcaption>&ldquo;Well, we passed a law saying that doesn\'t count!&rdquo; — Colorado\'s whole defense, argued nose to nose with the Constitution itself. AI illustration.</figcaption></figure>' +
     sectionHead('The Stakes', "Why Colorado's Litigation Record Deserves Public Scrutiny", esc) +
     '<div class="trk-prose">' + paras(SCRUTINY) + '</div>' +
     '<blockquote class="trk-quote">The Constitution is supposed to limit government power. Colorado taxpayers shouldn\'t have to pay millions every time the state needs reminding.</blockquote>' +
