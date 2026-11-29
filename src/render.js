@@ -536,14 +536,19 @@ function paginatedCardGrid(cards, leadCell) {
   if (cards.length > 8) chunks.push(cards.slice(8, 24));
   if (cards.length > 24) chunks.push(cards.slice(24, 40));
   return chunks
-    .map(
-      (chunk, idx) =>
+    .map((chunk, idx) => {
+      const cells = chunk.map((a) => articleCard(a, { kicker: false }));
+      // A lead cell fills grid spaces after the first two cards of
+      // the top row (owner order, 2026-11-29: top two spaces on the
+      // right) — appended at the end when the row runs short.
+      if (idx === 0 && leadCell) cells.splice(Math.min(2, cells.length), 0, leadCell);
+      return (
         (idx ? '<div class="grid-ad">' + leaderboardAdSlot() + '</div>' : '') +
         '<div class="grid grid-4col">' +
-        (idx === 0 && leadCell ? leadCell : '') +
-        chunk.map((a) => articleCard(a, { kicker: false })).join('') +
+        cells.join('') +
         '</div>'
-    )
+      );
+    })
     .join('');
 }
 
@@ -3593,8 +3598,8 @@ function sectionPage({ section, articles, page: rawPage }) {
       ? featureDivider() + featureStory(pg.featured, { heading: 'h2' }) + featureDivider()
       : '') +
     // Politics carries the Scoreboard promo inside the grid,
-    // filling the first two spaces of the top row (owner order,
-    // 2026-11-29) — page 1 only.
+    // filling the top two spaces on the right of the top row
+    // (owner order, 2026-11-29) — page 1 only.
     paginatedCardGrid(
       pg.grid,
       section === 'politics' && pg.page === 1 ? tracker.scoreboardPromoCard() : ''
