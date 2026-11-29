@@ -988,6 +988,8 @@ function renderTrackerPage(h) {
         '<p class="trk-theme-cases">' + esc(t.cases) + '</p>' + paras(t.paras) + '</section>'
     ).join('') +
     '</div>' +
+    '<figure class="trk-dugout"><img src="/images/mandatory-ninth-inning.webp" alt="Editorial cartoon: Colorado taxpayers watch from the stands, one holding a long legal-fees bill, as the Colorado Attorney General swings and misses; the scoreboard reads Colorado vs. Supreme Court — Federal Courts 9, Colorado 1.">' +
+    '<figcaption>The taxpayers in the stands cannot leave — attendance is mandatory, and the legal fees keep coming. AI illustration.</figcaption></figure>' +
     sectionHead('The Stakes', "Why Colorado's Litigation Record Deserves Public Scrutiny", esc) +
     '<div class="trk-prose">' + paras(SCRUTINY) + '</div>' +
     '<blockquote class="trk-quote">The Constitution is supposed to limit government power. Colorado taxpayers shouldn\'t have to pay millions every time the state needs reminding.</blockquote>' +
@@ -1119,6 +1121,11 @@ const TRACKER_IMAGES = [
     src: '/images/taxpayer-questions-ag.webp',
     title: 'The taxpayer questions the Attorney General',
     caption: 'The Colorado taxpayer demands an accounting from the Attorney General\'s office, the legal bills stacked high on the desk. AI illustration.',
+  },
+  {
+    src: '/images/mandatory-ninth-inning.webp',
+    title: 'Mandatory attendance — the taxpayers in the stands',
+    caption: 'The taxpayers in the stands cannot leave — attendance is mandatory, and the legal fees keep coming. AI illustration.',
   },
 ];
 
