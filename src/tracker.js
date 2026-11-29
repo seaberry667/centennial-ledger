@@ -961,6 +961,8 @@ function renderTrackerPage(h) {
     '<figcaption>The state\'s dugout: eleven heads in hands — and one fist in the air. Baca (2020) is Colorado\'s lone win on the board.</figcaption></figure>' +
     '<p class="trk-lede">The following cases have not all produced final Supreme Court decisions. Some involve permanent injunctions, some preliminary injunctions, and others ongoing litigation.</p>' +
     caseStack +
+    '<figure class="trk-dugout"><img src="/images/constitutional-limits.webp" alt="Editorial cartoon: a State of Colorado pitcher throws pitch after pitch wide of a strike zone labeled Constitutional Limits, while the umpire shrugs and says, It\'s been in the same place since 1789.">' +
+    '<figcaption>The strike zone hasn\'t moved. &ldquo;It\'s been in the same place since 1789.&rdquo;</figcaption></figure>' +
     sectionHead('Also on the Record', 'Related Colorado Court Cases', esc) +
     '<p class="trk-lede">These cases involve important constitutional or civil-rights questions, but they are separated from the main federal tracker because they were decided in Colorado state courts or did not result in a federal ruling on the constitutional merits.</p>' +
     RELATED_CASES.map(
