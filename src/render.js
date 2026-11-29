@@ -1172,12 +1172,12 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none}
 .trk-chip-pending{background:#F5EDD9;color:#7A5E22;border-color:#DCC794}
 .trk-chip-mixed{background:#F9E8E9;color:#7E161C;border-color:#E3B7BA}
 .trk-note{background:var(--color-ivory);border-left:3px solid var(--color-gold);padding:.9rem 1.1rem;margin:1.2rem 0;font-size:.95rem;line-height:1.55}
-.trk-promo{display:block;background:var(--color-navy);color:var(--color-ivory);padding:1.1rem 1.3rem;margin:1.2rem 0 .4rem;text-decoration:none;border-left:4px solid var(--color-gold)}
+.trk-promo{display:block;background:linear-gradient(180deg,#437350 0%,#386040 45%,#2e5134 100%);color:#f6f0dc;padding:1.1rem 1.3rem;margin:1.2rem 0 .4rem;text-decoration:none;border:4px solid #21402a;box-shadow:inset 0 0 0 2px rgba(246,240,220,.55)}
 .trk-promo:hover{text-decoration:none}
-.trk-promo-kicker{font-family:var(--font-ui);font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--color-gold)}
-.trk-promo-title{font-family:var(--font-headline);font-size:1.35rem;font-weight:800;line-height:1.2;margin:.3rem 0}
-.trk-promo-line{font-size:.95rem;line-height:1.5;color:rgba(248,244,235,.88)}
-.trk-promo-cta{font-family:var(--font-ui);font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;margin-top:.5rem;display:inline-block}
+.trk-promo-kicker{font-family:var(--font-ui);font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(246,240,220,.85)}
+.trk-promo-title{font-family:var(--font-headline);font-size:1.35rem;font-weight:800;line-height:1.2;margin:.3rem 0;color:#f6f0dc}
+.trk-promo-line{font-size:.95rem;line-height:1.5;color:rgba(246,240,220,.88)}
+.trk-promo-cta{font-family:var(--font-ui);font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#f6f0dc;margin-top:.5rem;display:inline-block}
 .trk-lede{font-size:1.02rem;line-height:1.6;color:#333;margin:.4rem 0 1rem}
 .trk-card{position:relative;border:1px solid var(--color-border);border-top:3px solid var(--color-gold);background:#fff;padding:1.3rem 1.5rem 1.1rem;margin:1.3rem 0;box-shadow:0 1px 3px rgba(16,36,56,.06)}
 .trk-card-loss,.trk-card-mixed{border-top-color:var(--color-red)}
