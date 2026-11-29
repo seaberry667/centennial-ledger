@@ -808,8 +808,9 @@ function renderTrackerPage(h) {
 
   const TAKEAWAYS = [
     'Nine of the twelve cases in this tracker have gone against Colorado. The state\'s only Supreme Court victory is Baca, its 2020 presidential electors case.',
-    'Most of the fights are First Amendment fights — religious liberty and compelled speech run from Masterpiece Cakeshop through 303 Creative and Chiles to the pending St. Mary case.',
+    'Read the pattern for what it is: a state government using its power to squash citizens\' constitutional rights — speech, religion, conscience — whenever those rights stand in the way of the politics in charge. Again and again, the courts have had to remind Colorado that the Constitution outranks the Capitol.',
     'The documented settlements alone top $7.82 million, and they count only what Colorado paid the other side\'s lawyers — not the state\'s own legal bills.',
+    'The Ledger is after the rest of the bill. We have filed requests under the Colorado Open Records Act with the Attorney General\'s office for the state\'s own financial records — attorney hours, outside-counsel invoices, and settlement payments — and we will publish the full numbers when the state answers.',
     'Two cases are still live — St. Mary at the Supreme Court and the HB25-1312 challenges — so the record, and the bill, are still growing.',
   ];
   /* CORA panel (owner order, 2026-11-27: make the Ledger's records
