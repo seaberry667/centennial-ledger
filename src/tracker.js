@@ -1076,7 +1076,6 @@ function scoreboardPromoCard() {
     '<span class="promo-sb-slot">' + n + '</span></div>';
   return (
     '<a class="promo-sb" href="' + TRACKER_PATH + '" aria-label="The Scoreboard: Colorado Federal Lawsuit Tracker">' +
-    '<div class="promo-sb-kicker">Perennial Guide · Colorado Legal Watch</div>' +
     '<div class="promo-sb-title">The Scoreboard</div>' +
     '<div class="promo-sb-sub">Colorado&rsquo;s Major Federal Cases</div>' +
     '<div class="promo-sb-cols">' +

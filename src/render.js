@@ -530,8 +530,8 @@ function paginateListing(items, rawPage) {
  * leaderboard is the caller's .final-ad. Shorter grids simply
  * omit the breaks they never reach.
  */
-function paginatedCardGrid(cards) {
-  if (!cards.length) return '';
+function paginatedCardGrid(cards, leadCell) {
+  if (!cards.length && !leadCell) return '';
   const chunks = [cards.slice(0, 8)];
   if (cards.length > 8) chunks.push(cards.slice(8, 24));
   if (cards.length > 24) chunks.push(cards.slice(24, 40));
@@ -540,6 +540,7 @@ function paginatedCardGrid(cards) {
       (chunk, idx) =>
         (idx ? '<div class="grid-ad">' + leaderboardAdSlot() + '</div>' : '') +
         '<div class="grid grid-4col">' +
+        (idx === 0 && leadCell ? leadCell : '') +
         chunk.map((a) => articleCard(a, { kicker: false })).join('') +
         '</div>'
     )
@@ -1349,6 +1350,8 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none}
 .promo-sb-line{text-align:center;font-size:.9rem;line-height:1.5;color:rgba(246,240,220,.92);margin:.8rem 0 0;padding:0 .5rem}
 .promo-sb-cta{margin:.8rem auto 0;width:fit-content;background:#1d3323;border:1px solid rgba(246,240,220,.5);box-shadow:inset 0 3px 8px rgba(0,0,0,.6);padding:.45rem .9rem;font:800 .72rem 'Archivo',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#f6f0dc}
 @media (max-width:900px){.promo-sb-cols{grid-template-columns:1fr 1fr;row-gap:.8rem}.promo-sb-col{border-left:none}.promo-sb-col-cost{grid-column:1/-1}.promo-sb-title{font-size:1.15rem;letter-spacing:.2em;text-indent:.2em}}
+/* In the Politics grid the promo fills the first two spaces of the top row. */
+.grid-4col .promo-sb{grid-column:span 2;margin:0;max-width:none;height:100%}
 .trk-tl-scroll{overflow-x:auto;padding:.2rem .1rem .9rem;scrollbar-width:thin}
 .trk-tl-h{display:grid;grid-template-columns:repeat(12,1fr);min-width:940px;position:relative}
 .trk-tl-h::before{content:'';position:absolute;left:4.2%;right:4.2%;top:34px;height:2px;background:#c9bfa5}
@@ -3589,10 +3592,13 @@ function sectionPage({ section, articles, page: rawPage }) {
     (pg.featured
       ? featureDivider() + featureStory(pg.featured, { heading: 'h2' }) + featureDivider()
       : '') +
-    // Politics carries the Scoreboard promo between the featured
-    // article and the grid (owner order, 2026-11-29) — page 1 only.
-    (section === 'politics' && pg.page === 1 ? tracker.scoreboardPromoCard() : '') +
-    paginatedCardGrid(pg.grid) +
+    // Politics carries the Scoreboard promo inside the grid,
+    // filling the first two spaces of the top row (owner order,
+    // 2026-11-29) — page 1 only.
+    paginatedCardGrid(
+      pg.grid,
+      section === 'politics' && pg.page === 1 ? tracker.scoreboardPromoCard() : ''
+    ) +
     (pg.page === 1 && satireItems.length
       ? featureDivider() +
         '<h2 class="section-subhead">Satire &amp; Editorial Cartoons</h2>' +
