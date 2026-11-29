@@ -1082,7 +1082,7 @@ function scoreboardPromoCard() {
     col('Cases Tracked', total) + col('Colorado Lost', lost) + col('Colorado Won', won) + col('Pending', pending) +
     col('Taxpayer Cost', '$7.82M+', 'promo-sb-col-cost') +
     '</div>' +
-    '<p class="promo-sb-line">Every major federal challenge to Colorado&rsquo;s laws in one place: how far the state has pushed its authority, where the courts have drawn the line, and what taxpayers are paying for the fight.</p>' +
+    '<p class="promo-sb-line">Every major federal challenge to Colorado&rsquo;s laws: how far the state pushes its authority, where courts draw the line, and what it costs taxpayers.</p>' +
     '<div class="promo-sb-cta">Read the Federal Lawsuit Tracker &rarr;</div>' +
     '</a>'
   );
