@@ -1296,6 +1296,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none}
 .trk-dugout{margin:1rem 0 .4rem}
 .trk-dugout img{display:block;width:100%;height:auto}
 .trk-dugout figcaption{font-style:italic;font-size:.8125rem;line-height:1.4;color:#444;text-align:center;padding:.45rem .3rem .15rem}
+@media (min-width:768px){.trk-dugout.trk-coach{width:75%;margin:1rem auto .4rem}}
 @media (max-width:760px){.trk-hero-court{float:none;width:100%;margin:0 0 1rem}}
 .trk-updated{display:inline-block;background:#f6ecd9;border:1px solid #ddd3bd;padding:.34rem .75rem;font:600 .76rem/1.35 'Archivo',sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#5c5546}
 @media (max-width:760px){.trk-hero-head{flex-direction:column;gap:14px}.trk-hero-img{max-width:250px;flex-basis:auto}}
