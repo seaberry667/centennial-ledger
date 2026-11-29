@@ -3425,13 +3425,13 @@ function homePage({ lead, second, third, gridFeatures, latest, railGroups, lates
       '<div class="home-layout"><div class="home-features">' + features + '</div>' +
       '<aside class="home-rail" aria-label="Sidebar">' +
       podcastBox(podcast, briefDates) +
+      // Tracker scoreboard box at the head of the rail groups,
+      // above Politics (owner order, 2026-11-29).
+      tracker.scoreboardRailBox() +
       (groups.length
         ? '<section class="rail-latest" aria-label="Latest stories by section">' +
           groups.map(railSectionGroup).join('') + '</section>'
         : '') +
-      // Tracker scoreboard box directly above Sports
-      // (owner order, 2026-11-29).
-      tracker.scoreboardRailBox() +
       // Sports score strip directly under the last rail group
       // (Education & Health) — owner order, 2026-11-23.
       sportsRailBox(sportsLines) +
