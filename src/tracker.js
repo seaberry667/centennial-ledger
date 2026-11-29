@@ -1060,4 +1060,33 @@ function scoreboardRailBox() {
   );
 }
 
-module.exports = { renderTrackerPage, scoreboardRailBox, TRACKER_PATH };
+/* Politics listing promo (owner order, 2026-11-29): the pinned
+   tracker card at the top of /section/politics, styled as the
+   Scoreboard itself — the full five-column board with slotted
+   numbers and a call to action — so it reads as the scorecard
+   and invites the click. Counts computed from STATUS_ROWS, same
+   as the rail box. */
+function scoreboardPromoCard() {
+  const total = STATUS_ROWS.length;
+  const lost = STATUS_ROWS.filter((r) => r[3] === 'loss' || r[3] === 'mixed').length;
+  const won = STATUS_ROWS.filter((r) => r[3] === 'win').length;
+  const pending = STATUS_ROWS.filter((r) => r[3] === 'pending').length;
+  const col = (label, n, cls) =>
+    '<div class="promo-sb-col' + (cls ? ' ' + cls : '') + '"><span class="promo-sb-label">' + label + '</span>' +
+    '<span class="promo-sb-slot">' + n + '</span></div>';
+  return (
+    '<a class="promo-sb" href="' + TRACKER_PATH + '" aria-label="The Scoreboard: Colorado Federal Lawsuit Tracker">' +
+    '<div class="promo-sb-kicker">Perennial Guide · Colorado Legal Watch</div>' +
+    '<div class="promo-sb-title">The Scoreboard</div>' +
+    '<div class="promo-sb-sub">Colorado&rsquo;s Major Federal Cases</div>' +
+    '<div class="promo-sb-cols">' +
+    col('Cases Tracked', total) + col('Colorado Lost', lost) + col('Colorado Won', won) + col('Pending', pending) +
+    col('Taxpayer Cost', '$7.82M+', 'promo-sb-col-cost') +
+    '</div>' +
+    '<p class="promo-sb-line">Every major federal case against Colorado&rsquo;s laws in one place: what the state tried to do, what the courts decided, and what it is costing taxpayers.</p>' +
+    '<div class="promo-sb-cta">Read the Federal Lawsuit Tracker &rarr;</div>' +
+    '</a>'
+  );
+}
+
+module.exports = { renderTrackerPage, scoreboardRailBox, scoreboardPromoCard, TRACKER_PATH };

@@ -1334,6 +1334,21 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none}
 .rail-sb-cost{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid rgba(246,240,220,.7);margin-top:.75rem;padding-top:.6rem;font:700 .68rem 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f6f0dc}
 .rail-sb-cost strong{font-size:1.02rem;letter-spacing:.04em}
 .rail-sb-more{margin-top:.55rem;text-align:center;font:700 .66rem 'Archivo',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(246,240,220,.88)}
+/* Politics listing promo as the Scoreboard itself (owner order, 2026-11-29). */
+.promo-sb{display:block;text-decoration:none;background:linear-gradient(180deg,#437350 0%,#386040 45%,#2e5134 100%);border:5px solid #21402a;box-shadow:inset 0 0 0 2px rgba(246,240,220,.55),0 6px 18px rgba(20,40,26,.22);color:#f6f0dc;padding:1.35rem 1.5rem 1.3rem;margin:1.2rem 0 .4rem;transition:transform .15s ease,box-shadow .15s ease}
+.promo-sb:hover{text-decoration:none;transform:translateY(-2px);box-shadow:inset 0 0 0 2px rgba(246,240,220,.55),0 12px 26px rgba(20,40,26,.32)}
+.promo-sb-kicker{font:700 .7rem 'Archivo',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:rgba(246,240,220,.85);text-align:center}
+.promo-sb-title{font:800 1.9rem 'Archivo',sans-serif;letter-spacing:.3em;text-transform:uppercase;text-align:center;color:#f6f0dc;text-indent:.3em;margin-top:.35rem;line-height:1.1}
+.promo-sb-sub{font:700 .78rem 'Archivo',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:rgba(246,240,220,.9);text-align:center;margin-top:.4rem;text-indent:.26em}
+.promo-sb-cols{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1.5fr;border-top:3px solid rgba(246,240,220,.85);margin-top:1.1rem;padding-top:1rem}
+.promo-sb-col{display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:.2rem .7rem;border-left:2px solid rgba(246,240,220,.4)}
+.promo-sb-col:first-child{border-left:none}
+.promo-sb-label{font:700 .74rem 'Archivo',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#f6f0dc;text-align:center}
+.promo-sb-slot{display:flex;align-items:center;justify-content:center;background:#1d3323;border:1px solid rgba(246,240,220,.35);box-shadow:inset 0 3px 8px rgba(0,0,0,.6),inset 0 -1px 0 rgba(246,240,220,.12);padding:.35rem .8rem;min-width:4.6rem;font:800 2.1rem 'Archivo',sans-serif;line-height:1.05;color:#f6f0dc;font-variant-numeric:tabular-nums}
+.promo-sb-col-cost .promo-sb-slot{min-width:9rem}
+.promo-sb-line{text-align:center;font-size:.98rem;line-height:1.55;color:rgba(246,240,220,.92);margin:1.05rem auto 0;max-width:56ch}
+.promo-sb-cta{margin:1rem auto 0;width:fit-content;background:#1d3323;border:1px solid rgba(246,240,220,.5);box-shadow:inset 0 3px 8px rgba(0,0,0,.6);padding:.55rem 1.1rem;font:800 .82rem 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f6f0dc}
+@media (max-width:900px){.promo-sb-cols{grid-template-columns:1fr 1fr;row-gap:1rem}.promo-sb-col{border-left:none}.promo-sb-col-cost{grid-column:1/-1}.promo-sb-title{font-size:1.45rem;letter-spacing:.22em;text-indent:.22em}}
 .trk-tl-scroll{overflow-x:auto;padding:.2rem .1rem .9rem;scrollbar-width:thin}
 .trk-tl-h{display:grid;grid-template-columns:repeat(12,1fr);min-width:940px;position:relative}
 .trk-tl-h::before{content:'';position:absolute;left:4.2%;right:4.2%;top:34px;height:2px;background:#c9bfa5}
@@ -3610,11 +3625,7 @@ function sectionPage({ section, articles, page: rawPage }) {
     // as a pinned promo above the story listing (owner order,
     // 2026-11-23) — page 1 of the listing only.
     (section === 'politics' && pg.page === 1
-      ? '<a class="trk-promo" href="/politics/federal-lawsuit-tracker">' +
-        '<span class="trk-promo-kicker">Perennial Guide</span>' +
-        '<span class="trk-promo-title" style="display:block">Colorado vs. the Constitution: Federal Lawsuit Tracker</span>' +
-        '<span class="trk-promo-line" style="display:block">Every major federal case against Colorado\'s laws in one place: what the state tried to do, what the courts decided, and the $7.82 million taxpayers have paid in fee settlements.</span>' +
-        '<span class="trk-promo-cta">Read the tracker &rarr;</span></a>'
+      ? tracker.scoreboardPromoCard()
       : '') +
     (articles.length
       ? listing
