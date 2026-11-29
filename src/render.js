@@ -1346,7 +1346,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none}
 .promo-sb-label{font:700 .62rem 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f6f0dc;text-align:center}
 .promo-sb-slot{display:flex;align-items:center;justify-content:center;background:#1d3323;border:1px solid rgba(246,240,220,.35);box-shadow:inset 0 3px 8px rgba(0,0,0,.6),inset 0 -1px 0 rgba(246,240,220,.12);padding:.25rem .55rem;min-width:3.4rem;font:800 1.45rem 'Archivo',sans-serif;line-height:1.05;color:#f6f0dc;font-variant-numeric:tabular-nums}
 .promo-sb-col-cost .promo-sb-slot{min-width:6.8rem}
-.promo-sb-line{text-align:center;font-size:.9rem;line-height:1.5;color:rgba(246,240,220,.92);margin:.8rem auto 0;max-width:56ch}
+.promo-sb-line{text-align:center;font-size:.9rem;line-height:1.5;color:rgba(246,240,220,.92);margin:.8rem 0 0;padding:0 .5rem}
 .promo-sb-cta{margin:.8rem auto 0;width:fit-content;background:#1d3323;border:1px solid rgba(246,240,220,.5);box-shadow:inset 0 3px 8px rgba(0,0,0,.6);padding:.45rem .9rem;font:800 .72rem 'Archivo',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#f6f0dc}
 @media (max-width:900px){.promo-sb-cols{grid-template-columns:1fr 1fr;row-gap:.8rem}.promo-sb-col{border-left:none}.promo-sb-col-cost{grid-column:1/-1}.promo-sb-title{font-size:1.15rem;letter-spacing:.2em;text-indent:.2em}}
 .trk-tl-scroll{overflow-x:auto;padding:.2rem .1rem .9rem;scrollbar-width:thin}
