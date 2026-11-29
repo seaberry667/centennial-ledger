@@ -1088,4 +1088,30 @@ function scoreboardPromoCard() {
   );
 }
 
-module.exports = { renderTrackerPage, scoreboardRailBox, scoreboardPromoCard, TRACKER_PATH };
+/* The tracker page's images, for the image sitemap (owner rule,
+   2026-11-29: every image added to the site goes into the image
+   sitemap in the same change — new tracker art gets a line here). */
+const TRACKER_IMAGES = [
+  {
+    src: '/images/strike-nine.webp',
+    title: 'Strike Nine! — Colorado rung up at home plate',
+    caption: '"Strike Nine!" — the federal courts ring up the State of Colorado at home plate. AI illustration.',
+  },
+  {
+    src: '/images/dugout-despair.webp',
+    title: "The state's dugout — eleven heads in hands, one fist in the air",
+    caption: "The state's dugout: eleven heads in hands — and one fist in the air. Baca (2020) is Colorado's lone win on the board. AI illustration.",
+  },
+  {
+    src: '/images/constitutional-limits.webp',
+    title: 'Constitutional Limits — a strike zone that has not moved since 1789',
+    caption: "Pitch after pitch wide of the Constitutional Limits — a strike zone that hasn't moved since 1789. AI illustration.",
+  },
+  {
+    src: '/images/coach-challenge.webp',
+    title: 'Colorado argues the call with the Constitution',
+    caption: '"Well, we passed a law saying that doesn\'t count!" — Colorado\'s whole defense, argued nose to nose with the Constitution itself. AI illustration.',
+  },
+];
+
+module.exports = { renderTrackerPage, scoreboardRailBox, scoreboardPromoCard, TRACKER_PATH, TRACKER_IMAGES };

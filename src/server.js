@@ -16,6 +16,7 @@ const newsletter = require('./newsletter');
 const mailer = require('./mailer');
 const { startWeatherUpdates } = require('./weather');
 const podcastFeed = require('./podcast');
+const tracker = require('./tracker');
 const scores = require('./scores');
 
 const app = express();
@@ -1236,7 +1237,16 @@ app.get('/sitemap.xml', async (req, res) => {
       priority: '0.7',
     })),
     { loc: base + '/explained', changefreq: 'weekly', priority: '0.8' },
-    { loc: base + '/politics/federal-lawsuit-tracker', changefreq: 'weekly', priority: '0.8' },
+    {
+      loc: base + '/politics/federal-lawsuit-tracker',
+      changefreq: 'weekly',
+      priority: '0.8',
+      images: tracker.TRACKER_IMAGES.map((im) => ({
+        loc: base + im.src,
+        title: im.title,
+        caption: im.caption,
+      })),
+    },
     { loc: base + '/podcast', changefreq: 'daily', priority: '0.6' },
     ...briefPages.map((p) => ({
       loc: base + '/podcast/' + p.date,
