@@ -949,7 +949,7 @@ function renderTrackerPage(h) {
     '<p class="dek trk-dek">A running record of major federal lawsuits involving Colorado, from landmark Supreme Court cases to active challenges, with case status, key issues and what they are costing taxpayers.</p>' +
     '<div class="trk-prose">' +
     '<figure class="trk-hero trk-hero-court"><img src="/images/strike-nine.webp" alt="Editorial cartoon: an umpire labeled SCOTUS &amp; Federal Courts calls Strike Nine! as a batter labeled State of Colorado strikes out at home plate.">' +
-    '<figcaption>&ldquo;Strike Nine!&rdquo; — the federal courts ring up the State of Colorado at home plate.</figcaption></figure>' +
+    '<figcaption>&ldquo;Strike Nine!&rdquo; — the federal courts ring up the State of Colorado at home plate. AI illustration.</figcaption></figure>' +
     paras(INTRO) + '</div>' +
     sectionHead('The Record', 'Case Timeline', esc) +
     '<p class="trk-lede">Key federal lawsuits involving Colorado, in chronological order. Pick a case on the line to jump to its card, or filter the record.</p>' +
@@ -958,11 +958,11 @@ function renderTrackerPage(h) {
     billSection +
     sectionHead('The Cases', 'The Cases in Chronological Order', esc) +
     '<figure class="trk-dugout"><img src="/images/dugout-despair.webp" alt="Editorial cartoon: Colorado\'s cases as a baseball dugout of dejected players — Romer, Secular Coalition, Masterpiece, 303 Creative, Trump, Patterson, Bella Health, NetChoice, Chiles, St. Mary\'s and Kelly Loving sit with heads in hands, while Baca, the state\'s lone win, raises a triumphant fist.">' +
-    '<figcaption>The state\'s dugout: eleven heads in hands — and one fist in the air. Baca (2020) is Colorado\'s lone win on the board.</figcaption></figure>' +
+    '<figcaption>The state\'s dugout: eleven heads in hands — and one fist in the air. Baca (2020) is Colorado\'s lone win on the board. AI illustration.</figcaption></figure>' +
     '<p class="trk-lede">The following cases have not all produced final Supreme Court decisions. Some involve permanent injunctions, some preliminary injunctions, and others ongoing litigation.</p>' +
     caseStack +
     '<figure class="trk-dugout"><img src="/images/constitutional-limits.webp" alt="Editorial cartoon: a State of Colorado pitcher throws pitch after pitch wide of a strike zone labeled Constitutional Limits, while the umpire shrugs and says, It\'s been in the same place since 1789.">' +
-    '<figcaption>The strike zone hasn\'t moved. &ldquo;It\'s been in the same place since 1789.&rdquo;</figcaption></figure>' +
+    '<figcaption>Pitch after pitch wide of the Constitutional Limits — a strike zone that hasn\'t moved since 1789. AI illustration.</figcaption></figure>' +
     sectionHead('Also on the Record', 'Related Colorado Court Cases', esc) +
     '<p class="trk-lede">These cases involve important constitutional or civil-rights questions, but they are separated from the main federal tracker because they were decided in Colorado state courts or did not result in a federal ruling on the constitutional merits.</p>' +
     RELATED_CASES.map(
