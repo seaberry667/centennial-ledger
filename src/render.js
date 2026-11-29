@@ -1312,7 +1312,9 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none}
 .trk-sb-title{font:800 1.9rem 'Archivo',sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#f6f0dc;text-indent:.34em}
 .trk-sb-sub{font:700 .8rem 'Archivo',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:rgba(246,240,220,.85);margin-top:.45rem;text-indent:.3em}
 .trk-sb-cols{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1.5fr}
-.trk-sb-col{display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:.2rem .7rem;border-left:2px solid rgba(246,240,220,.4)}
+.trk-sb-col{display:grid;grid-template-rows:1fr auto auto;justify-items:center;gap:.5rem;padding:.2rem .7rem;border-left:2px solid rgba(246,240,220,.4)}
+.trk-sb-label{align-self:end}
+.trk-sb-note{align-self:start}
 .trk-sb-col:first-child{border-left:none}
 .trk-sb-label{font:700 .74rem 'Archivo',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#f6f0dc;text-align:center}
 .trk-sb-slot{display:flex;align-items:center;justify-content:center;background:#1d3323;border:1px solid rgba(246,240,220,.35);box-shadow:inset 0 3px 8px rgba(0,0,0,.6),inset 0 -1px 0 rgba(246,240,220,.12);padding:.35rem .8rem;min-width:4.6rem}
@@ -1347,7 +1349,8 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none}
 .promo-sb-title{font:800 1.3rem 'Archivo',sans-serif;letter-spacing:.24em;text-transform:uppercase;text-align:center;color:#f6f0dc;text-indent:.24em;margin-top:.3rem;line-height:1.1}
 .promo-sb-sub{font:700 .66rem 'Archivo',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:rgba(246,240,220,.9);text-align:center;margin-top:.35rem;text-indent:.22em}
 .promo-sb-cols{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1.5fr;border-top:2px solid rgba(246,240,220,.85);margin-top:.8rem;padding-top:.7rem}
-.promo-sb-col{display:flex;flex-direction:column;align-items:center;gap:.4rem;padding:.15rem .5rem;border-left:2px solid rgba(246,240,220,.4)}
+.promo-sb-col{display:grid;grid-template-rows:1fr auto;justify-items:center;gap:.4rem;padding:.15rem .5rem;border-left:2px solid rgba(246,240,220,.4)}
+.promo-sb-label{align-self:end}
 .promo-sb-col:first-child{border-left:none}
 .promo-sb-label{font:700 .62rem 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f6f0dc;text-align:center}
 .promo-sb-slot{display:flex;align-items:center;justify-content:center;background:#1d3323;border:1px solid rgba(246,240,220,.35);box-shadow:inset 0 3px 8px rgba(0,0,0,.6),inset 0 -1px 0 rgba(246,240,220,.12);padding:.25rem .55rem;min-width:3.4rem;font:800 1.45rem 'Archivo',sans-serif;line-height:1.05;color:#f6f0dc;font-variant-numeric:tabular-nums}

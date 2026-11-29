@@ -717,7 +717,7 @@ function renderTrackerPage(h) {
     '<section class="trk-board" aria-label="The scoreboard: Colorado\'s major federal cases">' +
     '<div class="trk-sb-head">' +
     '<div class="trk-sb-title">The Scoreboard</div>' +
-    '<div class="trk-sb-sub">Colorado\'s Major Federal Cases</div>' +
+    '<div class="trk-sb-sub">Colorado\'s Win-Loss Record in Federal Court</div>' +
     '</div>' +
     '<div class="trk-sb-cols">' +
     '<div class="trk-sb-col"><span class="trk-sb-label">Cases Tracked</span><span class="trk-sb-slot"><span class="trk-stat-num" data-count="12">12</span></span></div>' +
@@ -1077,7 +1077,7 @@ function scoreboardPromoCard() {
   return (
     '<a class="promo-sb" href="' + TRACKER_PATH + '" aria-label="The Scoreboard: Colorado Federal Lawsuit Tracker">' +
     '<div class="promo-sb-title">The Scoreboard</div>' +
-    '<div class="promo-sb-sub">Colorado&rsquo;s Major Federal Cases</div>' +
+    '<div class="promo-sb-sub">Colorado&rsquo;s Win-Loss Record in Federal Court</div>' +
     '<div class="promo-sb-cols">' +
     col('Cases Tracked', total) + col('Colorado Lost', lost) + col('Colorado Won', won) + col('Pending', pending) +
     col('Taxpayer Cost', '$7.82M+', 'promo-sb-col-cost') +
