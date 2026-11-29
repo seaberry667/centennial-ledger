@@ -1419,6 +1419,7 @@ button,input[type="submit"],.btn-read,.btn-save,.btn-share,.btn-signup,.btn-subs
 .trk-quote{color:#2e5134;border-top-color:#386040;border-bottom-color:#386040}
 .trk-sources a{color:#2e5134}
 .trk-chip-win{background:#e9f0e4;color:#2e5134;border-color:#b9c6a8}
+.trk-chip{font-size:.95rem;font-weight:700;padding:.38rem .7rem}
 
 /* Homepage feature grid (owner directive, 2026-11-21): eight more
    feature stories as compact cards, two wide and four long, inside
