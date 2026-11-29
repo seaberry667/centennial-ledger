@@ -804,7 +804,7 @@ function renderTrackerPage(h) {
         '<div class="trk-chart-amt">' + esc(r[2]) + '</div></div>'
       );
     }).join('') +
-    '<div class="trk-chart-total"><span>Combined documented obligations</span><strong>More than $7,820,000</strong></div></div>';
+    '<div class="trk-chart-total"><span>Combined documented obligations</span><strong>More than $7,820,000 so far</strong></div></div>';
 
   const TAKEAWAYS = [
     'Nine of the twelve cases in this tracker have gone against Colorado. The state\'s only Supreme Court victory is Baca, its 2020 presidential electors case.',
