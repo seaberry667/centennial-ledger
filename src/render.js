@@ -1317,6 +1317,20 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none}
 .trk-sb-cell-slot{display:inline-flex;align-items:center;justify-content:center;background:#1d3323;border:1px solid rgba(246,240,220,.35);box-shadow:inset 0 3px 8px rgba(0,0,0,.6);font:800 1.45rem 'Archivo',sans-serif;color:#f6f0dc;padding:.12rem .55rem;min-width:2.6rem;font-variant-numeric:tabular-nums}
 .trk-sb-line-note{margin-left:auto;font:600 .72rem 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(246,240,220,.78)}
 @media (max-width:900px){.trk-sb-cols{grid-template-columns:1fr 1fr;row-gap:1rem}.trk-sb-col{border-left:none}.trk-sb-col-cost{grid-column:1/-1}.trk-sb-title{font-size:1.4rem;letter-spacing:.24em;text-indent:.24em}.trk-sb-line-note{margin-left:0}}
+/* Homepage rail scoreboard (owner order, 2026-11-29): miniature of the tracker board, newsletter-box sized, above Sports in the home rail. */
+.rail-sb{margin:0 0 1.2rem}
+.rail-sb-board{display:block;text-decoration:none;background:linear-gradient(180deg,#437350 0%,#386040 45%,#2e5134 100%);border:4px solid #21402a;box-shadow:inset 0 0 0 2px rgba(246,240,220,.55),0 6px 18px rgba(20,40,26,.22);color:#f6f0dc;padding:.95rem 1rem 1rem}
+.rail-sb-board:hover{text-decoration:none}
+.rail-sb-title{font:800 1.12rem 'Archivo',sans-serif;letter-spacing:.26em;text-transform:uppercase;text-align:center;color:#f6f0dc;text-indent:.26em}
+.rail-sb-sub{font:700 .64rem 'Archivo',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:rgba(246,240,220,.85);text-align:center;margin-top:.32rem;text-indent:.24em}
+.rail-sb-cols{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid rgba(246,240,220,.7);margin-top:.8rem;padding-top:.7rem}
+.rail-sb-col{display:flex;flex-direction:column;align-items:center;gap:.35rem;border-left:1px solid rgba(246,240,220,.4);padding:0 .15rem}
+.rail-sb-col:first-child{border-left:none}
+.rail-sb-label{font:700 .6rem 'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#f6f0dc}
+.rail-sb-slot{display:inline-flex;align-items:center;justify-content:center;background:#1d3323;border:1px solid rgba(246,240,220,.35);box-shadow:inset 0 3px 8px rgba(0,0,0,.6);font:800 1.28rem 'Archivo',sans-serif;color:#f6f0dc;padding:.14rem .3rem;min-width:2.7rem;font-variant-numeric:tabular-nums}
+.rail-sb-cost{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid rgba(246,240,220,.7);margin-top:.75rem;padding-top:.6rem;font:700 .68rem 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f6f0dc}
+.rail-sb-cost strong{font-size:1.02rem;letter-spacing:.04em}
+.rail-sb-more{margin-top:.55rem;text-align:center;font:700 .66rem 'Archivo',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(246,240,220,.88)}
 .trk-tl-scroll{overflow-x:auto;padding:.2rem .1rem .9rem;scrollbar-width:thin}
 .trk-tl-h{display:grid;grid-template-columns:repeat(12,1fr);min-width:940px;position:relative}
 .trk-tl-h::before{content:'';position:absolute;left:4.2%;right:4.2%;top:34px;height:2px;background:#c9bfa5}
@@ -3415,6 +3429,9 @@ function homePage({ lead, second, third, gridFeatures, latest, railGroups, lates
         ? '<section class="rail-latest" aria-label="Latest stories by section">' +
           groups.map(railSectionGroup).join('') + '</section>'
         : '') +
+      // Tracker scoreboard box directly above Sports
+      // (owner order, 2026-11-29).
+      tracker.scoreboardRailBox() +
       // Sports score strip directly under the last rail group
       // (Education & Health) — owner order, 2026-11-23.
       sportsRailBox(sportsLines) +

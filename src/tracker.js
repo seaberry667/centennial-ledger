@@ -721,14 +721,14 @@ function renderTrackerPage(h) {
     '</div>' +
     '<div class="trk-sb-cols">' +
     '<div class="trk-sb-col"><span class="trk-sb-label">Cases Tracked</span><span class="trk-sb-slot"><span class="trk-stat-num" data-count="12">12</span></span></div>' +
-    '<div class="trk-sb-col"><span class="trk-sb-label">Against Colorado</span><span class="trk-sb-slot"><span class="trk-stat-num" data-count="9">9</span></span></div>' +
+    '<div class="trk-sb-col"><span class="trk-sb-label">Colorado Lost</span><span class="trk-sb-slot"><span class="trk-stat-num" data-count="9">9</span></span></div>' +
     '<div class="trk-sb-col"><span class="trk-sb-label">Colorado Won</span><span class="trk-sb-slot"><span class="trk-stat-num" data-count="1">1</span></span><span class="trk-sb-note">Baca, 2020</span></div>' +
     '<div class="trk-sb-col"><span class="trk-sb-label">Pending</span><span class="trk-sb-slot"><span class="trk-stat-num" data-count="2">2</span></span></div>' +
     '<div class="trk-sb-col trk-sb-col-cost"><span class="trk-sb-label">Taxpayer Cost</span><span class="trk-sb-slot"><span class="trk-stat-num" data-count="7.82" data-decimals="2" data-prefix="$" data-suffix="M+">$7.82M+</span></span><span class="trk-sb-note">Documented cost in fee settlements</span></div>' +
     '</div>' +
     '<div class="trk-sb-line">' +
     '<span class="trk-sb-line-label">U.S. Supreme Court</span>' +
-    '<span class="trk-sb-cell"><span class="trk-sb-cell-label">Against</span><span class="trk-sb-cell-slot">5</span></span>' +
+    '<span class="trk-sb-cell"><span class="trk-sb-cell-label">Lost</span><span class="trk-sb-cell-slot">5</span></span>' +
     '<span class="trk-sb-cell"><span class="trk-sb-cell-label">Won</span><span class="trk-sb-cell-slot">1</span></span>' +
     '<span class="trk-sb-cell"><span class="trk-sb-cell-label">Awaiting</span><span class="trk-sb-cell-slot">1</span></span>' +
     '<span class="trk-sb-line-note">Seven cases · 1996–2026</span>' +
@@ -1025,4 +1025,33 @@ function renderTrackerPage(h) {
 }
 
 
-module.exports = { renderTrackerPage, TRACKER_PATH };
+/* Homepage rail box (owner order, 2026-11-29): a miniature of
+   the tracker's green scoreboard for the homepage right column,
+   sized like the newsletter box. Counts are computed from
+   STATUS_ROWS so the box can never drift from the tracker page
+   (mixed rulings count as Colorado losses, per the owner's
+   standing rule); the taxpayer-cost figure is the tracker's
+   documented total. The whole board links to the tracker. */
+function scoreboardRailBox() {
+  const total = STATUS_ROWS.length;
+  const lost = STATUS_ROWS.filter((r) => r[3] === 'loss' || r[3] === 'mixed').length;
+  const won = STATUS_ROWS.filter((r) => r[3] === 'win').length;
+  const pending = STATUS_ROWS.filter((r) => r[3] === 'pending').length;
+  const col = (label, n) =>
+    '<div class="rail-sb-col"><span class="rail-sb-label">' + label + '</span>' +
+    '<span class="rail-sb-slot">' + n + '</span></div>';
+  return (
+    '<section class="rail-sb" aria-label="The Scoreboard: Colorado federal lawsuit tracker">' +
+    '<a class="rail-sb-board" href="' + TRACKER_PATH + '">' +
+    '<div class="rail-sb-title">The Scoreboard</div>' +
+    '<div class="rail-sb-sub">Colorado in Federal Court</div>' +
+    '<div class="rail-sb-cols">' +
+    col('Tracked', total) + col('Lost', lost) + col('Won', won) + col('Pending', pending) +
+    '</div>' +
+    '<div class="rail-sb-cost"><span>Taxpayer Cost</span><strong>$7.82M+</strong></div>' +
+    '<div class="rail-sb-more">Federal Lawsuit Tracker →</div>' +
+    '</a></section>'
+  );
+}
+
+module.exports = { renderTrackerPage, scoreboardRailBox, TRACKER_PATH };
