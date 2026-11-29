@@ -3589,6 +3589,9 @@ function sectionPage({ section, articles, page: rawPage }) {
     (pg.featured
       ? featureDivider() + featureStory(pg.featured, { heading: 'h2' }) + featureDivider()
       : '') +
+    // Politics carries the Scoreboard promo between the featured
+    // article and the grid (owner order, 2026-11-29) — page 1 only.
+    (section === 'politics' && pg.page === 1 ? tracker.scoreboardPromoCard() : '') +
     paginatedCardGrid(pg.grid) +
     (pg.page === 1 && satireItems.length
       ? featureDivider() +
@@ -3621,12 +3624,6 @@ function sectionPage({ section, articles, page: rawPage }) {
     leaderboardAdSlot() +
     '<h1 class="headline" style="font-size:2.4rem">' + esc(h1) + '</h1>' +
     sectionIntro(section) +
-    // Politics carries the perennial Federal Lawsuit Tracker guide
-    // as a pinned promo above the story listing (owner order,
-    // 2026-11-23) — page 1 of the listing only.
-    (section === 'politics' && pg.page === 1
-      ? tracker.scoreboardPromoCard()
-      : '') +
     (articles.length
       ? listing
       : '<p>No stories in this section yet. Check back after the next edition.</p>') +
