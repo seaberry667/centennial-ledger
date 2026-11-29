@@ -954,6 +954,8 @@ function renderTrackerPage(h) {
     sectionHead('The Record', 'Case Timeline', esc) +
     '<p class="trk-lede">Key federal lawsuits involving Colorado, in chronological order. Pick a case on the line to jump to its card, or filter the record.</p>' +
     timeline +
+    '<figure class="trk-dugout"><img src="/images/coach-challenge.webp" alt="Editorial cartoon: a Colorado coach argues nose to nose with an umpire holding the U.S. Constitution, insisting, Well, we passed a law saying that doesn\'t count! The scoreboard behind them reads CO 0, FED 9.">' +
+    '<figcaption>&ldquo;Well, we passed a law saying that doesn\'t count!&rdquo; — Colorado\'s whole defense, argued nose to nose with the Constitution itself. AI illustration.</figcaption></figure>' +
     sectionHead('The Bill', 'What These Cases Are Costing Taxpayers', esc) +
     billSection +
     sectionHead('The Cases', 'The Cases in Chronological Order', esc) +
@@ -983,8 +985,6 @@ function renderTrackerPage(h) {
         '<p class="trk-theme-cases">' + esc(t.cases) + '</p>' + paras(t.paras) + '</section>'
     ).join('') +
     '</div>' +
-    '<figure class="trk-dugout"><img src="/images/coach-challenge.webp" alt="Editorial cartoon: a Colorado coach argues nose to nose with an umpire holding the U.S. Constitution, insisting, Well, we passed a law saying that doesn\'t count! The scoreboard behind them reads CO 0, FED 9.">' +
-    '<figcaption>&ldquo;Well, we passed a law saying that doesn\'t count!&rdquo; — Colorado\'s whole defense, argued nose to nose with the Constitution itself. AI illustration.</figcaption></figure>' +
     sectionHead('The Stakes', "Why Colorado's Litigation Record Deserves Public Scrutiny", esc) +
     '<div class="trk-prose">' + paras(SCRUTINY) + '</div>' +
     '<blockquote class="trk-quote">The Constitution is supposed to limit government power. Colorado taxpayers shouldn\'t have to pay millions every time the state needs reminding.</blockquote>' +

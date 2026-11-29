@@ -2124,10 +2124,18 @@ function podcastBox(episode, briefDates) {
     '<div class="briefing-kicker">' + kicker + '</div>';
   if (episode && episode.title) {
     if (episode.image) {
+      /* Alt text (owner order, 2026-11-29: every image carries an
+       * SEO-optimized alt): history episodes (the ones with a blurb)
+       * name the episode in the cover art's alt; weekday episodes
+       * keep the show-level description. */
+      const artAlt =
+        episode.blurb && episode.title
+          ? episode.title + ' — Colorado Daily News Brief podcast cover art'
+          : 'Colorado Daily News Brief podcast artwork';
       inner +=
         '<a href="' + PODCAST_SPOTIFY_URL + '" target="_blank" rel="noopener">' +
         '<img class="podcast-art" src="' + esc(episode.image) +
-        '" alt="Colorado Daily News Brief podcast artwork" loading="lazy"></a>';
+        '" alt="' + esc(artAlt) + '" loading="lazy"></a>';
     }
     inner +=
       (episode.publishedAt
