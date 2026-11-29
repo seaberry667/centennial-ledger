@@ -830,7 +830,7 @@ function renderTrackerPage(h) {
     '<div class="trk-prose">' + paras(COST_INTRO) + '</div>' +
     costChart +
     '<figure class="trk-dugout"><img src="/images/taxpayer-questions-ag.webp" alt="Editorial cartoon: a Colorado taxpayer in a top hat asks the Colorado Attorney General\'s Office, Remind me again why I haven\'t fired you? Behind the desk a scoreboard reads Colorado vs. Supreme Court — one win, eight losses — beside tall stacks of legal bills.">' +
-    '<figcaption>&ldquo;Remind me again why I haven\'t fired you?&rdquo; — the Colorado taxpayer puts the question to the Attorney General\'s office, the legal bills stacked high on the desk. AI illustration.</figcaption></figure>' +
+    '<figcaption>The Colorado taxpayer demands an accounting from the Attorney General\'s office, the legal bills stacked high on the desk. AI illustration.</figcaption></figure>' +
     '<div class="trk-prose">' + paras(COST_OUTRO) + '</div>' +
     '</div>' +
     '<aside class="trk-takeaways"><h3>Key Takeaways</h3><ul>' +
@@ -952,13 +952,13 @@ function renderTrackerPage(h) {
     '<p class="dek trk-dek">A running record of major federal lawsuits involving Colorado, from landmark Supreme Court cases to active challenges, with case status, key issues and what they are costing taxpayers.</p>' +
     '<div class="trk-prose">' +
     '<figure class="trk-hero trk-hero-court"><img src="/images/strike-nine.webp" alt="Editorial cartoon: an umpire labeled SCOTUS &amp; Federal Courts calls Strike Nine! as a batter labeled State of Colorado strikes out at home plate.">' +
-    '<figcaption>&ldquo;Strike Nine!&rdquo; — the federal courts ring up the State of Colorado at home plate. AI illustration.</figcaption></figure>' +
+    '<figcaption>The federal courts ring up the State of Colorado at home plate — nine strikes and counting. AI illustration.</figcaption></figure>' +
     paras(INTRO) + '</div>' +
     sectionHead('The Record', 'Case Timeline', esc) +
     '<p class="trk-lede">Key federal lawsuits involving Colorado, in chronological order. Pick a case on the line to jump to its card, or filter the record.</p>' +
     timeline +
     '<figure class="trk-dugout trk-coach"><img src="/images/coach-challenge.webp" alt="Editorial cartoon: a Colorado coach argues nose to nose with an umpire holding the U.S. Constitution, insisting, Well, we passed a law saying that doesn\'t count! The scoreboard behind them reads CO 0, FED 9.">' +
-    '<figcaption>&ldquo;Well, we passed a law saying that doesn\'t count!&rdquo; — Colorado\'s whole defense, argued nose to nose with the Constitution itself. AI illustration.</figcaption></figure>' +
+    '<figcaption>Colorado\'s whole defense, argued nose to nose with the Constitution itself. AI illustration.</figcaption></figure>' +
     sectionHead('The Bill', 'What These Cases Are Costing Taxpayers', esc) +
     billSection +
     sectionHead('The Cases', 'The Cases in Chronological Order', esc) +
@@ -1098,7 +1098,7 @@ const TRACKER_IMAGES = [
   {
     src: '/images/strike-nine.webp',
     title: 'Strike Nine! — Colorado rung up at home plate',
-    caption: '"Strike Nine!" — the federal courts ring up the State of Colorado at home plate. AI illustration.',
+    caption: 'The federal courts ring up the State of Colorado at home plate — nine strikes and counting. AI illustration.',
   },
   {
     src: '/images/dugout-despair.webp',
@@ -1113,12 +1113,12 @@ const TRACKER_IMAGES = [
   {
     src: '/images/coach-challenge.webp',
     title: 'Colorado argues the call with the Constitution',
-    caption: '"Well, we passed a law saying that doesn\'t count!" — Colorado\'s whole defense, argued nose to nose with the Constitution itself. AI illustration.',
+    caption: 'Colorado\'s whole defense, argued nose to nose with the Constitution itself. AI illustration.',
   },
   {
     src: '/images/taxpayer-questions-ag.webp',
     title: 'The taxpayer questions the Attorney General',
-    caption: '"Remind me again why I haven\'t fired you?" — the Colorado taxpayer puts the question to the Attorney General\'s office, the legal bills stacked high on the desk. AI illustration.',
+    caption: 'The Colorado taxpayer demands an accounting from the Attorney General\'s office, the legal bills stacked high on the desk. AI illustration.',
   },
 ];
 
