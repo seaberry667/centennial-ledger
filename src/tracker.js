@@ -943,10 +943,10 @@ function renderTrackerPage(h) {
     '<div class="trk-kicker">Special Reports · Colorado Legal Watch</div>' +
     '<div class="trk-h1-row"><h1 class="headline trk-h1">Colorado Federal Lawsuit Tracker</h1>' +
     '<p class="trk-updated">Last updated: ' + UPDATED + '</p></div>' +
-    '<p class="dek trk-dek">A running record of major federal lawsuits involving Colorado, from landmark Supreme Court cases to active challenges, with case status, key issues and what they are costing taxpayers.</p>' +
     '</div>' +
     '</div>' +
     scoreboard +
+    '<p class="dek trk-dek">A running record of major federal lawsuits involving Colorado, from landmark Supreme Court cases to active challenges, with case status, key issues and what they are costing taxpayers.</p>' +
     '<div class="trk-prose">' +
     '<figure class="trk-hero trk-hero-court"><img src="/images/supreme-court-engraving.webp" alt="Engraving of the United States Supreme Court building in Washington, D.C.">' +
     '<figcaption>The U.S. Supreme Court building in Washington, D.C. AI illustration.</figcaption></figure>' +
