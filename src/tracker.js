@@ -828,6 +828,8 @@ function renderTrackerPage(h) {
     '<div class="trk-bill-grid"><div class="trk-bill-main">' +
     '<div class="trk-prose">' + paras(COST_INTRO) + '</div>' +
     costChart +
+    '<figure class="trk-dugout"><img src="/images/taxpayer-questions-ag.webp" alt="Editorial cartoon: a Colorado taxpayer in a top hat asks the Colorado Attorney General\'s Office, Remind me again why I haven\'t fired you? Behind the desk a scoreboard reads Colorado vs. Supreme Court — one win, eight losses — beside tall stacks of legal bills.">' +
+    '<figcaption>&ldquo;Remind me again why I haven\'t fired you?&rdquo; — the Colorado taxpayer puts the question to the Attorney General\'s office, the legal bills stacked high on the desk. AI illustration.</figcaption></figure>' +
     '<div class="trk-prose">' + paras(COST_OUTRO) + '</div>' +
     '</div>' +
     '<aside class="trk-takeaways"><h3>Key Takeaways</h3><ul>' +
@@ -1111,6 +1113,11 @@ const TRACKER_IMAGES = [
     src: '/images/coach-challenge.webp',
     title: 'Colorado argues the call with the Constitution',
     caption: '"Well, we passed a law saying that doesn\'t count!" — Colorado\'s whole defense, argued nose to nose with the Constitution itself. AI illustration.',
+  },
+  {
+    src: '/images/taxpayer-questions-ag.webp',
+    title: 'The taxpayer questions the Attorney General',
+    caption: '"Remind me again why I haven\'t fired you?" — the Colorado taxpayer puts the question to the Attorney General\'s office, the legal bills stacked high on the desk. AI illustration.',
   },
 ];
 
