@@ -1379,6 +1379,46 @@ button,input[type="submit"],.btn-read,.btn-save,.btn-share,.btn-signup,.btn-subs
 .btn-subscribe,.btn-signup,.briefing button,.footer-signup button,.nl-primary{font-family:var(--font-ui);font-weight:700;font-size:.85rem;padding:.5rem 1rem}
 @media (max-width:640px){.trk-cora{padding:1.25rem 1.1rem 1.35rem}.trk-cora-title{font-size:1.42rem}}
 
+/* Scoreboard theme for the whole tracker page (owner order, 2026-11-29): every graphic element takes the old-time green scoreboard palette — Fenway green structure, cream lettering, dark slots, with brick red and aged gold kept only as status plates (lost / pending). */
+.trk-kicker{color:#2e5134}
+.trk-rule{background:#2e5134}
+.trk-updated{background:#f2f5ea;border-color:#b9c6a8;color:#33502f}
+.trk-filter{border-color:#2e5134;color:#2e5134}
+.trk-filter:hover{border-color:#386040;background:#eef2e6}
+.trk-filter.is-active{background:#2e5134;border-color:#21402a;color:#f6f0dc}
+.trk-range-chip{border-color:#9db38f;color:#33502f;background:#f6f0dc}
+.trk-tl-h::before{background:#7d9b74}
+.trk-node-year{color:#2e5134}
+.trk-node-dot{box-shadow:0 0 0 1.5px #7d9b74}
+.trk-node-win .trk-node-dot{background:#2e5134}
+.trk-note{background:#f2f5ea;border-left-color:#2e5134}
+.trk-card{border-top-color:#386040}
+.trk-card-win{border-top-color:#2e5134}
+.trk-card-num{background:#2e5134}
+.trk-timeline::before{background:linear-gradient(#386040,rgba(56,96,64,.25))}
+.trk-timeline .trk-card-win::before{background:#2e5134}
+.trk-pill-win{background:#2e5134}
+.trk-pill-pending{background:#b98a1c}
+.trk-score-win{color:#2e5134}
+.trk-dot-majority.trk-dot-win{background:#2e5134;border-color:#2e5134}
+.trk-subhead{color:#2e5134}
+.trk-chart-track{background:#e6ebdd}
+.trk-chart-bar{background:#386040}
+.trk-chart-row:first-child .trk-chart-bar{background:#2e5134}
+.trk-chart-total{background:linear-gradient(180deg,#437350 0%,#386040 45%,#2e5134 100%);color:#f6f0dc;box-shadow:inset 0 0 0 2px rgba(246,240,220,.55)}
+.trk-chart-total strong{color:#f6f0dc}
+.trk-takeaways{border-top-color:#2e5134}
+.trk-takeaways h3{color:#2e5134}
+.trk-takeaways li::before{background:#2e5134}
+.trk-cora{background:linear-gradient(180deg,#437350 0%,#386040 45%,#2e5134 100%);border-top:4px solid #21402a;box-shadow:inset 0 0 0 2px rgba(246,240,220,.55);color:#f6f0dc}
+.trk-cora-kicker{color:rgba(246,240,220,.85)}
+.trk-cora-title{color:#f6f0dc}
+.trk-cora-status{color:#f6f0dc}
+.trk-theme{border-top-color:#2e5134}
+.trk-theme-cases{color:#2e5134}
+.trk-quote{color:#2e5134;border-top-color:#386040;border-bottom-color:#386040}
+.trk-sources a{color:#2e5134}
+
 /* Homepage feature grid (owner directive, 2026-11-21): eight more
    feature stories as compact cards, two wide and four long, inside
    the main column under the two full features. Cards reuse the

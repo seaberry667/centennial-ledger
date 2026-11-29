@@ -946,11 +946,11 @@ function renderTrackerPage(h) {
     '<p class="dek trk-dek">A running record of major federal lawsuits involving Colorado, from landmark Supreme Court cases to active challenges, with case status, key issues and what they are costing taxpayers.</p>' +
     '</div>' +
     '</div>' +
+    scoreboard +
     '<div class="trk-prose">' +
     '<figure class="trk-hero trk-hero-court"><img src="/images/supreme-court-engraving.webp" alt="Engraving of the United States Supreme Court building in Washington, D.C.">' +
     '<figcaption>The U.S. Supreme Court building in Washington, D.C. AI illustration.</figcaption></figure>' +
     paras(INTRO) + '</div>' +
-    scoreboard +
     sectionHead('The Record', 'Case Timeline', esc) +
     '<p class="trk-lede">Key federal lawsuits involving Colorado, in chronological order. Pick a case on the line to jump to its card, or filter the record.</p>' +
     timeline +
