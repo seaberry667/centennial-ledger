@@ -309,6 +309,37 @@ const SANDERS_PLATE_COLORIZED = (() => {
   }
 })();
 
+// Homepage plate art (owner orders, 2026-11-30): the publisher
+// reset the article-plate style to the etched satire/tracker
+// look in full color and had the 21 homepage plates produced to
+// that standard — the fatal-crash sentencing plate deliberately
+// somber, without caricature or gags — each finished with a
+// small CENTENNIALLEDGER.COM credit in the lower right corner.
+// The files ship with the site under src/plate-art/, named by
+// article slug; both backends point each article's stored image
+// at its file whenever the stored URL is not already this data.
+// Every plate keeps its existing /img/<slug> address, so no
+// image URL changes and nothing indexed is disturbed.
+const PLATE_ART_2026 = (() => {
+  const map = {};
+  try {
+    const dir = path.join(__dirname, 'plate-art');
+    for (const f of fs.readdirSync(dir)) {
+      if (!f.endsWith('.webp')) continue;
+      map[f.slice(0, -'.webp'.length)] =
+        'data:image/webp;base64,' +
+        fs.readFileSync(path.join(dir, f)).toString('base64');
+    }
+  } catch (e) {
+    /* no plate-art directory: nothing to apply */
+  }
+  return map;
+})();
+const PLATE_ART_ALT_2026 = {
+  'judge-sentences-driver-to-16-years-for-fatal-crash-into-grand-junction-school-bus-aoml5':
+    'A young defendant standing with his head bowed at his sentencing in a Colorado courtroom, grieving family members seated in the gallery.',
+};
+
 // Vanguard School rewrite (owner order, 2026-11-25): the story
 // was rewritten to report the record directly, in the Ledger's
 // own voice, instead of summarizing the source article. Both
@@ -1404,6 +1435,18 @@ class FileStore {
       sandersPlate.image.url = SANDERS_PLATE_COLORIZED.url;
       this._save();
     }
+    // Homepage plate art (see PLATE_ART_2026 above): point
+    // each listed article's stored image at its shipped plate
+    // file whenever it is not already there.
+    let plateArtTouched = false;
+    for (const a of this.data.articles) {
+      const pUrl = PLATE_ART_2026[a.slug];
+      if (!pUrl || !a.image || a.image.url === pUrl) continue;
+      a.image.url = pUrl;
+      if (PLATE_ART_ALT_2026[a.slug]) a.image.alt = PLATE_ART_ALT_2026[a.slug];
+      plateArtTouched = true;
+    }
+    if (plateArtTouched) this._save();
     // Eldora opening-date correction (see ELDORA_OPENING_FIX
     // above): rewrite the wrong sentence in the flat body and in
     // section text, only while it is still stored.
@@ -2276,6 +2319,26 @@ class PgStore {
           [SANDERS_CAPTION_FIX.slug, JSON.stringify(sImg)]
         );
       }
+    }
+    // Homepage plate art (see PLATE_ART_2026 above): same
+    // guarded swap as the file store's, one row per plate.
+    for (const [pSlug, pUrl] of Object.entries(PLATE_ART_2026)) {
+      const pRow = await this.pool.query(
+        'SELECT image FROM articles WHERE slug = $1',
+        [pSlug]
+      );
+      if (!pRow.rows.length) continue;
+      const pImg =
+        typeof pRow.rows[0].image === 'string'
+          ? JSON.parse(pRow.rows[0].image)
+          : pRow.rows[0].image;
+      if (!pImg || pImg.url === pUrl) continue;
+      pImg.url = pUrl;
+      if (PLATE_ART_ALT_2026[pSlug]) pImg.alt = PLATE_ART_ALT_2026[pSlug];
+      await this.pool.query(
+        'UPDATE articles SET image = $2 WHERE slug = $1',
+        [pSlug, JSON.stringify(pImg)]
+      );
     }
     // Eldora opening-date correction (see ELDORA_OPENING_FIX
     // above): same guarded rewrite as the file store's.
