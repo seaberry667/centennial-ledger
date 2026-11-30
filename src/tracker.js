@@ -124,9 +124,9 @@ const SCOTUS_CASES = [
         "The ruling followed the Court's reasoning in the companion case Chiafalo v. Washington.",
       ]],
       ['Why it matters', [
-        'This was a constitutional victory for Colorado, not a defeat.',
-        'The decision affirmed substantial state authority over presidential electors and reinforced the ability of states to require electors to follow their pledges.',
-        "It belongs in a credible Colorado litigation tracker precisely because the state's record includes victories as well as losses.",
+        'The decision affirmed substantial state authority over presidential electors: a state may require electors to pledge support for their party\u2019s nominee and may enforce that pledge.',
+        "Decided the same day as the companion case, Chiafalo v. Washington, the ruling settled the long-open question of the 'faithless elector.' Colorado's removal of Baca and its substitution of a replacement elector were constitutional, and an elector has no personal right to vote against the state's result.",
+        "The practical effect reaches every presidential election since: the electoral votes a state casts are the ones its voters chose, and the outcome cannot be changed by an individual elector's change of heart.",
       ]],
     ],
     source: 'Primary source: U.S. Supreme Court opinion, Colorado Department of State v. Baca, No. 19-518 (2020)',
