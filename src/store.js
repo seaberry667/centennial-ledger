@@ -276,6 +276,17 @@ const ELDORA_OPENING_FIX = {
   to: 'Eldora itself opened for the season on November 24, eleven days after its planned opening date, when warm weather delayed the start — still owned and operated by Utah-based POWDR, exactly as it has been for a decade.',
 };
 
+// Sanders plate caption (owner order, 2026-11-30): the plate was
+// redone as a satire cartoon (the coach on a throne, the $54
+// million money bag, the 5-7 scoreboard), so the original plain
+// location caption no longer fits it. Both backends swap in the
+// new caption only while the original caption is stored.
+const SANDERS_CAPTION_FIX = {
+  slug: 'colorado-keeps-deion-sanders-for-a-fifth-season',
+  from: 'Folsom Field in Boulder, beneath the Flatirons. AI illustration.',
+  to: 'Deion Sanders kicks back at Folsom Field for a fifth season: 5-7 on the scoreboard, $54 million on the contract, and the administration stamping it approved. AI illustration.',
+};
+
 // Vanguard School rewrite (owner order, 2026-11-25): the story
 // was rewritten to report the record directly, in the Ledger's
 // own voice, instead of summarizing the source article. Both
@@ -1343,6 +1354,19 @@ class FileStore {
         this._save();
       }
     }
+    // Sanders plate caption (see SANDERS_CAPTION_FIX above):
+    // swap it only while the original caption is stored.
+    const sandersCap = this.data.articles.find(
+      (a) => a.slug === SANDERS_CAPTION_FIX.slug
+    );
+    if (
+      sandersCap &&
+      sandersCap.image &&
+      sandersCap.image.caption === SANDERS_CAPTION_FIX.from
+    ) {
+      sandersCap.image.caption = SANDERS_CAPTION_FIX.to;
+      this._save();
+    }
     // Eldora opening-date correction (see ELDORA_OPENING_FIX
     // above): rewrite the wrong sentence in the flat body and in
     // section text, only while it is still stored.
@@ -2181,6 +2205,25 @@ class PgStore {
             VANGUARD_REWRITE_2026.whyItMatters,
             JSON.stringify(VANGUARD_REWRITE_2026.sources),
           ]
+        );
+      }
+    }
+    // Sanders plate caption (see SANDERS_CAPTION_FIX above):
+    // same guarded swap as the file store's.
+    const sCapRow = await this.pool.query(
+      'SELECT image FROM articles WHERE slug = $1',
+      [SANDERS_CAPTION_FIX.slug]
+    );
+    if (sCapRow.rows.length) {
+      const sImg =
+        typeof sCapRow.rows[0].image === 'string'
+          ? JSON.parse(sCapRow.rows[0].image)
+          : sCapRow.rows[0].image;
+      if (sImg && sImg.caption === SANDERS_CAPTION_FIX.from) {
+        sImg.caption = SANDERS_CAPTION_FIX.to;
+        await this.pool.query(
+          'UPDATE articles SET image = $2 WHERE slug = $1',
+          [SANDERS_CAPTION_FIX.slug, JSON.stringify(sImg)]
         );
       }
     }
