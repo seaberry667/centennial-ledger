@@ -16,6 +16,29 @@ const newsletter = require('./newsletter');
 const mailer = require('./mailer');
 const { startWeatherUpdates } = require('./weather');
 const podcastFeed = require('./podcast');
+/* Podcast box episode with the daily-cover override (owner
+ * directive, 2026-11-30): a weekday episode's companion page
+ * carries that day's cover as its illustration, and the box
+ * shows it immediately instead of waiting on the feed's item
+ * image to refresh. History episodes keep the hard-wired
+ * History cover (their page illustration is story art, not the
+ * cover), so the override applies only when there is no blurb. */
+function withDailyCover(ep, briefPages) {
+  if (!ep || ep.blurb || !ep.publishedAt) return ep;
+  const ymd = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Denver',
+  }).format(new Date(ep.publishedAt));
+  const page = (briefPages || []).find((p) => p.date === ymd);
+  if (page && page.illustration && page.illustration.src) {
+    return {
+      ...ep,
+      image: page.illustration.src,
+      imageAlt: page.illustration.alt || '',
+    };
+  }
+  return ep;
+}
+
 const tracker = require('./tracker');
 const scores = require('./scores');
 
@@ -364,6 +387,9 @@ app.get('/', async (req, res) => {
   // plus region-carrying topic stories (dual categorization, owner
   // decision 2026-11-12; see localStripStories).
   const localStories = await localStripStories();
+  // Companion pages, fetched once for the podcast box's
+  // daily-cover override and its page-link dates (below).
+  const briefPagesHome = await store.listBriefPages();
   // The newest Opinion EDITORIAL feeds the "From Our Editorial
   // Desk" strip — never a satire piece (owner instruction,
   // 2026-11-08: cartoons live under Opinion since the restructure
@@ -401,13 +427,11 @@ app.get('/', async (req, res) => {
       // the in-memory feed cache: null until the first fetch
       // lands, and the box renders its fallback copy meanwhile —
       // the homepage never waits on the podcast feed.
-      podcast: podcastFeed.latestEpisode(),
+      podcast: withDailyCover(podcastFeed.latestEpisode(), briefPagesHome),
       // Dates that have a podcast companion page: the box links
       // its headlines to the episode's own page only when that
       // page exists, and to the /podcast archive otherwise.
-      briefDates: new Set(
-        (await store.listBriefPages()).map((p) => p.date)
-      ),
+      briefDates: new Set(briefPagesHome.map((p) => p.date)),
       // Sports score strip for the rail (owner order, 2026-11-23):
       // brief plain-text lines from the cached ESPN pull in
       // src/scores.js; empty when no Colorado team has a game in
@@ -598,9 +622,8 @@ app.get('/article/:slug', async (req, res) => {
   // 2026-11-24: podcast box tops the article rail): the newest
   // episode from the in-memory feed cache, plus the dates that
   // have a companion page — the same inputs the homepage rail uses.
-  const briefDates = new Set(
-    (await store.listBriefPages()).map((p) => p.date)
-  );
+  const briefPagesArticle = await store.listBriefPages();
+  const briefDates = new Set(briefPagesArticle.map((p) => p.date));
   // Rail section groups for the article sidebar (owner order,
   // 2026-11-24: the article right column matches the homepage
   // rail, minus the Sports strip): the two most recent stories
@@ -620,7 +643,7 @@ app.get('/article/:slug', async (req, res) => {
       related.slice(0, 8),
       localStories,
       explainedRelated,
-      podcastFeed.latestEpisode(),
+      withDailyCover(podcastFeed.latestEpisode(), briefPagesArticle),
       briefDates,
       railGroups
     )

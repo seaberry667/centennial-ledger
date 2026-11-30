@@ -217,11 +217,13 @@ function parseFeed(xml) {
     /* Saturday history episodes (blurb present) always show the
      * dedicated History cover, served from the site itself (owner
      * directive, 2026-11-21) so the box never depends on the feed
-     * carrying per-episode artwork; weekday episodes keep the
-     * feed's show artwork. */
+     * carrying per-episode artwork. Weekday episodes carry their
+     * OWN daily cover as the feed item image (owner directive,
+     * 2026-11-30), so the item image wins over the channel's
+     * show artwork; the channel image remains the fallback. */
     image: blurb
       ? '/images/history-cover.jpg'
-      : imageHref(channel) || imageHref(item),
+      : imageHref(item) || imageHref(channel),
   };
 }
 

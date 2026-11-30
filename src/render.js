@@ -2132,7 +2132,7 @@ function podcastBox(episode, briefDates) {
       const artAlt =
         episode.blurb && episode.title
           ? episode.title + ' — Colorado Daily News Brief podcast cover art'
-          : 'Colorado Daily News Brief podcast artwork';
+          : episode.imageAlt || 'Colorado Daily News Brief podcast artwork';
       inner +=
         '<a href="' + PODCAST_SPOTIFY_URL + '" target="_blank" rel="noopener">' +
         '<img class="podcast-art" src="' + esc(episode.image) +
@@ -3352,7 +3352,7 @@ function briefIndexPage(pages) {
       (latest.episodeNumber ? ' &middot; Episode ' + latest.episodeNumber : '') +
       '</p>';
     body += '<p class="brief-dateline">' + esc(dateLine(latest.date)) + '</p>';
-    if (isHistory && latest.illustration && latest.illustration.src) {
+    if (latest.illustration && latest.illustration.src) {
       body +=
         '<figure class="art-figure"><img src="' + esc(latest.illustration.src) +
         '" alt="' + esc(latest.illustration.alt || '') + '" loading="lazy">' +
