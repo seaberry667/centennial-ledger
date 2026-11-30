@@ -337,7 +337,11 @@ const PLATE_ART_2026 = (() => {
 })();
 const PLATE_ART_ALT_2026 = {
   'judge-sentences-driver-to-16-years-for-fatal-crash-into-grand-junction-school-bus-aoml5':
-    'A young defendant standing with his head bowed at his sentencing in a Colorado courtroom, grieving family members seated in the gallery.',
+    'A school bus stopped on Kipling Street in Lakewood at dusk, near a 40 mph speed limit sign.',
+};
+const PLATE_ART_CAPTION_2026 = {
+  'judge-sentences-driver-to-16-years-for-fatal-crash-into-grand-junction-school-bus-aoml5':
+    "A school bus on Kipling Street in Lakewood, where the December 2025 crash involving Grand Junction Central High School's wrestling team turned fatal. AI illustration.",
 };
 
 // Vanguard School rewrite (owner order, 2026-11-25): the story
@@ -1444,6 +1448,7 @@ class FileStore {
       if (!pUrl || !a.image || a.image.url === pUrl) continue;
       a.image.url = pUrl;
       if (PLATE_ART_ALT_2026[a.slug]) a.image.alt = PLATE_ART_ALT_2026[a.slug];
+      if (PLATE_ART_CAPTION_2026[a.slug]) a.image.caption = PLATE_ART_CAPTION_2026[a.slug];
       plateArtTouched = true;
     }
     if (plateArtTouched) this._save();
@@ -2335,6 +2340,7 @@ class PgStore {
       if (!pImg || pImg.url === pUrl) continue;
       pImg.url = pUrl;
       if (PLATE_ART_ALT_2026[pSlug]) pImg.alt = PLATE_ART_ALT_2026[pSlug];
+      if (PLATE_ART_CAPTION_2026[pSlug]) pImg.caption = PLATE_ART_CAPTION_2026[pSlug];
       await this.pool.query(
         'UPDATE articles SET image = $2 WHERE slug = $1',
         [pSlug, JSON.stringify(pImg)]
