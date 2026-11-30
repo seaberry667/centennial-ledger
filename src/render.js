@@ -960,7 +960,7 @@ a.art-link{display:block;text-decoration:none}
    bordered image. Card thumbnails crop to a fixed 16:9 plate box;
    feature and article illustrations show the full plate. */
 figure.art-figure{margin:1.1rem 0;background:#ffffff;padding:0}
-figure.art-figure img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.06);background:#ffffff}
+figure.art-figure img{display:block;width:100%;height:auto;background:#ffffff}
 figure.art-figure figcaption{font-style:italic;font-size:.8125rem;line-height:1.4;color:#444;text-align:center;padding:.45rem .3rem .15rem}
 .card figure.art-figure{margin:0 0 .55rem}
 .card figure.art-figure img{height:auto}
@@ -1475,7 +1475,7 @@ button,input[type="submit"],.btn-read,.btn-save,.btn-share,.btn-signup,.btn-subs
 .rail-row:first-child{padding-top:0}
 .rail-row:last-child{border-bottom:0;padding-bottom:0}
 .rail-thumb{flex:0 0 100px;width:100px;height:70px;overflow:hidden;background:#fff}
-.rail-thumb img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;filter:grayscale(1) contrast(1.06);background:#fff}
+.rail-thumb img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#fff}
 .rail-group{margin:0 0 1.15rem}
 .rail-group:last-child{margin-bottom:0}
 .rail-group-title{font-family:var(--font-ui);font-weight:700;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--color-red);margin:0 0 .2rem;display:flex;align-items:center;gap:.7rem}
