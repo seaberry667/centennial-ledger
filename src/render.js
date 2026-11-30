@@ -3287,7 +3287,7 @@ function briefPage(page, newer, older) {
     ogImage:
       page.illustration && page.illustration.src
         ? absUrl(page.illustration.src)
-        : '',
+        : absUrl('/images/podcast-cover.jpg'),
     path: '/podcast/' + page.date,
     jsonLd,
     body,
