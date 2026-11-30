@@ -287,6 +287,28 @@ const SANDERS_CAPTION_FIX = {
   to: 'Deion Sanders kicks back at Folsom Field for a fifth season: 5-7 on the scoreboard, $54 million on the contract, and the administration stamping it approved. AI illustration.',
 };
 
+// Sanders plate, colorized (owner order, 2026-11-30): after a
+// run of redraws that kept losing detail, the publisher sent the
+// plate back to the detailed satire drawing and had that drawing
+// colorized instead — same art, bold full color, feet resting on
+// a CU helmet. The colorized file ships with the site; both
+// backends point the article's stored image at it whenever the
+// stored URL is not already this data, so the plate survives
+// later uploads of the newsroom copy.
+const SANDERS_PLATE_COLORIZED = (() => {
+  try {
+    const buf = fs.readFileSync(
+      path.join(__dirname, 'sanders-plate-colorized.webp')
+    );
+    return {
+      slug: SANDERS_CAPTION_FIX.slug,
+      url: 'data:image/webp;base64,' + buf.toString('base64'),
+    };
+  } catch (e) {
+    return null;
+  }
+})();
+
 // Vanguard School rewrite (owner order, 2026-11-25): the story
 // was rewritten to report the record directly, in the Ledger's
 // own voice, instead of summarizing the source article. Both
@@ -1367,6 +1389,21 @@ class FileStore {
       sandersCap.image.caption = SANDERS_CAPTION_FIX.to;
       this._save();
     }
+    // Sanders colorized plate (see SANDERS_PLATE_COLORIZED
+    // above): point the stored image at the colorized file's
+    // data whenever it is not already there.
+    const sandersPlate = this.data.articles.find(
+      (a) => a.slug === SANDERS_CAPTION_FIX.slug
+    );
+    if (
+      SANDERS_PLATE_COLORIZED &&
+      sandersPlate &&
+      sandersPlate.image &&
+      sandersPlate.image.url !== SANDERS_PLATE_COLORIZED.url
+    ) {
+      sandersPlate.image.url = SANDERS_PLATE_COLORIZED.url;
+      this._save();
+    }
     // Eldora opening-date correction (see ELDORA_OPENING_FIX
     // above): rewrite the wrong sentence in the flat body and in
     // section text, only while it is still stored.
@@ -2221,6 +2258,19 @@ class PgStore {
           : sCapRow.rows[0].image;
       if (sImg && sImg.caption === SANDERS_CAPTION_FIX.from) {
         sImg.caption = SANDERS_CAPTION_FIX.to;
+        await this.pool.query(
+          'UPDATE articles SET image = $2 WHERE slug = $1',
+          [SANDERS_CAPTION_FIX.slug, JSON.stringify(sImg)]
+        );
+      }
+      // Sanders colorized plate (see SANDERS_PLATE_COLORIZED
+      // above): same guarded swap as the file store's.
+      if (
+        SANDERS_PLATE_COLORIZED &&
+        sImg &&
+        sImg.url !== SANDERS_PLATE_COLORIZED.url
+      ) {
+        sImg.url = SANDERS_PLATE_COLORIZED.url;
         await this.pool.query(
           'UPDATE articles SET image = $2 WHERE slug = $1',
           [SANDERS_CAPTION_FIX.slug, JSON.stringify(sImg)]
