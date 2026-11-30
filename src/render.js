@@ -321,7 +321,18 @@ function plateUrl(a, w) {
   const url = a && a.image && a.image.url;
   if (!url) return '';
   if (!/^data:/i.test(url)) return url;
-  return '/img/' + a.slug + '?w=' + w;
+  /* Version fingerprint (2026-11-30): /img responses are cached
+   * by browsers for a day, so after a plate was replaced, readers
+   * (the publisher included) kept seeing the old image at the
+   * same URL. Keying the URL to a fingerprint of the stored bytes
+   * makes a replacement a fresh URL everywhere the plate appears.
+   * The /img route ignores the extra parameter. */
+  let h = url.length;
+  const step = Math.max(1, Math.floor(url.length / 64));
+  for (let i = 0; i < url.length; i += step) {
+    h = ((h * 31) ^ url.charCodeAt(i)) >>> 0;
+  }
+  return '/img/' + a.slug + '?w=' + w + '&v=' + h.toString(36);
 }
 
 /**
