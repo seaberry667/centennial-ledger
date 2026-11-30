@@ -527,6 +527,15 @@ app.get('/img/:slug', async (req, res) => {
   const raw = m[2]
     ? Buffer.from(m[3], 'base64')
     : Buffer.from(decodeURIComponent(m[3]));
+  /* Image version fingerprint (2026-11-30): the variant caches
+   * below key on this as well as the slug, so when an article's
+   * plate is replaced (the newsroom's imageReplace path) the old
+   * resized variants stop being served instead of lingering in
+   * memory until eviction or restart. */
+  const imgVersion =
+    raw.length +
+    '-' +
+    require('crypto').createHash('md5').update(raw).digest('hex').slice(0, 10);
   // Resized display variant (page rendering only): a bare slug
   // with a sane width parameter gets a WebP at that width, never
   // upscaled beyond the stored source. The suffixed share-image
@@ -534,7 +543,7 @@ app.get('/img/:slug', async (req, res) => {
   const wParam = parseInt(req.query && req.query.w, 10);
   if (!hasSuffix && Number.isFinite(wParam)) {
     const w = Math.min(1600, Math.max(50, wParam));
-    const key = slug + '?w=' + w;
+    const key = slug + '?w=' + w + ':' + imgVersion;
     let variant = resizedImageCache.get(key);
     if (!variant) {
       try {
@@ -555,7 +564,7 @@ app.get('/img/:slug', async (req, res) => {
     res.set('Cache-Control', 'public, max-age=86400');
     return res.type(variant.type).send(variant.buf);
   }
-  let out = shareImageCache.get(slug);
+  let out = shareImageCache.get(slug + ':' + imgVersion);
   if (!out) {
     if (['image/png', 'image/jpeg', 'image/gif'].includes(storedType)) {
       out = { type: storedType, buf: raw };
@@ -573,7 +582,7 @@ app.get('/img/:slug', async (req, res) => {
         return res.status(502).type('text').send('Image unavailable');
       }
     }
-    shareImageCache.set(slug, out);
+    shareImageCache.set(slug + ':' + imgVersion, out);
     if (shareImageCache.size > 16) {
       shareImageCache.delete(shareImageCache.keys().next().value);
     }
