@@ -936,6 +936,46 @@ function applyProp134Example(article) {
   return true;
 }
 
+/*
+ * CORA editorial tracker link (owner order, 2026-12-01): in the
+ * CORA records editorial, the body mention of the Federal Lawsuit
+ * Tracker links to the tracker page. The swap rewrites the one
+ * plain-text mention into the markdown link the renderer turns
+ * into an anchor; once the link form is present the plain string
+ * no longer matches, so later boots change nothing.
+ */
+const CORA_TRACKER_LINK_2026_12_01 = {
+  slug: 'colorado-will-show-you-the-receipts-for-1116990',
+  from: "this newspaper's Federal Lawsuit Tracker,",
+  to: "this newspaper's [Federal Lawsuit Tracker](/politics/federal-lawsuit-tracker),",
+};
+
+function applyCoraTrackerLink(article) {
+  if (
+    !article ||
+    article.slug !== CORA_TRACKER_LINK_2026_12_01.slug ||
+    !Array.isArray(article.sections)
+  )
+    return false;
+  let changed = false;
+  const swap = (s) => {
+    const str = String(s);
+    if (!str.includes(CORA_TRACKER_LINK_2026_12_01.from)) return s;
+    changed = true;
+    return str
+      .split(CORA_TRACKER_LINK_2026_12_01.from)
+      .join(CORA_TRACKER_LINK_2026_12_01.to);
+  };
+  for (const sec of article.sections) {
+    if (!sec) continue;
+    if (sec.lead) sec.lead = swap(sec.lead);
+    if (Array.isArray(sec.paragraphs)) {
+      sec.paragraphs = sec.paragraphs.map(swap);
+    }
+  }
+  return changed;
+}
+
 const SCHOOLMISTRESS_BLURB_V3 = {
   slug: 'colorado-schoolmistress-teaches-tolerance-all-beliefs-are-equal-some-less-so',
   fromMarker: 'provided nobody takes religion too seriously',
@@ -1584,6 +1624,12 @@ class FileStore {
       if (applyProp134Example(a)) prop134Changed = true;
     }
     if (prop134Changed) this._save();
+    // CORA editorial tracker link (see CORA_TRACKER_LINK_2026_12_01 above).
+    let coraLinkChanged = false;
+    for (const a of this.data.articles) {
+      if (applyCoraTrackerLink(a)) coraLinkChanged = true;
+    }
+    if (coraLinkChanged) this._save();
     // Newsletter tables (2026-11-12): ensure the arrays exist, then
     // migrate legacy briefing subscribers once (idempotent: rows
     // already present in nlSubscribers are skipped by email).
@@ -2589,6 +2635,27 @@ class PgStore {
             : row.sections || [],
       };
       if (applyProp134Example(probe)) {
+        await this.pool.query(
+          'UPDATE articles SET sections = $2 WHERE slug = $1',
+          [row.slug, JSON.stringify(probe.sections)]
+        );
+      }
+    }
+    // CORA editorial tracker link (see CORA_TRACKER_LINK_2026_12_01
+    // above): the same guarded swap against the stored row.
+    const coraLinkRows = await this.pool.query(
+      'SELECT slug, sections FROM articles WHERE slug = $1',
+      [CORA_TRACKER_LINK_2026_12_01.slug]
+    );
+    for (const row of coraLinkRows.rows) {
+      const probe = {
+        slug: row.slug,
+        sections:
+          typeof row.sections === 'string'
+            ? JSON.parse(row.sections)
+            : row.sections || [],
+      };
+      if (applyCoraTrackerLink(probe)) {
         await this.pool.query(
           'UPDATE articles SET sections = $2 WHERE slug = $1',
           [row.slug, JSON.stringify(probe.sections)]
