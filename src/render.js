@@ -970,7 +970,7 @@ a{color:inherit}
 .masthead{text-align:center;padding:1.1rem 1rem .4rem;background:#fff}
 .masthead-banner a{display:inline-block;text-decoration:none}
 .masthead-banner img{display:block;width:990px;max-width:100%;height:auto;margin:0 auto}
-@media (max-width:767px){.masthead-banner img{width:442px;aspect-ratio:442/97}}
+@media (max-width:767px){.masthead-banner img{width:442px;aspect-ratio:442/97}.tagline{margin-top:.35rem}}
 .tagline{display:flex;align-items:center;gap:.9rem;font-style:italic;font-size:1.15rem;max-width:600px;margin:-.65rem auto 0;line-height:1;position:relative}
 .tagline::before,.tagline::after{content:"";flex:1 1 0;height:2px;background:var(--color-gold)}
 /* ---------- Navigation: white, thin double black rules, serif labels ---------- */
