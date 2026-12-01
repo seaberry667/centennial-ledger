@@ -1701,7 +1701,7 @@ article.full figure.article-hero{margin:1.1rem 0}
 .about-intro{margin-top:1.4rem}
 .about-founder{display:flex;gap:1.6rem;align-items:flex-start;margin:1.8rem 0 .4rem}
 .about-founder figure{flex:0 0 300px;margin:0}
-.about-founder figure img{display:block;width:100%;height:auto;border:1px solid var(--color-border)}
+.about-founder figure img{display:block;width:100%;height:auto}
 .about-founder figcaption{font-family:var(--font-ui);font-size:.8rem;color:var(--color-muted);margin-top:.45rem}
 .about-founder-text{flex:1 1 auto;min-width:0}
 .about-founder-text h2{margin-top:0}
