@@ -18,7 +18,7 @@ const SITE_NAME = 'The Centennial Ledger';
    its social entities (SEO pass, 2026-11-27). X is omitted until
    its handle is confirmed. */
 const SOCIAL_PROFILES = [
-  'https://www.facebook.com/profile.php?id=61595978079628',
+  'https://www.facebook.com/centennialledger',
   'https://www.instagram.com/centennialledger',
   'https://open.spotify.com/show/5r0ObdqenGKnYskuKRxWrX',
 ];
@@ -1957,7 +1957,7 @@ ${body}
       <div class="footer-col">
         <h3>Stay Connected</h3>
         <ul>
-          <li><a href="https://www.facebook.com/profile.php?id=61595978079628" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.facebook.com/centennialledger" target="_blank" rel="noopener">Facebook</a></li>
           <li><a href="https://www.instagram.com/centennialledger" target="_blank" rel="noopener">Instagram</a></li>
           <li><a href="https://open.spotify.com/show/5r0ObdqenGKnYskuKRxWrX" target="_blank" rel="noopener">Spotify</a></li>
           <li><a href="https://www.pandora.com/podcast/colorado-daily-news-brief/PC:1001124564" target="_blank" rel="noopener">Pandora</a></li>
@@ -4835,7 +4835,7 @@ function aboutPage() {
     "<p>Subscribe to our free weekday newsletter for a concise roundup of the day's important developments, from the Capitol to communities across the state.</p>" +
     "<ul class=\"about-social\">" +
     "<li><a href=\"/subscribe\">Subscribe to the newsletter</a></li>" +
-    "<li><a href=\"https://www.facebook.com/profile.php?id=61595978079628\" target=\"_blank\" rel=\"noopener\">Follow The Centennial Ledger on Facebook</a></li>" +
+    "<li><a href=\"https://www.facebook.com/centennialledger\" target=\"_blank\" rel=\"noopener\">Follow The Centennial Ledger on Facebook</a></li>" +
     "<li><a href=\"https://www.instagram.com/centennialledger\" target=\"_blank\" rel=\"noopener\">Follow @centennialledger on Instagram</a></li>" +
     "<li><a href=\"https://open.spotify.com/show/5r0ObdqenGKnYskuKRxWrX\" target=\"_blank\" rel=\"noopener\">Listen to the Colorado Daily News Brief on Spotify</a></li>" +
     "<li><a href=\"https://www.pandora.com/podcast/colorado-daily-news-brief/PC:1001124564\" target=\"_blank\" rel=\"noopener\">Listen to the Colorado Daily News Brief on Pandora</a></li>" +
