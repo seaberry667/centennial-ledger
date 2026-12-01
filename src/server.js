@@ -345,7 +345,9 @@ app.get('/', async (req, res) => {
   // the news pool shifts one place down behind it; the Editorial
   // Desk strip below skips it so the piece appears only once.
   const PINNED_LEAD_SLUG = 'colorado-will-show-you-the-receipts-for-1116990';
-  const opinionPool = await store.listArticles({ section: 'opinion', limit: 10 });
+  // listArticles hides Opinion by design; listOpinionArticles is
+  // the dedicated route the Opinion page itself uses.
+  const opinionPool = await store.listOpinionArticles(10);
   const pinnedLead =
     opinionPool.find((a) => a.slug === PINNED_LEAD_SLUG) || null;
   const lead = pinnedLead || newsPool[0] || null;
