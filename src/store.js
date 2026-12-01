@@ -894,6 +894,48 @@ function applyInternalLinks(article) {
   return changed;
 }
 
+/**
+ * Prop 134 worked example (owner order, 2026-12-01): the ballot-
+ * initiative explainer gains a closing paragraph in its "After
+ * the Votes Are Counted" section showing what happened to
+ * Proposition 134 after voters approved it, linking the Ledger's
+ * own coverage — the Department of Education guidance story and
+ * the Bradley story (which carries the satire cartoon). The
+ * paragraph is appended only while its marker text is absent,
+ * so later boots change nothing.
+ */
+const PROP134_EXAMPLE_2026_12_01 = {
+  slug: 'how-does-a-colorado-ballot-initiative-become-law',
+  heading: 'After the Votes Are Counted',
+  marker: 'Proposition 134 shows what that difference means in practice',
+  paragraph:
+    "Proposition 134 shows what that difference means in practice. The measure, which set participation in school sports by biological sex, was a statutory proposition, and voters approved it 52% to 48% in November 2026. Because it sits in statute rather than in the constitution, state officials could soften it without another vote: the Colorado Department of Education has since issued guidance that [frees schools from verifying a student's sex](/article/colorado-officials-free-schools-from-sex-checks-after-voters-approve-transgender-athlete-b-gu0zp) for team placement. Supporters of the measure are not accepting that quietly \u2014 Rep. Brandi Bradley has [vowed a tooth-and-nail fight to keep the girls sports rules voters approved](/article/bradley-vows-tooth-and-nail-fight-to-keep-girls-sports-rules-voters-approved-t2l1m).",
+};
+
+function applyProp134Example(article) {
+  if (
+    !article ||
+    article.slug !== PROP134_EXAMPLE_2026_12_01.slug ||
+    !Array.isArray(article.sections)
+  )
+    return false;
+  for (const sec of article.sections) {
+    if (!sec || !Array.isArray(sec.paragraphs)) continue;
+    for (const p of sec.paragraphs) {
+      if (String(p).includes(PROP134_EXAMPLE_2026_12_01.marker)) return false;
+    }
+  }
+  const sec = article.sections.find(
+    (s) =>
+      s &&
+      s.heading === PROP134_EXAMPLE_2026_12_01.heading &&
+      Array.isArray(s.paragraphs)
+  );
+  if (!sec) return false;
+  sec.paragraphs.push(PROP134_EXAMPLE_2026_12_01.paragraph);
+  return true;
+}
+
 const SCHOOLMISTRESS_BLURB_V3 = {
   slug: 'colorado-schoolmistress-teaches-tolerance-all-beliefs-are-equal-some-less-so',
   fromMarker: 'provided nobody takes religion too seriously',
@@ -1536,6 +1578,12 @@ class FileStore {
       if (applyInternalLinks(a)) linksChanged = true;
     }
     if (linksChanged) this._save();
+    // Prop 134 worked example (see PROP134_EXAMPLE_2026_12_01 above).
+    let prop134Changed = false;
+    for (const a of this.data.articles) {
+      if (applyProp134Example(a)) prop134Changed = true;
+    }
+    if (prop134Changed) this._save();
     // Newsletter tables (2026-11-12): ensure the arrays exist, then
     // migrate legacy briefing subscribers once (idempotent: rows
     // already present in nlSubscribers are skipped by email).
@@ -2519,6 +2567,28 @@ class PgStore {
             : row.sections || [],
       };
       if (applyInternalLinks(probe)) {
+        await this.pool.query(
+          'UPDATE articles SET sections = $2 WHERE slug = $1',
+          [row.slug, JSON.stringify(probe.sections)]
+        );
+      }
+    }
+    // Prop 134 worked example (see PROP134_EXAMPLE_2026_12_01 above):
+    // read the explainer row, append the paragraph while its marker
+    // is absent, and write back only if it changed.
+    const prop134Rows = await this.pool.query(
+      'SELECT slug, sections FROM articles WHERE slug = $1',
+      [PROP134_EXAMPLE_2026_12_01.slug]
+    );
+    for (const row of prop134Rows.rows) {
+      const probe = {
+        slug: row.slug,
+        sections:
+          typeof row.sections === 'string'
+            ? JSON.parse(row.sections)
+            : row.sections || [],
+      };
+      if (applyProp134Example(probe)) {
         await this.pool.query(
           'UPDATE articles SET sections = $2 WHERE slug = $1',
           [row.slug, JSON.stringify(probe.sections)]
