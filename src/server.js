@@ -50,6 +50,39 @@ function withDailyCover(ep, briefPages) {
   }
   return ep;
 }
+/* Self-heal for the local episode cover (speed pass, 2026-12-01):
+ * the production pipeline uploads each episode's cover to Spotify
+ * but does not install it on this site, so the first render after
+ * a new episode would fall back to the feed's full-size image.
+ * Fetch that image once per episode, store it as the local cover
+ * file, and withDailyCover then serves the resized variant.
+ * Attempts are remembered per date so a failure is not retried on
+ * every request; any error leaves the fallback behavior intact. */
+const coverFetchAttempted = new Set();
+async function ensureLocalCover(ep) {
+  if (!ep || ep.blurb || !ep.publishedAt || !ep.image || !/^https?:\/\//i.test(ep.image)) return;
+  const ymd = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Denver',
+  }).format(new Date(ep.publishedAt));
+  if (coverFetchAttempted.has(ymd)) return;
+  const file = path.join(
+    __dirname, '..', 'public', 'images', 'podcast-cover-' + ymd + '.jpg'
+  );
+  if (fs.existsSync(file)) return;
+  coverFetchAttempted.add(ymd);
+  try {
+    const resp = await fetch(ep.image);
+    if (!resp.ok) return;
+    const raw = Buffer.from(await resp.arrayBuffer());
+    const jpg = await sharp(raw)
+      .resize({ width: 1400, height: 1400, fit: 'cover' })
+      .jpeg({ quality: 85 })
+      .toBuffer();
+    fs.writeFileSync(file, jpg);
+  } catch (err) {
+    /* the podcast box keeps the feed image; nothing else changes */
+  }
+}
 
 const tracker = require('./tracker');
 const scores = require('./scores');
@@ -420,6 +453,7 @@ app.get('/', async (req, res) => {
   // Companion pages, fetched once for the podcast box's
   // daily-cover override and its page-link dates (below).
   const briefPagesHome = await store.listBriefPages();
+  await ensureLocalCover(podcastFeed.latestEpisode());
   // The newest Opinion EDITORIAL feeds the "From Our Editorial
   // Desk" strip — never a satire piece (owner instruction,
   // 2026-11-08: cartoons live under Opinion since the restructure
@@ -688,6 +722,7 @@ app.get('/article/:slug', async (req, res) => {
   // episode from the in-memory feed cache, plus the dates that
   // have a companion page — the same inputs the homepage rail uses.
   const briefPagesArticle = await store.listBriefPages();
+  await ensureLocalCover(podcastFeed.latestEpisode());
   const briefDates = new Set(briefPagesArticle.map((p) => p.date));
   // Rail section groups for the article sidebar (owner order,
   // 2026-11-24: the article right column matches the homepage
