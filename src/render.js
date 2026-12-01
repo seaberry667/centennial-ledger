@@ -4830,17 +4830,6 @@ function aboutPage() {
     "<p>We believe good journalism should ask difficult questions, follow the public's money, challenge official narratives, and explain why events matter. We also believe a newspaper should have some personality. Serious reporting and a sharp editorial wit have shared newspaper pages for centuries. We see no reason to abandon that tradition.</p>" +
     "<p>Nothing appears on this site unreviewed. Every article is read and checked by a human editor before publication, and every story carries links to the sources behind it. The standards behind that process are published in full on our <a href=\"/editorial-standards\">Editorial Standards</a> page.</p>" +
     '</div>' +
-    /* Founder block (owner order, 2026-12-01): the founder's
-       illustrated portrait — never a photograph — with his name
-       and role, between the intro and the coverage grid. */
-    '<section class="about-founder">' +
-    '<figure><img src="/images/founder-john-seaberry.webp?v=7" alt="Illustrated portrait of John Seaberry, founder and editor-in-chief of The Centennial Ledger: a full silver beard and mustache, a cream Stetson Open Road hat with its long center-crease crown tilted rakishly, and a blue-and-white seersucker suit">' +
-    '<figcaption>John Seaberry, Founder &amp; Editor-in-Chief. AI illustration.</figcaption></figure>' +
-    '<div class="about-section about-founder-text">' +
-    "<h2>About the Founder</h2>" +
-    "<p><strong>John Seaberry</strong> is the founder and editor-in-chief of The Centennial Ledger. He answers for everything the paper publishes — the reporting, the editorials, and the cartoons.</p>" +
-    "<p>The Ledger's editorial voice is his: follow the public's money, challenge official narratives, print the sources, and never mistake an official statement for the end of a story.</p>" +
-    '</div></section>' +
     '<div class="about-grid">' +
     '<section class="about-section about-s-statewide">' +
     "<h2>Statewide Coverage, Local Perspective</h2>" +
@@ -4876,7 +4865,19 @@ function aboutPage() {
     "<p>Editorial independence does not require the absence of opinions. It requires the freedom to question powerful institutions, scrutinize public officials, and follow the facts regardless of whom they favor.</p>" +
     "<p>Our allegiance is to our readers and to Colorado.</p>" +
     '</section>' +
-    '<blockquote class="about-pullquote">Our allegiance is to our readers and to Colorado.</blockquote>';
+    '<blockquote class="about-pullquote">Our allegiance is to our readers and to Colorado.</blockquote>' +
+    /* Founder block (owner orders, 2026-12-01): the founder's
+       illustrated portrait — never a photograph — with his name
+       and role, set just below the Independence & Ownership
+       section (and its pull-quote). */
+    '<section class="about-founder">' +
+    '<figure><img src="/images/founder-john-seaberry.webp?v=7" alt="Illustrated portrait of John Seaberry, founder and editor-in-chief of The Centennial Ledger: a full silver beard and mustache, a cream Stetson Open Road hat with its long center-crease crown tilted rakishly, and a blue-and-white seersucker suit">' +
+    '<figcaption>John Seaberry, Founder &amp; Editor-in-Chief. AI illustration.</figcaption></figure>' +
+    '<div class="about-section about-founder-text">' +
+    "<h2>About the Founder</h2>" +
+    "<p><strong>John Seaberry</strong> is the founder and editor-in-chief of The Centennial Ledger. He answers for everything the paper publishes — the reporting, the editorials, and the cartoons.</p>" +
+    "<p>The Ledger's editorial voice is his: follow the public's money, challenge official narratives, print the sources, and never mistake an official statement for the end of a story.</p>" +
+    '</div></section>';
   const closing =
     '<div class="about-closing">' +
     '<section>' +
