@@ -1700,12 +1700,12 @@ article.full figure.article-hero{margin:1.1rem 0}
 .about-head .about-tagline{margin:.3rem 0 0}
 .about-intro{margin-top:1.4rem}
 .about-founder{display:flex;gap:1.6rem;align-items:flex-start;margin:1.8rem 0 .4rem}
-.about-founder figure{flex:0 0 300px;margin:0}
+.about-founder figure{flex:0 0 360px;margin:0}
 .about-founder figure img{display:block;width:100%;height:auto}
-.about-founder figcaption{font-family:var(--font-ui);font-size:.8rem;color:var(--color-muted);margin-top:.45rem}
+.about-founder figcaption{font-style:italic;font-size:.8125rem;line-height:1.4;color:#444;text-align:center;padding:.45rem .3rem .15rem}
 .about-founder-text{flex:1 1 auto;min-width:0}
 .about-founder-text h2{margin-top:0}
-@media (max-width:760px){.about-founder{flex-direction:column}.about-founder figure{flex:none;width:min(300px,100%);margin:0 auto}}
+@media (max-width:760px){.about-founder{flex-direction:column}.about-founder figure{flex:none;width:min(360px,100%);margin:0 auto}}
 .about-intro p,.about-section p{margin:0 0 1em}
 .about-grid{display:grid;grid-template-columns:1fr}
 .about-mission p{font-weight:bold;font-style:italic}
