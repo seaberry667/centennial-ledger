@@ -4834,7 +4834,7 @@ function aboutPage() {
        illustrated portrait — never a photograph — with his name
        and role, between the intro and the coverage grid. */
     '<section class="about-founder">' +
-    '<figure><img src="/images/founder-john-seaberry.webp?v=6" alt="Illustrated portrait of John Seaberry, founder and editor-in-chief of The Centennial Ledger: a full silver beard and mustache, a cream Stetson Open Road hat with its long center-crease crown tilted rakishly, and a blue-and-white seersucker suit">' +
+    '<figure><img src="/images/founder-john-seaberry.webp?v=7" alt="Illustrated portrait of John Seaberry, founder and editor-in-chief of The Centennial Ledger: a full silver beard and mustache, a cream Stetson Open Road hat with its long center-crease crown tilted rakishly, and a blue-and-white seersucker suit">' +
     '<figcaption>John Seaberry, Founder &amp; Editor-in-Chief. AI illustration.</figcaption></figure>' +
     '<div class="about-section about-founder-text">' +
     "<h2>About the Founder</h2>" +
