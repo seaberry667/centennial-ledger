@@ -4118,14 +4118,21 @@ function articlePage(a, related, localStories, explainedRelated, podcast, briefD
   // the byline: no float, no crop, caption beneath.
   body += seriesBox(a);
   body += articleFigure(a, 'article-hero', { width: 1200 });
-  // The CORA records editorial carries the Scoreboard (owner order,
-  // 2026-12-01): the tracker board set into the article directly
-  // under its cartoon, linking through to the Federal Lawsuit
-  // Tracker.
-  if (a.slug === 'colorado-will-show-you-the-receipts-for-1116990') {
-    body += tracker.scoreboardArticleBox();
-  }
   body += '<div class="article-body">';
+  // The CORA records editorial carries the Scoreboard halfway
+  // through the article (owner order, 2026-12-01): inserted at the
+  // first section boundary past the body's midpoint, linking
+  // through to the Federal Lawsuit Tracker.
+  const CORA_SB_SLUG = 'colorado-will-show-you-the-receipts-for-1116990';
+  const sbTotalBlocks =
+    a.slug === CORA_SB_SLUG
+      ? sections.reduce(
+          (n, s) => n + (s.lead ? 1 : 0) + (s.paragraphs ? s.paragraphs.length : 0),
+          0
+        )
+      : 0;
+  let sbSeenBlocks = 0;
+  let sbPlaced = false;
   sections.forEach((s, i) => {
     // Colorado Explained pieces carry a "The Short Answer" section
     // that renders as a distinct summary box instead of a headed
@@ -4184,6 +4191,13 @@ function articlePage(a, related, localStories, explainedRelated, podcast, briefD
     // section (also when it is the only section), before the
     // second H2.
     if (i === 0) body += whyBox + leaderboardAdSlot();
+    if (a.slug === CORA_SB_SLUG && !sbPlaced) {
+      sbSeenBlocks += (s.lead ? 1 : 0) + (s.paragraphs ? s.paragraphs.length : 0);
+      if (sbSeenBlocks >= sbTotalBlocks / 2) {
+        body += tracker.scoreboardArticleBox();
+        sbPlaced = true;
+      }
+    }
   });
   if (!sections.length) body += whyBox + leaderboardAdSlot();
 
@@ -4812,7 +4826,7 @@ function aboutPage() {
        illustrated portrait — never a photograph — with his name
        and role, between the intro and the coverage grid. */
     '<section class="about-founder">' +
-    '<figure><img src="/images/founder-john-seaberry.webp" alt="Illustrated portrait of John Seaberry, founder and editor-in-chief of The Centennial Ledger: a silver handlebar mustache, a cream Stetson Open Road hat tilted rakishly, and a blue-and-white seersucker suit">' +
+    '<figure><img src="/images/founder-john-seaberry.webp?v=2" alt="Illustrated portrait of John Seaberry, founder and editor-in-chief of The Centennial Ledger: a full silver beard and mustache, a cream Stetson Open Road hat tilted rakishly, and a blue-and-white seersucker suit">' +
     '<figcaption>John Seaberry, Founder &amp; Editor-in-Chief. AI illustration.</figcaption></figure>' +
     '<div class="about-section about-founder-text">' +
     "<h2>About the Founder</h2>" +
