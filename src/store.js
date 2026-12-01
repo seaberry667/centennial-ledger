@@ -976,6 +976,43 @@ function applyCoraTrackerLink(article) {
   return changed;
 }
 
+/*
+ * Vanguard minutes source (owner order, 2026-12-01): the
+ * Vanguard story was single-sourced on KKTV; the school's
+ * signed October 14, 2026 board minutes document the loss
+ * directly (the board's statement read into the Treasurer's
+ * Report: financial fraud from an outside criminal element,
+ * unauthorized transfers during the bank transition, almost
+ * $2.8 million stolen). The swap appends the minutes to the
+ * article's sources — sources only, no text change — unless
+ * the URL is already listed, so later boots change nothing.
+ */
+const VANGUARD_MINUTES_SOURCE_2026_12_01 = {
+  slug: 'colorado-springs-school-reports-almost-2-8-million-missing-4g3su',
+  source: {
+    title:
+      'The Vanguard School Board of Directors meeting minutes, October 14, 2026',
+    url: 'https://thevanguardschool.com/document/10-14-2026-board-minutes-official/',
+  },
+};
+
+function applyVanguardMinutesSource(article) {
+  if (
+    !article ||
+    article.slug !== VANGUARD_MINUTES_SOURCE_2026_12_01.slug
+  )
+    return false;
+  if (!Array.isArray(article.sources)) article.sources = [];
+  if (
+    article.sources.some(
+      (s) => s && s.url === VANGUARD_MINUTES_SOURCE_2026_12_01.source.url
+    )
+  )
+    return false;
+  article.sources.push({ ...VANGUARD_MINUTES_SOURCE_2026_12_01.source });
+  return true;
+}
+
 const SCHOOLMISTRESS_BLURB_V3 = {
   slug: 'colorado-schoolmistress-teaches-tolerance-all-beliefs-are-equal-some-less-so',
   fromMarker: 'provided nobody takes religion too seriously',
@@ -1630,6 +1667,12 @@ class FileStore {
       if (applyCoraTrackerLink(a)) coraLinkChanged = true;
     }
     if (coraLinkChanged) this._save();
+    // Vanguard minutes source (see VANGUARD_MINUTES_SOURCE_2026_12_01 above).
+    let vanguardMinutesChanged = false;
+    for (const a of this.data.articles) {
+      if (applyVanguardMinutesSource(a)) vanguardMinutesChanged = true;
+    }
+    if (vanguardMinutesChanged) this._save();
     // Newsletter tables (2026-11-12): ensure the arrays exist, then
     // migrate legacy briefing subscribers once (idempotent: rows
     // already present in nlSubscribers are skipped by email).
@@ -2659,6 +2702,27 @@ class PgStore {
         await this.pool.query(
           'UPDATE articles SET sections = $2 WHERE slug = $1',
           [row.slug, JSON.stringify(probe.sections)]
+        );
+      }
+    }
+    // Vanguard minutes source (see VANGUARD_MINUTES_SOURCE_2026_12_01
+    // above): same guarded append as the file store's.
+    const vgMinRows = await this.pool.query(
+      'SELECT slug, sources FROM articles WHERE slug = $1',
+      [VANGUARD_MINUTES_SOURCE_2026_12_01.slug]
+    );
+    for (const row of vgMinRows.rows) {
+      const probe = {
+        slug: row.slug,
+        sources:
+          typeof row.sources === 'string'
+            ? JSON.parse(row.sources)
+            : row.sources || [],
+      };
+      if (applyVanguardMinutesSource(probe)) {
+        await this.pool.query(
+          'UPDATE articles SET sources = $2 WHERE slug = $1',
+          [row.slug, JSON.stringify(probe.sources)]
         );
       }
     }
