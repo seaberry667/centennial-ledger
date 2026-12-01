@@ -1698,6 +1698,13 @@ article.full figure.article-hero{margin:1.1rem 0}
    pages keep the narrow .static-page column above. */
 .about-head .about-tagline{margin:.3rem 0 0}
 .about-intro{margin-top:1.4rem}
+.about-founder{display:flex;gap:1.6rem;align-items:flex-start;margin:1.8rem 0 .4rem}
+.about-founder figure{flex:0 0 300px;margin:0}
+.about-founder figure img{display:block;width:100%;height:auto;border:1px solid var(--color-border)}
+.about-founder figcaption{font-family:var(--font-ui);font-size:.8rem;color:var(--color-muted);margin-top:.45rem}
+.about-founder-text{flex:1 1 auto;min-width:0}
+.about-founder-text h2{margin-top:0}
+@media (max-width:760px){.about-founder{flex-direction:column}.about-founder figure{flex:none;width:min(300px,100%);margin:0 auto}}
 .about-intro p,.about-section p{margin:0 0 1em}
 .about-grid{display:grid;grid-template-columns:1fr}
 .about-mission p{font-weight:bold;font-style:italic}
@@ -4801,6 +4808,17 @@ function aboutPage() {
     "<p>We believe good journalism should ask difficult questions, follow the public's money, challenge official narratives, and explain why events matter. We also believe a newspaper should have some personality. Serious reporting and a sharp editorial wit have shared newspaper pages for centuries. We see no reason to abandon that tradition.</p>" +
     "<p>Nothing appears on this site unreviewed. Every article is read and checked by a human editor before publication, and every story carries links to the sources behind it. The standards behind that process are published in full on our <a href=\"/editorial-standards\">Editorial Standards</a> page.</p>" +
     '</div>' +
+    /* Founder block (owner order, 2026-12-01): the founder's
+       illustrated portrait — never a photograph — with his name
+       and role, between the intro and the coverage grid. */
+    '<section class="about-founder">' +
+    '<figure><img src="/images/founder-john-seaberry.webp" alt="Illustrated portrait of John Seaberry, founder and editor-in-chief of The Centennial Ledger: a silver handlebar mustache, a cream Stetson Open Road hat tilted rakishly, and a blue-and-white seersucker suit">' +
+    '<figcaption>John Seaberry, Founder &amp; Editor-in-Chief. AI illustration.</figcaption></figure>' +
+    '<div class="about-section about-founder-text">' +
+    "<h2>About the Founder</h2>" +
+    "<p><strong>John Seaberry</strong> is the founder and editor-in-chief of The Centennial Ledger. He answers for everything the paper publishes — the reporting, the editorials, and the cartoons.</p>" +
+    "<p>The Ledger's editorial voice is his: follow the public's money, challenge official narratives, print the sources, and never mistake an official statement for the end of a story.</p>" +
+    '</div></section>' +
     '<div class="about-grid">' +
     '<section class="about-section about-s-statewide">' +
     "<h2>Statewide Coverage, Local Perspective</h2>" +

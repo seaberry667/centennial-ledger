@@ -1309,7 +1309,19 @@ app.get('/sitemap.xml', async (req, res) => {
           : [],
     })),
     { loc: base + '/subscribe', changefreq: 'monthly', priority: '0.5' },
-    { loc: base + '/about', changefreq: 'monthly', priority: '0.5' },
+    {
+      loc: base + '/about',
+      changefreq: 'monthly',
+      priority: '0.5',
+      images: [
+        {
+          loc: base + '/images/founder-john-seaberry.webp',
+          title: 'John Seaberry, Founder & Editor-in-Chief',
+          caption:
+            'Illustrated portrait of John Seaberry, founder and editor-in-chief of The Centennial Ledger. AI illustration.',
+        },
+      ],
+    },
     { loc: base + '/editorial-standards', changefreq: 'monthly', priority: '0.5' },
     { loc: base + '/privacy', changefreq: 'yearly', priority: '0.2' },
     { loc: base + '/terms', changefreq: 'yearly', priority: '0.2' },
