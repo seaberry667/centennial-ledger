@@ -510,7 +510,7 @@ const MONITOR = [
   ['Darren Patterson Christian Academy v. Roy', 'Appellate proceedings dependent on developments in St. Mary.'],
   ['NetChoice v. Weiser', 'Tenth Circuit appeal following the November 2025 preliminary injunction.'],
   ['HB25-1312 challenges', 'Awaiting further appellate action following November 16 arguments.'],
-  ["The Ledger's CORA requests to the Attorney General", "Awaiting the Department of Law's response — and any cost estimate — on the November 23, 2026 requests for the state's own litigation-cost records in the nine lost cases."],
+  ["The Ledger's CORA requests to the Attorney General", "The Department of Law replied on November 30, 2026 with an estimate of approximately $11,169.90 to produce the records — no breakdown by case or category. The Ledger has not approved the estimate."],
 ];
 
 const SOURCE_GROUPS = [
@@ -810,7 +810,7 @@ function renderTrackerPage(h) {
     'Nine of the twelve cases in this tracker have gone against Colorado. The state\'s only Supreme Court victory is Baca, its 2020 presidential electors case.',
     'Read the pattern for what it is: a state government using its power to squash citizens\' constitutional rights — speech, religion, conscience — whenever those rights stand in the way of the politics in charge. Again and again, the courts have had to remind Colorado that the Constitution outranks the Capitol.',
     'The documented settlements alone top $7.82 million, and they count only what Colorado paid the other side\'s lawyers — not the state\'s own legal bills.',
-    'The Ledger is after the rest of the bill. We have filed requests under the Colorado Open Records Act with the Attorney General\'s office for the state\'s own financial records — attorney hours, outside-counsel invoices, and settlement payments — and we will publish the full numbers when the state answers.',
+    'The Ledger is after the rest of the bill. We filed requests under the Colorado Open Records Act for the state\'s own financial records — attorney hours, outside-counsel invoices, and settlement payments. The Department of Law answered on November 30, 2026 with an estimate of about $11,169.90 just to produce the records, and no breakdown. The Ledger has not approved it.',
     'Two cases are still live — St. Mary at the Supreme Court and the HB25-1312 challenges — so the record, and the bill, are still growing.',
   ];
   /* CORA panel (owner order, 2026-11-27: make the Ledger's records
@@ -818,10 +818,11 @@ function renderTrackerPage(h) {
      under the Bill section head, ahead of the cost grid. */
   const coraPanel =
     '<section class="trk-cora" aria-label="The Ledger\'s open records request to the state">' +
-    '<div class="trk-cora-kicker">Colorado Open Records Act · Filed November 23, 2026</div>' +
+    '<div class="trk-cora-kicker">Colorado Open Records Act · Filed November 23, 2026 · State replied November 30, 2026</div>' +
     '<h3 class="trk-cora-title">The Ledger has asked the state for its own bill.</h3>' +
     '<p class="trk-cora-body">The figures in this tracker count only what Colorado has paid the other side\'s lawyers. They do not count what the state spent defending these cases itself — its own attorneys\' time, outside counsel, travel and administration. The Centennial Ledger has filed requests under the Colorado Open Records Act with the Attorney General\'s office for exactly those records in the lost cases in this tracker: the attorney hours recorded, outside-counsel invoices, travel reimbursements, and settlement and court-ordered fee payments.</p>' +
-    '<p class="trk-cora-status"><span class="trk-watch-dot" aria-hidden="true"></span><span>Status: awaiting the Department of Law\'s response. When the state answers, this tracker will be updated with what this litigation actually cost. If the state will not produce the numbers, this page will say that too.</span></p>' +
+    '<p class="trk-cora-body">Read the Ledger\'s editorial: <a href="/article/colorado-will-show-you-the-receipts-for-1116990">Colorado Will Show You the Receipts — for $11,169.90</a>.</p>' +
+    '<p class="trk-cora-status"><span class="trk-watch-dot" aria-hidden="true"></span><span>Status: the Department replied on November 30, 2026 with an estimate of approximately $11,169.90 to complete the requests — no breakdown by case or category, and an invitation to narrow them. The Ledger has not approved the estimate. When the records come out, this tracker will carry the full numbers.</span></p>' +
     '</section>';
 
   const billSection =
@@ -1129,4 +1130,12 @@ const TRACKER_IMAGES = [
   },
 ];
 
-module.exports = { renderTrackerPage, scoreboardRailBox, scoreboardPromoCard, TRACKER_PATH, TRACKER_IMAGES };
+/* Article-page iteration (owner order, 2026-12-01): the Scoreboard
+   board set into an article — the promo board in a wrapper that
+   gives it article-column placement. Counts come from
+   scoreboardPromoCard, so they can never drift from the tracker. */
+function scoreboardArticleBox() {
+  return '<div class="art-sb">' + scoreboardPromoCard() + '</div>';
+}
+
+module.exports = { renderTrackerPage, scoreboardRailBox, scoreboardPromoCard, scoreboardArticleBox, TRACKER_PATH, TRACKER_IMAGES };

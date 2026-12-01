@@ -1370,6 +1370,10 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none}
 @media (max-width:900px){.promo-sb-cols{grid-template-columns:1fr 1fr;row-gap:.8rem}.promo-sb-col{border-left:none}.promo-sb-col-cost{grid-column:1/-1}.promo-sb-title{font-size:1.15rem;letter-spacing:.2em;text-indent:.2em}}
 /* In the Politics grid the promo fills the first two spaces of the top row. */
 .grid-4col .promo-sb{grid-column:span 2;margin:0;max-width:none;height:100%}
+/* Article-page Scoreboard (owner order, 2026-12-01): the promo board set into an article's flow under its hero illustration. */
+.art-sb{margin:.4rem 0 1.4rem}
+.art-sb .promo-sb{margin:0 auto;max-width:640px}
+.trk-cora a{color:#e8c987;text-decoration:underline}
 .trk-tl-scroll{overflow-x:auto;padding:.2rem .1rem .9rem;scrollbar-width:thin}
 .trk-tl-h{display:grid;grid-template-columns:repeat(12,1fr);min-width:940px;position:relative}
 .trk-tl-h::before{content:'';position:absolute;left:4.2%;right:4.2%;top:34px;height:2px;background:#c9bfa5}
@@ -4107,6 +4111,13 @@ function articlePage(a, related, localStories, explainedRelated, podcast, briefD
   // the byline: no float, no crop, caption beneath.
   body += seriesBox(a);
   body += articleFigure(a, 'article-hero', { width: 1200 });
+  // The CORA records editorial carries the Scoreboard (owner order,
+  // 2026-12-01): the tracker board set into the article directly
+  // under its cartoon, linking through to the Federal Lawsuit
+  // Tracker.
+  if (a.slug === 'colorado-will-show-you-the-receipts-for-1116990') {
+    body += tracker.scoreboardArticleBox();
+  }
   body += '<div class="article-body">';
   sections.forEach((s, i) => {
     // Colorado Explained pieces carry a "The Short Answer" section

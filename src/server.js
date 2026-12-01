@@ -339,15 +339,24 @@ app.get('/', async (req, res) => {
   const newsPool = articles.filter(
     (a) => a.section !== 'opinion' && !isExplained(a)
   );
-  const lead = newsPool[0] || null;
-  const second = newsPool[1] || null;
+  // Homepage lead pin (owner order, 2026-12-01): the CORA records
+  // editorial runs as the home page feature even though it is an
+  // Opinion piece. While the pin stands it takes the lead slot and
+  // the news pool shifts one place down behind it; the Editorial
+  // Desk strip below skips it so the piece appears only once.
+  const PINNED_LEAD_SLUG = 'colorado-will-show-you-the-receipts-for-1116990';
+  const opinionPool = await store.listArticles({ section: 'opinion', limit: 10 });
+  const pinnedLead =
+    opinionPool.find((a) => a.slug === PINNED_LEAD_SLUG) || null;
+  const lead = pinnedLead || newsPool[0] || null;
+  const second = pinnedLead ? newsPool[0] || null : newsPool[1] || null;
   // Homepage feature grid (owner directive, 2026-11-21, revised the
   // same day): under the TWO full features, a grid of eight more
   // feature stories, two cards wide and four rows long — the next
   // most recent news stories after the full features, in the
   // compact card format. All ten featured stories are pulled out
   // of the shared pool so no story appears twice on the page.
-  const gridFeatures = newsPool.slice(2, 10);
+  const gridFeatures = pinnedLead ? newsPool.slice(1, 9) : newsPool.slice(2, 10);
   const featuredSlugs = new Set(
     [lead, second, ...gridFeatures].filter(Boolean).map((a) => a.slug)
   );
@@ -396,9 +405,8 @@ app.get('/', async (req, res) => {
   // but must not take the featured editorial spot). Null while the
   // store holds no editorial, and the strip is then absent.
   const opinion =
-    (await store.listArticles({ section: 'opinion', limit: 10 })).find(
-      (a) => !isSatire(a)
-    ) || null;
+    opinionPool.find((a) => !isSatire(a) && a.slug !== PINNED_LEAD_SLUG) ||
+    null;
   // How Colorado Works homepage module (owner directive,
   // 2026-11-13, superseding the 2026-11-08 TABOR-pinned curated
   // set): the latest explainer features big, followed by exactly
