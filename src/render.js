@@ -606,6 +606,15 @@ function tickerHtml() {
         '<a href="/article/' + esc(i.slug) + '">' + esc(i.headline) + '</a>'
     )
     .join('');
+  /* The duplicated group exists only to loop the scroll visually;
+     it is aria-hidden, so its links must also leave the tab order
+     (accessibility fix, 2026-12-01). */
+  const groupAriaHidden = items
+    .map(
+      (i) =>
+        '<a href="/article/' + esc(i.slug) + '" tabindex="-1">' + esc(i.headline) + '</a>'
+    )
+    .join('');
   const duration = Math.max(24, items.length * 9);
   return (
     '<div class="ticker" aria-label="' +
@@ -614,7 +623,7 @@ function tickerHtml() {
     '<div class="ticker-viewport"><div class="ticker-track" style="animation-duration:' +
     duration +
     's"><span class="ticker-group">' + group + '</span>' +
-    '<span class="ticker-group" aria-hidden="true">' + group + '</span></div></div></div>'
+    '<span class="ticker-group" aria-hidden="true">' + groupAriaHidden + '</span></div></div></div>'
   );
 }
 
@@ -797,9 +806,140 @@ function sportsRailBox(lines) {
 }
 
 const CSS = `
+/* latin */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(/fonts/archivo-var.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(/fonts/archivo-var.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(/fonts/archivo-var.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(/fonts/archivo-var.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(/fonts/archivo-var.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/playfair-var.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/playfair-var.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/fonts/playfair-var.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/source-serif-italic-var.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/source-serif-italic-var.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/source-serif-italic-var.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/source-serif-var.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/source-serif-var.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/source-serif-var.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 :root{
   --color-bg:#FFFFFF;--color-text:#111111;--color-red:#981E24;--color-navy:#102438;
-  --color-gold:#AA8548;--color-ivory:#F8F4EB;--color-border:#DED7C9;--color-muted:#777777;
+  --color-gold:#AA8548;--color-ivory:#F8F4EB;--color-border:#DED7C9;--color-muted:#5A5A5A;
   --font-headline:"Playfair Display",Georgia,serif;
   --font-body:"Source Serif 4",Georgia,serif;
   /* Sans roles follow the dev (newsroom) site's font system
@@ -997,6 +1137,10 @@ figure.art-figure figcaption{font-style:italic;font-size:.8125rem;line-height:1.
    (mobile fix, 2026-11-22). */
 .ad-slot{margin:1.2rem 0;text-align:center;max-width:100%;overflow:hidden}
 .ad-slot ins,.ad-slot iframe{max-width:100%}
+.ad-slot.ad-leaderboard{min-height:90px}
+.ad-slot.ad-incontent{min-height:90px}
+.card figure.art-figure{aspect-ratio:16/9;overflow:hidden}
+.card figure.art-figure img{width:100%;height:100%;object-fit:cover}
 /* Collapse ad slots Google leaves unfilled (owner directive,
    2026-11-22): while the site awaits AdSense review, an
    unfilled unit reserves hundreds of pixels of blank space.
@@ -1918,9 +2062,8 @@ function layout({ title, description, path, ogType = 'website', ogImage = '', og
 ${articleTags}${ogImage ? '<meta property="og:image" content="' + esc(ogImage) + '">\n' : ''}<meta name="twitter:card" content="summary_large_image">
 ${ogImage ? '<meta name="twitter:image" content="' + esc(ogImage) + '">\n' : ''}<meta name="twitter:title" content="${esc(ogTitle || title)}">
 <meta name="twitter:description" content="${esc(ogDescription || description)}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600;1,8..60,700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/source-serif-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/playfair-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>${CSS}</style>
 ${ld}
 ${adsense}
@@ -2029,7 +2172,7 @@ function readTimeMinutes(a) {
 function articleCard(a, opts = {}) {
   return (
     '<div class="card">' +
-    articleFigure(a, '', { noCaption: true, link: true, width: 600 }) +
+    articleFigure(a, '', { noCaption: true, link: true, width: 460 }) +
     // No red kicker above card headlines on section pages (owner
     // order, 2026-11-08): callers there pass { kicker: false }.
     (opts.kicker === false
@@ -2085,7 +2228,7 @@ function latestCard(a) {
   const excerpt = cardExcerpt(a);
   return (
     '<div class="latest-card">' +
-    articleFigure(a, '', { noCaption: true, link: true, width: 600 }) +
+    articleFigure(a, '', { noCaption: true, link: true, width: 460 }) +
     '<div class="kicker">' + esc(a.topicLabel || sectionName(a.section)) + '</div>' +
     '<h3><a href="/article/' + esc(a.slug) + '">' + esc(a.headline) + '</a></h3>' +
     (excerpt ? '<p>' + inline(excerpt) + '</p>' : '') +
@@ -2162,7 +2305,7 @@ function podcastBox(episode, briefDates) {
       inner +=
         '<a href="' + PODCAST_SPOTIFY_URL + '" target="_blank" rel="noopener">' +
         '<img class="podcast-art" src="' + esc(episode.image) +
-        '" alt="' + esc(artAlt) + '" loading="lazy"></a>';
+        '" alt="' + esc(artAlt) + '" width="560" height="560" loading="lazy"></a>';
     }
     inner +=
       (episode.publishedAt
@@ -2397,6 +2540,28 @@ function featureDivider() {
   return '<div class="feature-divider" aria-hidden="true"></div>';
 }
 
+/* Hero banner picture with resized variants (speed pass,
+ * 2026-12-01): the full-size banner WebPs ran 440-910 KB in the
+ * hero slot, which displays at most ~1290 CSS px wide. Variants
+ * at 1450w and 860w are generated from the masters with
+ * content-hashed filenames (src/hero-variants.json); browsers
+ * pick by viewport via srcset. Falls back to the original
+ * WebP/PNG pair when a banner has no variants. */
+const HERO_VARIANTS = require('./hero-variants.json');
+function heroPicture(file, alt, w, h) {
+  const v = HERO_VARIANTS[file];
+  if (!v) {
+    return '<picture>' +
+      '<source srcset="/' + file + '.webp" type="image/webp">' +
+      '<img src="/' + file + '.png" alt="' + esc(alt) + '" width="' + w + '" height="' + h + '">' +
+      '</picture>';
+  }
+  return '<picture>' +
+    '<source srcset="/' + v.w1450 + ' 1450w, /' + v.w860 + ' 860w" sizes="100vw" type="image/webp">' +
+    '<img src="/' + v.w1450 + '" alt="' + esc(alt) + '" width="' + w + '" height="' + h + '" fetchpriority="high">' +
+    '</picture>';
+}
+
 /** One-day Broncos win banner (owner order, 2026-11-22): emitted only
  * until 2026-11-24T01:15:00Z — 24 hours from placement — then the
  * homepage returns to normal with no further deploy. */
@@ -2458,10 +2623,7 @@ function seasonalHeroBanner() {
     alt = 'A Bronco in a 2027 top hat toasting the New Year with champagne under fireworks, engraving';
   }
   if (!file) return '';
-  return '<div class="win-banner"><picture>' +
-    '<source srcset="/' + file + '.webp" type="image/webp">' +
-    '<img src="/' + file + '.png" alt="' + alt + '" width="' + w + '" height="' + h + '">' +
-    '</picture></div>' + featureDivider();
+  return '<div class="win-banner">' + heroPicture(file, alt, w, h) + '</div>' + featureDivider();
 }
 
 /** Colorado event hero banners (owner order, 2026-11-24): sixteen
@@ -2517,10 +2679,7 @@ function eventHeroBanner() {
     const dayOfYear = Math.round((dayStart - yearStart) / 86400000) + 1;
     pick = open[dayOfYear % open.length];
   }
-  const pic = '<picture>' +
-    '<source srcset="/' + pick.file + '.webp" type="image/webp">' +
-    '<img src="/' + pick.file + '.png" alt="' + esc(pick.alt) + '" width="' + pick.w + '" height="' + pick.h + '">' +
-    '</picture>';
+  const pic = heroPicture(pick.file, pick.alt, pick.w, pick.h);
   const inner = pick.url
     ? '<a href="' + pick.url + '" target="_blank" rel="noopener">' + pic + '</a>'
     : pic;
@@ -2553,10 +2712,7 @@ function marketHeroBanner() {
   const yearStart = new Date(pv.year + '-01-01T12:00:00Z');
   const dayOfYear = Math.round((dayStart - yearStart) / 86400000) + 1;
   const pick = open[dayOfYear % open.length];
-  const pic = '<picture>' +
-    '<source srcset="/' + pick.file + '.webp" type="image/webp">' +
-    '<img src="/' + pick.file + '.png" alt="' + esc(pick.alt) + '" width="' + pick.w + '" height="' + pick.h + '">' +
-    '</picture>';
+  const pic = heroPicture(pick.file, pick.alt, pick.w, pick.h);
   const inner = pick.url
     ? '<a href="' + pick.url + '" target="_blank" rel="noopener">' + pic + '</a>'
     : pic;
@@ -2588,12 +2744,12 @@ function featureStory(a, opts = {}) {
   if (excerpt) {
     // Intro: the plate (with caption) floats right and the excerpt
     // text wraps around it. With no image the excerpt runs full width.
-    const fig = articleFigure(a, 'feature-figure', { link: true, width: 900 });
+    const fig = articleFigure(a, 'feature-figure', { link: true, width: 800 });
     s += fig
       ? '<div class="feature-intro">' + fig + '<div class="feature-excerpt">' + excerpt + '</div></div>'
       : '<div class="feature-excerpt">' + excerpt + '</div>';
   } else {
-    s += articleFigure(a, 'feature-figure', { link: true, width: 900 });
+    s += articleFigure(a, 'feature-figure', { link: true, width: 800 });
   }
   s +=
     '<div class="feature-actions"><a class="btn-read" href="/article/' + esc(a.slug) +
@@ -2933,7 +3089,7 @@ function editorialStrip(opinion) {
     // headlines (owner instruction, 2026-11-02).
     '<span class="editorial-headline">Editorial: ' + esc(opinion.headline) + '</span>' +
     '<div class="editorial-strip-row">' +
-    articleFigure(opinion, '', { noCaption: true, link: true, width: 900 }) +
+    articleFigure(opinion, '', { noCaption: true, link: true, width: 600 }) +
     '<div class="editorial-text">' +
     '<span class="editorial-label">From Our Editorial Desk</span>' +
     (excerpt ? '<div class="editorial-excerpt">' + excerpt + '</div>' : '') +
@@ -2968,7 +3124,7 @@ function explainedFeature(a, opts) {
   if (opts && opts.wrap) {
     let s =
       '<article class="explained-feature explained-feature--wrap">' +
-      articleFigure(a, 'explained-figure', { link: true, width: 700 }) +
+      articleFigure(a, 'explained-figure', { link: true, width: 640 }) +
       '<div class="kicker">' + esc(sectionName(a.section)) + '</div>' +
       '<h3 class="explained-feature-headline"><a href="/article/' +
       esc(a.slug) + '">' + esc(a.headline) + '</a></h3>' +
@@ -2982,7 +3138,7 @@ function explainedFeature(a, opts) {
   }
   let s =
     '<article class="explained-feature">' +
-    articleFigure(a, 'explained-figure', { link: true, width: 700 }) +
+    articleFigure(a, 'explained-figure', { link: true, width: 640 }) +
     '<div class="explained-feature-text"><div class="kicker">' +
     esc(sectionName(a.section)) +
     '</div>' +
@@ -3494,8 +3650,8 @@ function homePage({ lead, second, third, gridFeatures, latest, railGroups, lates
     // same format (the most recent news story after the lead,
     // selected by the home route), with the gold filigree divider
     // between features; then the feature-card grid.
-    if (second) features += featureDivider() + featureStory(second);
-    if (third) features += featureDivider() + featureStory(third);
+    if (second) features += featureDivider() + featureStory(second, { heading: 'h2' });
+    if (third) features += featureDivider() + featureStory(third, { heading: 'h2' });
     // Feature grid (owner directive, 2026-11-21, revised the same
     // day): eight more feature stories as compact cards in a grid
     // two wide and four long under the full features, picked by the
@@ -4121,7 +4277,7 @@ function articlePage(a, related, localStories, explainedRelated, podcast, briefD
   // Full-width hero illustration, in its own figure directly under
   // the byline: no float, no crop, caption beneath.
   body += seriesBox(a);
-  body += articleFigure(a, 'article-hero', { width: 1200 });
+  body += articleFigure(a, 'article-hero', { width: 1000 });
   body += '<div class="article-body">';
   // The CORA records editorial carries the Scoreboard in its
   // body (owner orders, 2026-12-01): placed after the section

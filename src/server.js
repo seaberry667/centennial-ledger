@@ -9,6 +9,7 @@
 
 const express = require('express');
 const path = require('path');
+const fs = require('fs');
 const sharp = require('sharp');
 const { createStore, SECTIONS, REGIONS, normalizeArticle, normalizeBriefPage, isSatire, sectionName } = require('./store');
 const render = require('./render');
@@ -28,6 +29,17 @@ function withDailyCover(ep, briefPages) {
   const ymd = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'America/Denver',
   }).format(new Date(ep.publishedAt));
+  /* Speed pass, 2026-12-01: when the episode's own cover is
+   * hosted on this site (public/images/podcast-cover-<date>.jpg),
+   * the box serves the local resized variant via /podcast-cover/
+   * instead of the feed's full-size episode image (a 3000x3000,
+   * ~2.8 MB file displayed at rail width). */
+  const localCover = path.join(
+    __dirname, '..', 'public', 'images', 'podcast-cover-' + ymd + '.jpg'
+  );
+  if (fs.existsSync(localCover)) {
+    return { ...ep, image: '/podcast-cover/' + ymd, imageAlt: ep.imageAlt || '' };
+  }
   const page = (briefPages || []).find((p) => p.date === ymd);
   if (page && page.illustration && page.illustration.src) {
     return {
@@ -53,6 +65,13 @@ app.use(express.urlencoded({ extended: false }));
 app.use(
   express.static(path.join(__dirname, '..', 'public'), {
     maxAge: 7 * 24 * 60 * 60 * 1000,
+    /* Self-hosted font files never change under their names
+     * (speed pass, 2026-12-01): cache them for a year. */
+    setHeaders: (res, filePath) => {
+      if (filePath.includes(path.sep + 'fonts' + path.sep)) {
+        res.set('Cache-Control', 'public, max-age=31536000, immutable');
+      }
+    },
   })
 );
 
@@ -516,6 +535,33 @@ const shareImageCache = new Map();
    WebP, so pages no longer inline full-size plates as data URIs.
    Keyed by slug+width, bounded like the share-image cache. */
 const resizedImageCache = new Map();
+/* Podcast episode covers at rail size (speed pass, 2026-12-01):
+ * serves public/images/podcast-cover-<date>.jpg resized to a
+ * 560px WebP. Episode covers never change after publication, so
+ * the response is immutable-cached for a year. */
+const podcastCoverCache = new Map();
+app.get('/podcast-cover/:date', async (req, res) => {
+  const date = req.params.date;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    return res.status(404).type('text').send('Not found');
+  }
+  let buf = podcastCoverCache.get(date);
+  if (!buf) {
+    try {
+      buf = await sharp(
+        path.join(__dirname, '..', 'public', 'images', 'podcast-cover-' + date + '.jpg')
+      )
+        .resize({ width: 560, height: 560, fit: 'cover' })
+        .webp({ quality: 78 })
+        .toBuffer();
+    } catch (err) {
+      return res.status(404).type('text').send('Not found');
+    }
+    podcastCoverCache.set(date, buf);
+  }
+  res.set('Cache-Control', 'public, max-age=31536000, immutable');
+  return res.type('image/webp').send(buf);
+});
 app.get('/img/:slug', async (req, res) => {
   // Accept an optional .png/.jpg suffix: a conventional image
   // filename is the safest shape for scrapers, and the suffix also
@@ -571,7 +617,7 @@ app.get('/img/:slug', async (req, res) => {
         resizedImageCache.delete(resizedImageCache.keys().next().value);
       }
     }
-    res.set('Cache-Control', 'public, max-age=86400');
+    res.set('Cache-Control', 'public, max-age=31536000, immutable');
     return res.type(variant.type).send(variant.buf);
   }
   let out = shareImageCache.get(slug + ':' + imgVersion);
@@ -597,7 +643,7 @@ app.get('/img/:slug', async (req, res) => {
       shareImageCache.delete(shareImageCache.keys().next().value);
     }
   }
-  res.set('Cache-Control', 'public, max-age=86400');
+  res.set('Cache-Control', 'public, max-age=31536000, immutable');
   return res.type(out.type).send(out.buf);
 });
 
