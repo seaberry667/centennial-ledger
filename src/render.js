@@ -2430,6 +2430,11 @@ function seasonalHeroBanner() {
   } else if (day >= '2026-11-27' && day <= '2026-11-29') {
     file = 'hero-skiing-2026'; w = 1929; h = 764;
     alt = 'A Bronco skiing down a Colorado mountain slope, engraving';
+  } else if (day === '2026-12-24' || day === '2026-12-25') {
+    // Owner order 2026-12-01: the Bronco & Blucifer gift-exchange banner
+    // takes Christmas Eve and Christmas Day, ahead of the Christmas banner.
+    file = 'hero-gift-exchange-2026'; w = 3840; h = 640;
+    alt = 'The Denver Bronco and Blucifer exchanging Christmas gifts under a Christmas tree, color engraving';
   } else if (day >= '2026-12-21' && day <= '2026-12-25') {
     file = 'hero-christmas-2026'; w = 1568; h = 724;
     alt = 'A Bronco opening a Christmas gift — a Broncos jersey — on the couch, engraving';
