@@ -4119,19 +4119,29 @@ function articlePage(a, related, localStories, explainedRelated, podcast, briefD
   body += seriesBox(a);
   body += articleFigure(a, 'article-hero', { width: 1200 });
   body += '<div class="article-body">';
-  // The CORA records editorial carries the Scoreboard halfway
-  // through the article (owner order, 2026-12-01): inserted at the
-  // first section boundary past the body's midpoint, linking
-  // through to the Federal Lawsuit Tracker.
+  // The CORA records editorial carries the Scoreboard in its
+  // body (owner orders, 2026-12-01): placed after the section
+  // just before the body's midpoint — the first section boundary
+  // past halfway, moved up one section — linking through to the
+  // Federal Lawsuit Tracker.
   const CORA_SB_SLUG = 'colorado-will-show-you-the-receipts-for-1116990';
-  const sbTotalBlocks =
-    a.slug === CORA_SB_SLUG
-      ? sections.reduce(
-          (n, s) => n + (s.lead ? 1 : 0) + (s.paragraphs ? s.paragraphs.length : 0),
-          0
-        )
-      : 0;
-  let sbSeenBlocks = 0;
+  let sbPlaceAfter = -1;
+  if (a.slug === CORA_SB_SLUG && sections.length) {
+    const sbCounts = sections.map(
+      (s) => (s.lead ? 1 : 0) + (s.paragraphs ? s.paragraphs.length : 0)
+    );
+    const sbTotal = sbCounts.reduce((n, c) => n + c, 0);
+    let sbCum = 0;
+    let sbCross = sbCounts.length - 1;
+    for (let k = 0; k < sbCounts.length; k++) {
+      sbCum += sbCounts[k];
+      if (sbCum >= sbTotal / 2) {
+        sbCross = k;
+        break;
+      }
+    }
+    sbPlaceAfter = Math.max(0, sbCross - 1);
+  }
   let sbPlaced = false;
   sections.forEach((s, i) => {
     // Colorado Explained pieces carry a "The Short Answer" section
@@ -4191,12 +4201,9 @@ function articlePage(a, related, localStories, explainedRelated, podcast, briefD
     // section (also when it is the only section), before the
     // second H2.
     if (i === 0) body += whyBox + leaderboardAdSlot();
-    if (a.slug === CORA_SB_SLUG && !sbPlaced) {
-      sbSeenBlocks += (s.lead ? 1 : 0) + (s.paragraphs ? s.paragraphs.length : 0);
-      if (sbSeenBlocks >= sbTotalBlocks / 2) {
-        body += tracker.scoreboardArticleBox();
-        sbPlaced = true;
-      }
+    if (i === sbPlaceAfter && !sbPlaced) {
+      body += tracker.scoreboardArticleBox();
+      sbPlaced = true;
     }
   });
   if (!sections.length) body += whyBox + leaderboardAdSlot();
