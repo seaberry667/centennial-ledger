@@ -1372,7 +1372,8 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none}
 .grid-4col .promo-sb{grid-column:span 2;margin:0;max-width:none;height:100%}
 /* Article-page Scoreboard (owner order, 2026-12-01): the promo board set into an article's flow under its hero illustration. */
 .art-sb{margin:.4rem 0 1.4rem}
-.art-sb .promo-sb{margin:0 auto;max-width:640px}
+.art-sb .promo-sb{margin:0;max-width:none}
+.art-sb .promo-sb-line{font-size:.9rem;line-height:1.5;margin:.8rem 0 0}
 .trk-cora a{color:#e8c987;text-decoration:underline}
 .trk-tl-scroll{overflow-x:auto;padding:.2rem .1rem .9rem;scrollbar-width:thin}
 .trk-tl-h{display:grid;grid-template-columns:repeat(12,1fr);min-width:940px;position:relative}
