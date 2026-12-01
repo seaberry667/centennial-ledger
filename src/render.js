@@ -4871,13 +4871,13 @@ function aboutPage() {
     "<p>The Centennial Ledger is an independently owned and operated publication. We are not affiliated with any political party, candidate, political campaign, or government agency.</p>" +
     "<p>We are transparent about how this publication operates: our editorial practices and standards are published on this site, our stories carry their sources, and bylines identify the desk responsible for each piece — News Desk for reporting, Editorial Desk for opinion.</p>" +
     "<p>Editorial independence does not require the absence of opinions. It requires the freedom to question powerful institutions, scrutinize public officials, and follow the facts regardless of whom they favor.</p>" +
-    "<p>Our allegiance is to our readers and to Colorado.</p>" +
+    "<p>Colorado is our home, its people are our purpose, and the truth is our obligation.</p>" +
     '</section>' +
     /* Founder block (owner orders, 2026-12-01): the founder's
        illustrated portrait — never a photograph — with his name
        and role, set just below the Independence & Ownership
-       section; the "Our allegiance" pull-quote sits below the
-       founder section (owner order, 2026-12-01). */
+       section; the pull-quote sits below the founder section
+       (owner orders, 2026-12-01). */
     '<section class="about-founder">' +
     '<figure><img src="/images/founder-john-seaberry.webp?v=7" alt="Illustrated portrait of John Seaberry, founder and editor-in-chief of The Centennial Ledger: a full silver beard and mustache, a cream Stetson Open Road hat with its long center-crease crown tilted rakishly, and a blue-and-white seersucker suit">' +
     '<figcaption>John Seaberry, Founder &amp; Editor-in-Chief. AI illustration.</figcaption></figure>' +
@@ -4886,7 +4886,14 @@ function aboutPage() {
     "<p><strong>John Seaberry</strong> is the founder and editor-in-chief of The Centennial Ledger. He answers for everything the paper publishes — the reporting, the editorials, and the cartoons.</p>" +
     "<p>The Ledger's editorial voice is his: follow the public's money, challenge official narratives, print the sources, and never mistake an official statement for the end of a story.</p>" +
     '</div></section>' +
-    '<blockquote class="about-pullquote">Our allegiance is to our readers and to Colorado.</blockquote>';
+    '<blockquote class="about-pullquote">Colorado is our home, its people are our purpose, and the truth is our obligation.</blockquote>' +
+    /* Closing statement section (owner order, 2026-12-01): the
+       owner's sentence in the page's standard section style, as
+       the last word of the main flow before Corrections. */
+    '<section class="about-section">' +
+    "<h2>An Informed People</h2>" +
+    "<p>Colorado's future belongs to its people, and an informed people will always be its greatest strength.</p>" +
+    '</section>';
   const closing =
     '<div class="about-closing">' +
     '<section>' +
