@@ -1320,6 +1320,12 @@ app.get('/sitemap.xml', async (req, res) => {
           caption:
             'Illustrated portrait of John Seaberry, founder and editor-in-chief of The Centennial Ledger. AI illustration.',
         },
+        {
+          loc: base + '/images/newsroom-bronco.webp',
+          title: 'The Centennial Ledger Newsroom',
+          caption:
+            'The Ledger Bronco at the news desk, under the paper\'s section boards. AI illustration.',
+        },
       ],
     },
     { loc: base + '/editorial-standards', changefreq: 'monthly', priority: '0.5' },

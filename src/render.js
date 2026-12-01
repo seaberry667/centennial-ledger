@@ -1699,6 +1699,9 @@ article.full figure.article-hero{margin:1.1rem 0}
    pages keep the narrow .static-page column above. */
 .about-head .about-tagline{margin:.3rem 0 0}
 .about-intro{margin-top:1.4rem}
+.about-newsroom{margin:1.6rem 0 .4rem}
+.about-newsroom img{display:block;width:100%;height:auto}
+.about-newsroom figcaption{font-style:italic;font-size:.8125rem;line-height:1.4;color:#444;text-align:center;padding:.45rem .3rem .15rem}
 .about-founder{display:flex;gap:1.6rem;align-items:flex-start;margin:1.8rem 0 .4rem}
 .about-founder figure{flex:0 0 360px;margin:0}
 .about-founder figure img{display:block;width:100%;height:auto}
@@ -4830,6 +4833,11 @@ function aboutPage() {
     "<p>We believe good journalism should ask difficult questions, follow the public's money, challenge official narratives, and explain why events matter. We also believe a newspaper should have some personality. Serious reporting and a sharp editorial wit have shared newspaper pages for centuries. We see no reason to abandon that tradition.</p>" +
     "<p>Nothing appears on this site unreviewed. Every article is read and checked by a human editor before publication, and every story carries links to the sources behind it. The standards behind that process are published in full on our <a href=\"/editorial-standards\">Editorial Standards</a> page.</p>" +
     '</div>' +
+    /* Newsroom Bronco banner (owner-supplied art, emailed
+       2026-12-01): full width below the opening paragraphs,
+       before the first two-column stretch. */
+    '<figure class="about-newsroom"><img src="/images/newsroom-bronco.webp" alt="Engraved illustration of the Ledger Bronco at work at the news desk: reading copy at a typewriter under a desk lamp, coffee mug at hand, beneath a wall sign reading The Centennial Ledger and boards for Politics, Business and Taxes, Energy and Environment, Education and Health, and Local">' +
+    '<figcaption>The hardest-working desk in Colorado news. AI illustration.</figcaption></figure>' +
     '<div class="about-grid">' +
     '<section class="about-section about-s-statewide">' +
     "<h2>Statewide Coverage, Local Perspective</h2>" +
