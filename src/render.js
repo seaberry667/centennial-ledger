@@ -1119,6 +1119,50 @@ h2.headline,h1.headline{font-family:var(--font-headline);font-weight:800;line-he
    directive, 2026-11-21): plain content paragraphs, no box. */
 .section-intro{margin:.2rem 0 1.2rem}
 .section-intro p{margin:0 0 .7em;line-height:1.55}
+/* Section landing pages for Sports & Outdoors and Arts & Culture
+   (owner layout samples, 2026-12-02): centered display H1 with an
+   italic tagline, a two-column body — lead story and card grid at
+   left, the section's recurring-feature modules and a trending
+   list at right — then a strip of feature tiles and a resources
+   band. Illustrations in the owner's samples are carried by the
+   stories' own plates; the modules are typographic. */
+.section-tagline{text-align:center;font-style:italic;font-family:var(--font-body);font-size:1.12rem;color:#444;margin:.1rem 0 1.3rem}
+.landing-layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:0 2.2rem;align-items:start}
+.landing-rail{display:flex;flex-direction:column;gap:1.1rem}
+.feature-module{border:1px solid var(--color-border);border-top:3px solid var(--color-text);background:#fff;padding:.95rem 1.05rem 1.05rem}
+.feature-module-title{font-family:var(--font-ui);font-weight:800;text-transform:uppercase;letter-spacing:.07em;font-size:1.02rem;margin:0 0 .3rem;line-height:1.25}
+.feature-module-topics{font-family:var(--font-ui);font-size:.72rem;text-transform:uppercase;letter-spacing:.09em;color:var(--color-red);margin-bottom:.45rem}
+.feature-module-blurb{font-size:.94rem;line-height:1.45;color:#333;margin:0 0 .55rem}
+.feature-module-latest{display:block;font-family:var(--font-headline);font-weight:700;font-size:1rem;line-height:1.3;text-decoration:none;margin-bottom:.5rem}
+.feature-module-latest:hover{text-decoration:underline}
+.feature-module-cta{font-family:var(--font-ui);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;color:var(--color-red);text-decoration:none}
+.feature-module-cta:hover{text-decoration:underline}
+.feature-module-soon{font-size:.9rem;color:#666;font-style:italic;margin:0}
+.trending-box{border:1px solid var(--color-border);border-top:3px solid var(--color-text);background:var(--color-ivory);padding:.95rem 1.05rem 1.05rem}
+.trending-title{font-family:var(--font-ui);font-weight:800;text-transform:uppercase;letter-spacing:.07em;font-size:1.02rem;margin:0 0 .6rem}
+.trending-list{list-style:none;margin:0;padding:0;counter-reset:trend}
+.trending-list li{display:flex;gap:.7rem;padding:.5rem 0;border-top:1px solid var(--color-border)}
+.trending-list li:first-child{border-top:0;padding-top:0}
+.trending-num{font-family:var(--font-headline);font-weight:800;font-size:1.35rem;color:var(--color-red);line-height:1;flex:0 0 1.6rem;text-align:center}
+.trending-list a{font-family:var(--font-headline);font-weight:700;font-size:.98rem;line-height:1.3;text-decoration:none}
+.trending-list a:hover{text-decoration:underline}
+.feature-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin:1.6rem 0 .4rem}
+.feature-tile{border:1px solid var(--color-border);border-top:2px solid var(--color-gold);background:#fff;padding:.8rem .9rem .9rem}
+.feature-tile-title{font-family:var(--font-ui);font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.9rem;margin:0 0 .3rem;line-height:1.3}
+.feature-tile p{font-size:.88rem;line-height:1.42;color:#333;margin:0 0 .45rem}
+.feature-tile a{font-family:var(--font-ui);font-weight:700;text-transform:uppercase;letter-spacing:.07em;font-size:.74rem;color:var(--color-red);text-decoration:none}
+.feature-tile a:hover{text-decoration:underline}
+.resources-band{border-top:4px double var(--color-text);border-bottom:4px double var(--color-text);margin:1.8rem 0 .4rem;padding:1.1rem 0 1.2rem}
+.resources-title{font-family:var(--font-headline);font-weight:800;font-size:1.45rem;text-align:center;margin:0 0 1rem}
+.resources-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;text-align:center}
+.resources-grid h4{font-family:var(--font-ui);font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.92rem;margin:0 0 .3rem}
+.resources-grid p{font-size:.88rem;line-height:1.42;color:#333;margin:0 0 .45rem}
+.resources-grid a{font-family:var(--font-ui);font-weight:700;text-transform:uppercase;letter-spacing:.07em;font-size:.74rem;color:var(--color-red);text-decoration:none}
+.resources-grid a:hover{text-decoration:underline}
+@media (max-width:900px){
+  .landing-layout{grid-template-columns:minmax(0,1fr)}
+  .landing-rail{margin-top:1.4rem}
+}
 /* Listing-page grids (owner directive, 2026-11-21): exactly four
    cards wide on desktop, collapsing on narrower screens. */
 .grid-4col{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -3913,6 +3957,89 @@ function homePage({ lead, second, third, gridFeatures, latest, railGroups, lates
   });
 }
 
+/**
+ * Recurring features of the two 2026-12-02 sections (owner
+ * charter, files/sports-arts-culture-charter-2026-12-02.md).
+ * Installments are matched by headline prefix — a feature story's
+ * headline begins with the feature's name ("The Snow Report: …") —
+ * and the landing page links each module to the newest match.
+ * rail: the three modules in the right rail of the owner's layout
+ * samples; the rest run as tiles under the main columns.
+ */
+const SECTION_FEATURES = {
+  'sports-outdoors': {
+    tagline: 'From the stadium to the summit.',
+    rail: [
+      { name: 'The Colorado Scoreboard', topics: ['Scores', 'Standings', 'Schedules'], blurb: 'Daily scores, standings, schedules, and the developments that matter in Colorado sports.', cta: 'Live scores, standings & more' },
+      { name: 'The Snow Report', topics: ['Resort Conditions', 'New Snow Totals', 'Weather Outlook'], blurb: 'Daily snowfall, resort conditions, terrain, and ski industry news.', cta: 'See the latest snow report' },
+      { name: 'Field & Stream Report', topics: ['Hunting Seasons', 'Fishing Conditions', 'Wildlife Updates'], blurb: 'Weekly hunting, fishing, wildlife, and recreational access news.', cta: 'Get the field & stream report' },
+    ],
+    tiles: [
+      { name: 'Colorado Rodeo Roundup', blurb: 'Results, standings, and standout competitors from Colorado\u2019s rodeo circuit.', cta: 'See the latest roundup' },
+      { name: 'The Great Outdoors', blurb: 'Hiking, camping, skiing, and more across Colorado\u2019s public lands.', cta: 'Explore Colorado outdoors' },
+      { name: 'Friday Night Colorado', blurb: 'Scores, stories, and standout players from across the state.', cta: 'This week\u2019s coverage' },
+    ],
+    resourcesTitle: 'Resources for Colorado Sports & Outdoors Fans',
+    resources: [
+      { label: 'Schedules', note: 'Games, events and key dates across Colorado.', cta: 'View schedules', feature: 'The Colorado Scoreboard' },
+      { label: 'Standings', note: 'Pro, college and high school standings.', cta: 'See standings', feature: 'The Colorado Scoreboard' },
+      { label: 'Ski Conditions', note: 'Resort reports, snow totals and weather outlooks.', cta: 'Check conditions', feature: 'The Snow Report' },
+      { label: 'Hunting & Fishing Seasons', note: 'Dates, regulations and license information.', cta: 'See seasons', feature: 'Field & Stream Report' },
+      { label: 'Trail & Public Lands', note: 'Closures, new access and project updates across the state.', cta: 'View updates', feature: 'The Great Outdoors' },
+    ],
+  },
+  'arts-culture': {
+    tagline: 'The people, places, sounds, and traditions that make Colorado, Colorado.',
+    rail: [
+      { name: 'The Colorado Weekend', topics: ['Arts', 'Music', 'Festivals', 'Things to Do'], blurb: 'Your statewide guide to the best events, shows, and experiences this weekend in Colorado.', cta: 'See this weekend\u2019s picks' },
+      { name: 'The Colorado Soundstage', topics: ['Local Artists to Know', 'New Music Releases', 'Venue Spotlights', 'Colorado Music News'], blurb: 'Weekly music news, concert announcements, and independent artists.', cta: 'Explore the Soundstage' },
+      { name: 'Made in Colorado', topics: ['Local Makers & Artisans', 'Food & Drink Creators', 'Design & Craftsmanship', 'Small-Business Stories'], blurb: 'Weekly profiles of Colorado craftsmen, creators, and distinctive businesses.', cta: 'Meet Colorado\u2019s makers' },
+    ],
+    tiles: [
+      { name: 'Colorado Originals', blurb: 'The artists, creators, and cultural leaders shaping the state today.', cta: 'Explore the series' },
+      { name: 'The Living West', blurb: 'How Western heritage still lives — in art, fashion, food, and everyday life.', cta: 'Read now' },
+      { name: 'The Red Rocks Report', blurb: 'Concerts, announcements, and behind-the-scenes news from the iconic stage.', cta: 'See the latest' },
+      { name: 'Colorado on Screen', blurb: 'Film and television developments with meaningful Colorado connections.', cta: 'Watch & read' },
+      { name: 'The Colorado Institution', blurb: 'The enduring places, events, and traditions that define Colorado culture.', cta: 'Explore the institutions' },
+    ],
+    resourcesTitle: 'Resources for Colorado Arts & Culture Fans',
+    resources: [
+      { label: 'Concerts', note: 'Statewide shows, tours, and on-sale dates.', cta: 'See concerts', feature: 'The Red Rocks Report' },
+      { label: 'Festivals', note: 'Music, film, food, art, and cultural festivals across Colorado.', cta: 'Browse festivals', feature: 'The Colorado Weekend' },
+      { label: 'Weekend Events', note: 'Top picks for things to do around the state.', cta: 'This weekend', feature: 'The Colorado Weekend' },
+      { label: 'Museums & Theater', note: 'Exhibitions, shows, and performing arts happenings.', cta: 'See happenings', feature: 'The Colorado Institution' },
+      { label: 'Cultural Calendars', note: 'A statewide roundup of arts, music, film, and heritage events.', cta: 'View calendars', feature: 'The Colorado Weekend' },
+    ],
+  },
+};
+
+/** Newest article whose headline opens with the feature's name. */
+function latestFeatureStory(articles, featureName) {
+  const prefix = String(featureName || '').toLowerCase();
+  if (!prefix) return null;
+  return (
+    articles.find((a) =>
+      String(a.headline || '').toLowerCase().startsWith(prefix)
+    ) || null
+  );
+}
+
+function featureModule(f, articles) {
+  const story = latestFeatureStory(articles, f.name);
+  return (
+    '<section class="feature-module"><h3 class="feature-module-title">' + esc(f.name) + '</h3>' +
+    (f.topics
+      ? '<div class="feature-module-topics">' + f.topics.map((t) => esc(t)).join(' &middot; ') + '</div>'
+      : '') +
+    '<p class="feature-module-blurb">' + esc(f.blurb) + '</p>' +
+    (story
+      ? '<a class="feature-module-latest" href="/article/' + esc(story.slug) + '">' + esc(story.headline) + '</a>' +
+        '<a class="feature-module-cta" href="/article/' + esc(story.slug) + '">' + esc(f.cta) + ' &rarr;</a>'
+      : '<p class="feature-module-soon">First installment on the way.</p>') +
+    '</section>'
+  );
+}
+
 function sectionPage({ section, articles, page: rawPage }) {
   const name = sectionName(section);
   const jsonLd = [
@@ -4005,6 +4132,106 @@ function sectionPage({ section, articles, page: rawPage }) {
     // .final-ad wrapper so its spacing matches the top ad (owner
     // directive, same day).
     '<div class="final-ad">' + leaderboardAdSlot() + '</div>';
+  return layout({
+    title: fitTitle(meta.title + (pg.page > 1 ? ' — Page ' + pg.page : ''), 70),
+    description: fitDescription(meta.description),
+    path: '/section/' + section,
+    jsonLd,
+    activeNav: section,
+    body,
+  });
+}
+
+/**
+ * Landing page for Sports & Outdoors and Arts & Culture (owner
+ * layout samples, 2026-12-02): centered H1 and tagline, the lead
+ * story and card grid in the main column, the section's feature
+ * modules and a trending list in the right rail, feature tiles
+ * and a resources band below, and the newsletter box at the foot.
+ * The long SECTION_DESCRIPTIONS intro is not repeated here — the
+ * tagline carries the page's opening, and the meta description
+ * carries the search copy.
+ */
+function sectionLandingPage({ section, articles, page: rawPage }) {
+  const name = sectionName(section);
+  const spec = SECTION_FEATURES[section];
+  const meta = SECTION_META[section] || {
+    title: 'Colorado ' + name.toLowerCase() + ' news: state coverage and analysis',
+    description:
+      'Colorado ' + name.toLowerCase() + ' news reported with the facts first and the original sources linked, from communities across the state. Read the latest stories here.',
+  };
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: name + ' | ' + SITE_NAME,
+      url: absUrl('/section/' + section),
+      isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: siteUrl() + '/' },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      itemListElement: articles.map((a, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: absUrl('/article/' + a.slug),
+        name: a.headline,
+      })),
+    },
+  ];
+  const h1 = 'Colorado ' + name + (/news$/i.test(name) ? '' : ' News');
+  const pg = paginateListing(articles, rawPage);
+  let body = leaderboardAdSlot() +
+    '<h1 class="headline" style="font-size:2.4rem;text-align:center">' + esc(h1) + '</h1>' +
+    (spec ? '<p class="section-tagline">' + esc(spec.tagline) + '</p>' : '');
+  if (!articles.length) {
+    body += '<p>No stories in this section yet. Check back after the next edition.</p>';
+  } else if (pg.page === 1 && spec) {
+    const trending = articles.slice(1, 6);
+    const rail =
+      spec.rail.map((f) => featureModule(f, articles)).join('') +
+      (trending.length
+        ? '<section class="trending-box"><h3 class="trending-title">Trending in ' + esc(name) + '</h3><ol class="trending-list">' +
+          trending.map((a, i) =>
+            '<li><span class="trending-num">' + (i + 1) + '</span><a href="/article/' + esc(a.slug) + '">' + esc(a.headline) + '</a></li>'
+          ).join('') + '</ol></section>'
+        : '');
+    const main =
+      (pg.featured ? featureDivider() + featureStory(pg.featured, { heading: 'h2' }) + featureDivider() : '') +
+      paginatedCardGrid(pg.grid, '');
+    body +=
+      '<div class="landing-layout"><div class="landing-main">' + main + '</div>' +
+      '<aside class="landing-rail">' + rail + '</aside></div>' +
+      '<div class="feature-tiles">' +
+      spec.tiles.map((f) => {
+        const story = latestFeatureStory(articles, f.name);
+        return (
+          '<div class="feature-tile"><h4 class="feature-tile-title">' + esc(f.name) + '</h4><p>' + esc(f.blurb) + '</p>' +
+          (story
+            ? '<a href="/article/' + esc(story.slug) + '">' + esc(f.cta) + ' &rarr;</a>'
+            : '')
+          + '</div>'
+        );
+      }).join('') +
+      '</div>' +
+      '<section class="resources-band"><h2 class="resources-title">' + esc(spec.resourcesTitle) + '</h2><div class="resources-grid">' +
+      spec.resources.map((r) => {
+        const story = latestFeatureStory(articles, r.feature);
+        const href = story ? '/article/' + esc(story.slug) : '/section/' + section;
+        return (
+          '<div><h4>' + esc(r.label) + '</h4><p>' + esc(r.note) + '</p>' +
+          '<a href="' + href + '">' + esc(r.cta) + ' &rarr;</a></div>'
+        );
+      }).join('') +
+      '</div></section>' +
+      briefingBox(false, 'section');
+  } else {
+    body +=
+      (pg.featured ? featureDivider() + featureStory(pg.featured, { heading: 'h2' }) + featureDivider() : '') +
+      paginatedCardGrid(pg.grid, '');
+  }
+  body += listingPager('/section/' + section, pg.page, pg.totalPages);
+  body += '<div class="final-ad">' + leaderboardAdSlot() + '</div>';
   return layout({
     title: fitTitle(meta.title + (pg.page > 1 ? ' — Page ' + pg.page : ''), 70),
     description: fitDescription(meta.description),
@@ -5284,6 +5511,7 @@ module.exports = {
   fmtDate,
   homePage,
   sectionPage,
+  sectionLandingPage,
   lawsuitTrackerPage,
   localHubPage,
   localRegionPage,

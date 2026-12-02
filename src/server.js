@@ -541,6 +541,12 @@ app.get('/section/:slug', async (req, res) => {
   if (section.slug === 'local') {
     return res.type('html').send(render.localHubPage({ articles, page: req.query.page }));
   }
+  // Sports & Outdoors and Arts & Culture get the landing layout
+  // from the owner's samples (2026-12-02): feature modules,
+  // trending rail, feature tiles, resources band.
+  if (section.slug === 'sports-outdoors' || section.slug === 'arts-culture') {
+    return res.type('html').send(render.sectionLandingPage({ section: section.slug, articles, page: req.query.page }));
+  }
   res.type('html').send(render.sectionPage({ section: section.slug, articles, page: req.query.page }));
 });
 
