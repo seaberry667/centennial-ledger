@@ -1596,17 +1596,19 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none}
    in a dark slot, its latest result, and its next game. */
 .sports-board{background:linear-gradient(180deg,#437350 0%,#386040 45%,#2e5134 100%);border:5px solid #21402a;box-shadow:inset 0 0 0 2px rgba(246,240,220,.55),inset 0 2px 0 rgba(255,255,255,.16),0 10px 28px rgba(20,40,26,.28);color:#f6f0dc;padding:1.25rem 1.4rem 1.15rem;margin:0 0 1.6rem}
 .sports-board .sb-head{text-align:center;border-bottom:3px solid rgba(246,240,220,.85);padding-bottom:.8rem;margin-bottom:.4rem}
-.sports-board .sb-title{font:800 1.75rem 'Archivo',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#f6f0dc;text-indent:.3em}
-.sports-board .sb-sub{font:700 .76rem 'Archivo',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:rgba(246,240,220,.85);margin-top:.4rem;text-indent:.24em}
+.sports-board .sb-title{font:800 1.3rem 'Archivo',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#f6f0dc;text-indent:.22em}
+.sports-board .sb-sub{font:700 .72rem 'Archivo',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,240,220,.85);margin-top:.35rem;text-indent:.2em}
 .sports-board .sb-sub a{color:#f6f0dc;text-decoration:underline;text-underline-offset:3px}
-.sports-board .sb-group{font:800 .8rem 'Archivo',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#f6f0dc;border-bottom:2px solid rgba(246,240,220,.4);padding:.85rem 0 .45rem;text-indent:.05em}
-.sports-board .sb-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem 1.2rem;align-items:center;padding:.62rem 0;border-bottom:1px solid rgba(246,240,220,.22)}
+.sports-board .sb-group{font:800 .76rem 'Archivo',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#f6f0dc;border-bottom:2px solid rgba(246,240,220,.4);padding:.8rem 0 .4rem;text-indent:.05em}
+.sports-board .sb-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem 1.2rem;align-items:center;padding:.55rem 0;border-bottom:1px solid rgba(246,240,220,.22)}
 .sports-board .sb-row:last-child{border-bottom:none}
-.sports-board .sb-team{font:800 1.02rem 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#f6f0dc}
-.sports-board .sb-latest{font-size:.94rem;line-height:1.45;color:rgba(246,240,220,.92);margin-top:.18rem}
-.sports-board .sb-right{display:flex;flex-direction:column;align-items:flex-end;gap:.35rem}
-.sports-board .sb-slot{display:inline-flex;align-items:center;justify-content:center;background:#1d3323;border:1px solid rgba(246,240,220,.35);box-shadow:inset 0 3px 8px rgba(0,0,0,.6),inset 0 -1px 0 rgba(246,240,220,.12);font:800 1.5rem 'Archivo',sans-serif;line-height:1.05;color:#f6f0dc;padding:.22rem .7rem;min-width:4.4rem;font-variant-numeric:tabular-nums}
-.sports-board .sb-next{font:700 .68rem 'Archivo',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:rgba(246,240,220,.85);text-align:right}
+.sports-board .sb-team{font:800 .95rem 'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#f6f0dc}
+.sports-board .sb-rec{font-weight:600;letter-spacing:.05em;color:rgba(246,240,220,.88)}
+.sports-board .sb-latest{font-size:.92rem;line-height:1.45;color:rgba(246,240,220,.92);margin-top:.15rem}
+.sports-board .sb-right{display:flex;flex-direction:column;align-items:flex-end;gap:.3rem}
+.sports-board .sb-slot{display:inline-flex;align-items:center;justify-content:center;background:#1d3323;border:1px solid rgba(246,240,220,.35);box-shadow:inset 0 3px 8px rgba(0,0,0,.6),inset 0 -1px 0 rgba(246,240,220,.12);font:800 1.12rem 'Archivo',sans-serif;line-height:1.05;color:#f6f0dc;padding:.18rem .55rem;min-width:3.6rem;font-variant-numeric:tabular-nums}
+.sports-board .sb-scorenote{font:700 .66rem 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(246,240,220,.85);text-align:right}
+.sports-board .sb-next{font:700 .66rem 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#e8c96a;text-align:right}
 @media (max-width:640px){.sports-board{padding:1rem .9rem}.sports-board .sb-title{font-size:1.25rem;letter-spacing:.2em;text-indent:.2em}.sports-board .sb-slot{font-size:1.2rem;min-width:3.6rem}}
 /* Politics listing promo as the Scoreboard itself (owner order, 2026-11-29). */
 .promo-sb{display:block;text-decoration:none;background:linear-gradient(180deg,#437350 0%,#386040 45%,#2e5134 100%);border:4px solid #21402a;box-shadow:inset 0 0 0 2px rgba(246,240,220,.55),0 4px 12px rgba(20,40,26,.2);color:#f6f0dc;padding:.95rem 1.1rem .9rem;margin:1.2rem auto .4rem;max-width:600px;transition:transform .15s ease,box-shadow .15s ease}
@@ -4045,26 +4047,28 @@ function sectionTaglineHtml(key, style) {
  * story; a row's `next` is omitted when no game is confirmed.
  */
 const SPORTS_SCOREBOARD = {
-  asOf: 'Wednesday, December 2, 2026',
+  asOf: 'Results through Tuesday, December 1, 2026',
   groups: [
     {
       label: 'Professional',
       rows: [
-        { team: 'Denver Broncos', record: '8-3', latest: 'Tied for first place in the AFC West.', next: 'Next: vs. Miami — Sun, 2:05 p.m. MT' },
-        { team: 'Colorado Avalanche', record: '17-7-3', latest: 'Won 6-3 at Boston — a fifth straight win.', next: '' },
-        { team: 'Denver Nuggets', record: '11-8', latest: 'Lost 112-99 at Detroit; Nikola Jokić had 28 points and 18 rebounds.', next: '' },
-        { team: 'Colorado Rockies', record: 'Offseason', latest: 'Rebuilding the rotation: $74 million committed, including Drew Peterson and Patrick Sandoval.', next: '' },
-        { team: 'Colorado Rapids', record: 'Offseason', latest: 'Exercised defender Miguel Navarro\u2019s contract option.', next: '' },
+        { team: 'Denver Broncos', record: '8-3', latest: 'Idle since Nov. 27; tied for first in the AFC West, 5-0 at home.', score: '5-27', scoreNote: 'Lost at Pittsburgh', next: 'Next: vs. Miami — Sun, 2:05 p.m. MT' },
+        { team: 'Colorado Avalanche', record: '17-7-3', latest: 'A fifth straight win; Makar scored twice, Landeskog a goal and two assists.', score: '6-3', scoreNote: 'Won at Boston', next: 'Next: at Detroit — Thu, 5 p.m. MT' },
+        { team: 'Denver Nuggets', record: '11-8', latest: 'A second straight loss; Jokić led Denver with 28 points and 18 rebounds.', score: '99-112', scoreNote: 'Lost at Detroit', next: 'Next: at Philadelphia — tonight, 5 p.m. MT' },
+        { team: 'Colorado Rockies', record: 'Offseason', latest: 'Rotation rebuilt: Luis Castillo and Davis Martin acquired, David Peterson and Patrick Sandoval signed — $74 million committed.', score: '', scoreNote: '', next: '' },
+        { team: 'Colorado Rapids', record: 'Offseason', latest: 'Defender Miguel Navarro signed permanently from Talleres through June 2029.', score: '', scoreNote: '', next: '' },
       ],
     },
     {
       label: 'College',
       rows: [
-        { team: 'Colorado Buffaloes', record: '5-7', latest: 'Football season complete. Deion Sanders returns in 2027, the athletic director confirmed Monday.', next: '' },
-        { team: 'Colorado State Rams', record: '3-9', latest: 'Jim Mora fired for cause on Dec. 1; the coaching search is underway.', next: '' },
-        { team: 'Air Force Falcons', record: '9-3', latest: 'Football regular season complete; bowl assignment pending.', next: '' },
-        { team: 'Denver Pioneers Hockey', record: 'No. 7', latest: 'Ranked seventh in the nation.', next: '' },
-        { team: 'CU vs. CSU Basketball', record: 'Rivalry', latest: 'The Rocky Mountain Showdown on the hardwood.', next: 'Saturday in Boulder' },
+        { team: 'Colorado Buffaloes Football', record: '5-7', latest: 'Season complete behind 306 rushing yards; Deion Sanders returns in 2027.', score: '47-28', scoreNote: 'Beat UCF', next: '' },
+        { team: 'Colorado State Rams Football', record: '3-9', latest: 'Jim Mora fired for cause on Dec. 1; the coaching search is underway.', score: '', scoreNote: '', next: '' },
+        { team: 'Air Force Falcons Football', record: '9-3', latest: 'The state\u2019s best mark; a four-game win streak ended Friday.', score: '19-42', scoreNote: 'Lost at New Mexico', next: 'Next: bowl assignment pending' },
+        { team: 'Denver Pioneers Hockey', record: '10-4-2', latest: 'Ranked No. 7; unbeaten in regulation in 12 straight, after a weekend split at Boston University.', score: '2-3 OT', scoreNote: 'Lost at Boston U.', next: 'Next: vs. North Dakota — Fri & Sat' },
+        { team: 'Colorado College Hockey', record: '8-7-1', latest: 'Ranked No. 20 in the USA Hockey poll.', score: '', scoreNote: '', next: 'Next: at Arizona State — Fri & Sat' },
+        { team: 'Colorado Buffaloes Basketball', record: '4-4', latest: 'A rout of the Miners on Tuesday night.', score: '88-56', scoreNote: 'Beat UTEP', next: 'Next: vs. Colorado State — Sat, Boulder' },
+        { team: 'Colorado State Rams Basketball', record: '6-3', latest: 'A second straight win on Tuesday night.', score: '95-74', scoreNote: 'Beat UT Arlington', next: 'Next: at Colorado — Sat, Boulder' },
       ],
     },
   ],
@@ -4084,9 +4088,12 @@ function sportsScoreboard(articles) {
         g.rows
           .map(
             (r) =>
-              '<div class="sb-row"><div><div class="sb-team">' + esc(r.team) + '</div>' +
+              '<div class="sb-row"><div><div class="sb-team">' + esc(r.team) +
+              ' <span class="sb-rec">(' + esc(r.record) + ')</span></div>' +
               '<div class="sb-latest">' + esc(r.latest) + '</div></div>' +
-              '<div class="sb-right"><span class="sb-slot">' + esc(r.record) + '</span>' +
+              '<div class="sb-right">' +
+              (r.score ? '<span class="sb-slot">' + esc(r.score) + '</span>' : '') +
+              (r.scoreNote ? '<span class="sb-scorenote">' + esc(r.scoreNote) + '</span>' : '') +
               (r.next ? '<span class="sb-next">' + esc(r.next) + '</span>' : '') +
               '</div></div>'
           )
@@ -4293,13 +4300,14 @@ function sectionLandingPage({ section, articles, page: rawPage }) {
         : '');
     const main =
       // No section-break divider above the first headline on the
-      // new section pages (owner order, 2026-12-02); the divider
-      // after the lead story stays. On Sports & Outdoors the big
-      // green scoreboard sits directly under the feature article
-      // (owner order, 2026-12-02), ahead of the divider.
+      // new section pages (owner order, 2026-12-02). On Sports &
+      // Outdoors the section-break PNG sits between the feature
+      // article and the green scoreboard (owner order, 2026-12-02);
+      // on Arts & Culture the divider follows the lead story as
+      // before.
       (pg.featured ? featureStory(pg.featured, { heading: 'h2' }) : '') +
-      (section === 'sports-outdoors' ? sportsScoreboard(articles) : '') +
       (pg.featured ? featureDivider() : '') +
+      (section === 'sports-outdoors' ? sportsScoreboard(articles) : '') +
       paginatedCardGrid(pg.grid, '');
     body +=
       '<div class="landing-layout"><div class="landing-main">' + main + '</div>' +
