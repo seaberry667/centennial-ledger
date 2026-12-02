@@ -1108,6 +1108,13 @@ figure.art-figure figcaption{font-style:italic;font-size:.8125rem;line-height:1.
 /* ---------- Briefing signup panel ---------- */
 .briefing{background:var(--color-ivory);border:1px solid var(--color-gold);padding:18px;margin:1.4rem 0}
 .briefing .briefing-kicker{color:var(--color-red);font-family:var(--font-ui);font-size:.82rem;font-weight:bold;letter-spacing:.14em;text-transform:uppercase}
+/* Google Favorites rail module (owner order, 2026-12-02): inherits the
+   .briefing cream box; heading reuses .briefing-kicker. No rounded
+   corners, shadows or gradients — plain editorial furniture. */
+.google-favorites-box{text-align:center}
+.google-favorites-box .favorites-copy{font-size:.9rem;line-height:1.45;margin:.55rem 0 .7rem}
+.google-favorites-box .favorites-btn{display:flex;justify-content:center;min-height:40px}
+.google-favorites-box .favorites-fallback{font-size:.9rem;color:var(--color-red);text-decoration:underline}
 .briefing .briefing-title{font-family:var(--font-headline);font-weight:700;font-size:1.75rem;line-height:1.15;margin:.35rem 0 .5rem}
 .briefing .briefing-tag{margin:0 0 .8rem;font-style:italic}
 .briefing form{display:flex;flex-direction:column;gap:.5rem;margin-top:.6rem}
@@ -2044,6 +2051,8 @@ function layout({ title, description, path, ogType = 'website', ogImage = '', og
   gtag('js', new Date());
   gtag('config', 'G-K8M2GTSM4D');
 </script>
+<!-- Google Favorites (preferred source) library: loaded once, sitewide -->
+<script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="UqshzzuCgZVhRdVyE8HdU96yZw1hMI8SbgJ8Ii1Tnuw">
@@ -2116,6 +2125,7 @@ ${body}
       <div class="footer-col">
         <h3>Stay Connected</h3>
         <ul>
+          <li><a class="google-favorites-link" href="https://www.google.com/preferences/favorites?q=centennialledger.com" target="_blank" rel="noopener">Add to Google Favorites</a></li>
           <li><a href="https://www.facebook.com/centennialledger" target="_blank" rel="noopener">Facebook</a></li>
           <li><a href="https://www.instagram.com/centennialledger" target="_blank" rel="noopener">Instagram</a></li>
           <li><a href="https://open.spotify.com/show/5r0ObdqenGKnYskuKRxWrX" target="_blank" rel="noopener">Spotify</a></li>
@@ -2139,6 +2149,7 @@ ${body}
   </div>
 </footer>
 ${NAV_SCRIPT}
+${FAVORITES_SCRIPT}
 ${SAVE_SCRIPT}${SHARE_SCRIPT}
 </body>
 </html>`;
@@ -2365,6 +2376,26 @@ function podcastBox(episode, briefDates) {
 }
 
 /**
+ * Google Favorites module (owner order, 2026-12-02): sits in the rail
+ * directly under the podcast box — above the Scoreboard box on the
+ * homepage — wherever that rail is shared. Google's publisher.js
+ * (loaded once in the head) renders the official button into the
+ * attribute div; if the library does not load, FAVORITES_SCRIPT
+ * reveals the deeplink fallback below. Copy is the owner's, verbatim.
+ */
+function googleFavoritesBox() {
+  return (
+    '<section class="briefing google-favorites-box" aria-label="Add The Centennial Ledger to your Google favorites">' +
+    '<div class="briefing-kicker">Make Us a Favorite</div>' +
+    '<p class="favorites-copy">See more independent Colorado news from The Centennial Ledger in Google Search, Discover and AI-powered search results.</p>' +
+    '<div class="favorites-btn"><div google-add-preferred-source-btn></div></div>' +
+    '<a class="favorites-fallback" href="https://www.google.com/preferences/favorites?q=centennialledger.com" target="_blank" rel="noopener" hidden>Add The Centennial Ledger to your Google favorites</a>' +
+    '<noscript><a class="favorites-fallback" href="https://www.google.com/preferences/favorites?q=centennialledger.com" target="_blank" rel="noopener">Add The Centennial Ledger to your Google favorites</a></noscript>' +
+    '</section>'
+  );
+}
+
+/**
  * Compact contextual signup module: an email field plus hidden
  * topic/region preselections, posting to /subscribe-quick. Used at
  * the end of articles and on section and region pages. After the
@@ -2437,6 +2468,27 @@ function regionCheckboxes(selected) {
  * closing the menu resets the submenu to collapsed; a fresh page
  * load always starts collapsed.
  */
+/* Google Favorites analytics + fallback (owner order, 2026-12-02):
+ * GA4 impression/click events with a placement parameter (sidebar /
+ * footer) — a click is engagement only, never a completed favorite,
+ * which happens inside Google's flow. If Google's publisher.js has
+ * not rendered the button after a few seconds, reveal the deeplink
+ * fallback inside the rail module. */
+const FAVORITES_SCRIPT =
+  '<script>(function(){' +
+  'function fire(n,p){if(typeof gtag==="function"){try{gtag("event",n,{placement:p});}catch(e){}}}' +
+  'function watch(el,n,p){if(!el)return;if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){fire(n,p);io.disconnect();}});},{threshold:0.4});io.observe(el);}else{fire(n,p);}}' +
+  'var box=document.querySelector(".google-favorites-box");' +
+  'if(box){watch(box,"google_favorites_impression","sidebar");' +
+  'box.addEventListener("click",function(){fire("google_favorites_click","sidebar");},true);' +
+  'setTimeout(function(){var slot=box.querySelector("[google-add-preferred-source-btn]");' +
+  'if(slot&&!slot.children.length){var fb=box.querySelector(".favorites-fallback");if(fb){fb.hidden=false;}' +
+  'var wrap=box.querySelector(".favorites-btn");if(wrap){wrap.style.display="none";}}},4000);}' +
+  'var link=document.querySelector(".google-favorites-link");' +
+  'if(link){watch(link,"google_favorites_impression","footer");' +
+  'link.addEventListener("click",function(){fire("google_favorites_click","footer");});}' +
+  '})();</script>';
+
 const NAV_SCRIPT =
   '<script>(function(){' +
   'var nav=document.querySelector("nav.main");' +
@@ -3691,6 +3743,9 @@ function homePage({ lead, second, third, gridFeatures, latest, railGroups, lates
       '<div class="home-layout"><div class="home-features">' + features + '</div>' +
       '<aside class="home-rail" aria-label="Sidebar">' +
       podcastBox(podcast, briefDates) +
+      // Google Favorites module directly under the podcast box and
+      // above the Scoreboard box (owner order, 2026-12-02).
+      googleFavoritesBox() +
       // Tracker scoreboard box at the head of the rail groups,
       // above Politics (owner order, 2026-11-29).
       tracker.scoreboardRailBox() +
@@ -4438,6 +4493,7 @@ function articlePage(a, related, localStories, explainedRelated, podcast, briefD
   body +=
     '<aside class="article-rail" aria-label="Sidebar">' +
     podcastBox(podcast, briefDates) +
+    googleFavoritesBox() +
     (aGroups.length
       ? '<section class="rail-latest" aria-label="Latest stories by section">' +
         aGroups.map(railSectionGroup).join('') + '</section>'
