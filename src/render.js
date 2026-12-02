@@ -1589,6 +1589,25 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none}
 .rail-sb-cost{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid rgba(246,240,220,.7);margin-top:.75rem;padding-top:.6rem;font:700 .68rem 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f6f0dc}
 .rail-sb-cost strong{font-size:1.02rem;letter-spacing:.04em}
 .rail-sb-more{margin-top:.55rem;text-align:center;font:700 .66rem 'Archivo',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(246,240,220,.88)}
+/* Sports page scoreboard (owner order, 2026-12-02): a big green
+   scoreboard under the Sports & Outdoors feature article — the
+   tracker board's Fenway-green language carried to real sports:
+   every Colorado pro and major college team with its record hung
+   in a dark slot, its latest result, and its next game. */
+.sports-board{background:linear-gradient(180deg,#437350 0%,#386040 45%,#2e5134 100%);border:5px solid #21402a;box-shadow:inset 0 0 0 2px rgba(246,240,220,.55),inset 0 2px 0 rgba(255,255,255,.16),0 10px 28px rgba(20,40,26,.28);color:#f6f0dc;padding:1.25rem 1.4rem 1.15rem;margin:0 0 1.6rem}
+.sports-board .sb-head{text-align:center;border-bottom:3px solid rgba(246,240,220,.85);padding-bottom:.8rem;margin-bottom:.4rem}
+.sports-board .sb-title{font:800 1.75rem 'Archivo',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#f6f0dc;text-indent:.3em}
+.sports-board .sb-sub{font:700 .76rem 'Archivo',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:rgba(246,240,220,.85);margin-top:.4rem;text-indent:.24em}
+.sports-board .sb-sub a{color:#f6f0dc;text-decoration:underline;text-underline-offset:3px}
+.sports-board .sb-group{font:800 .8rem 'Archivo',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#f6f0dc;border-bottom:2px solid rgba(246,240,220,.4);padding:.85rem 0 .45rem;text-indent:.05em}
+.sports-board .sb-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem 1.2rem;align-items:center;padding:.62rem 0;border-bottom:1px solid rgba(246,240,220,.22)}
+.sports-board .sb-row:last-child{border-bottom:none}
+.sports-board .sb-team{font:800 1.02rem 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#f6f0dc}
+.sports-board .sb-latest{font-size:.94rem;line-height:1.45;color:rgba(246,240,220,.92);margin-top:.18rem}
+.sports-board .sb-right{display:flex;flex-direction:column;align-items:flex-end;gap:.35rem}
+.sports-board .sb-slot{display:inline-flex;align-items:center;justify-content:center;background:#1d3323;border:1px solid rgba(246,240,220,.35);box-shadow:inset 0 3px 8px rgba(0,0,0,.6),inset 0 -1px 0 rgba(246,240,220,.12);font:800 1.5rem 'Archivo',sans-serif;line-height:1.05;color:#f6f0dc;padding:.22rem .7rem;min-width:4.4rem;font-variant-numeric:tabular-nums}
+.sports-board .sb-next{font:700 .68rem 'Archivo',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:rgba(246,240,220,.85);text-align:right}
+@media (max-width:640px){.sports-board{padding:1rem .9rem}.sports-board .sb-title{font-size:1.25rem;letter-spacing:.2em;text-indent:.2em}.sports-board .sb-slot{font-size:1.2rem;min-width:3.6rem}}
 /* Politics listing promo as the Scoreboard itself (owner order, 2026-11-29). */
 .promo-sb{display:block;text-decoration:none;background:linear-gradient(180deg,#437350 0%,#386040 45%,#2e5134 100%);border:4px solid #21402a;box-shadow:inset 0 0 0 2px rgba(246,240,220,.55),0 4px 12px rgba(20,40,26,.2);color:#f6f0dc;padding:.95rem 1.1rem .9rem;margin:1.2rem auto .4rem;max-width:600px;transition:transform .15s ease,box-shadow .15s ease}
 .promo-sb:hover{text-decoration:none;transform:translateY(-2px);box-shadow:inset 0 0 0 2px rgba(246,240,220,.55),0 8px 18px rgba(20,40,26,.28)}
@@ -4017,6 +4036,74 @@ function sectionTaglineHtml(key, style) {
   return '<p class="section-tagline"' + (style ? ' style="' + style + '"' : '') + '>' + esc(t) + '</p>';
 }
 
+/**
+ * Sports scoreboard data (owner order, 2026-12-02): the board on
+ * the Sports & Outdoors landing page. Seeded from the verified
+ * launch-day Scoreboard story (2026-12-02); this block is the
+ * update point — refresh it from each new Colorado Scoreboard
+ * story as the daily feature runs. Facts only as verified in the
+ * story; a row's `next` is omitted when no game is confirmed.
+ */
+const SPORTS_SCOREBOARD = {
+  asOf: 'Wednesday, December 2, 2026',
+  groups: [
+    {
+      label: 'Professional',
+      rows: [
+        { team: 'Denver Broncos', record: '8-3', latest: 'Tied for first place in the AFC West.', next: 'Next: vs. Miami — Sun, 2:05 p.m. MT' },
+        { team: 'Colorado Avalanche', record: '17-7-3', latest: 'Won 6-3 at Boston — a fifth straight win.', next: '' },
+        { team: 'Denver Nuggets', record: '11-8', latest: 'Lost 112-99 at Detroit; Nikola Jokić had 28 points and 18 rebounds.', next: '' },
+        { team: 'Colorado Rockies', record: 'Offseason', latest: 'Rebuilding the rotation: $74 million committed, including Drew Peterson and Patrick Sandoval.', next: '' },
+        { team: 'Colorado Rapids', record: 'Offseason', latest: 'Exercised defender Miguel Navarro\u2019s contract option.', next: '' },
+      ],
+    },
+    {
+      label: 'College',
+      rows: [
+        { team: 'Colorado Buffaloes', record: '5-7', latest: 'Football season complete. Deion Sanders returns in 2027, the athletic director confirmed Monday.', next: '' },
+        { team: 'Colorado State Rams', record: '3-9', latest: 'Jim Mora fired for cause on Dec. 1; the coaching search is underway.', next: '' },
+        { team: 'Air Force Falcons', record: '9-3', latest: 'Football regular season complete; bowl assignment pending.', next: '' },
+        { team: 'Denver Pioneers Hockey', record: 'No. 7', latest: 'Ranked seventh in the nation.', next: '' },
+        { team: 'CU vs. CSU Basketball', record: 'Rivalry', latest: 'The Rocky Mountain Showdown on the hardwood.', next: 'Saturday in Boulder' },
+      ],
+    },
+  ],
+};
+
+/**
+ * The big green scoreboard for the Sports & Outdoors landing page
+ * (owner order, 2026-12-02), rendered under the feature article.
+ * Links to the newest Colorado Scoreboard story when one exists.
+ */
+function sportsScoreboard(articles) {
+  const story = latestFeatureStory(articles || [], 'The Colorado Scoreboard');
+  const groups = SPORTS_SCOREBOARD.groups
+    .map(
+      (g) =>
+        '<div class="sb-group">' + esc(g.label) + '</div>' +
+        g.rows
+          .map(
+            (r) =>
+              '<div class="sb-row"><div><div class="sb-team">' + esc(r.team) + '</div>' +
+              '<div class="sb-latest">' + esc(r.latest) + '</div></div>' +
+              '<div class="sb-right"><span class="sb-slot">' + esc(r.record) + '</span>' +
+              (r.next ? '<span class="sb-next">' + esc(r.next) + '</span>' : '') +
+              '</div></div>'
+          )
+          .join('')
+    )
+    .join('');
+  return (
+    '<section class="sports-board" aria-label="The Colorado Scoreboard">' +
+    '<div class="sb-head"><div class="sb-title">The Colorado Scoreboard</div>' +
+    '<div class="sb-sub">' + esc(SPORTS_SCOREBOARD.asOf) +
+    (story ? ' &middot; <a href="/article/' + esc(story.slug) + '">Read today\u2019s full Scoreboard</a>' : '') +
+    '</div></div>' +
+    groups +
+    '</section>'
+  );
+}
+
 /** Newest article whose headline opens with the feature's name. */
 function latestFeatureStory(articles, featureName) {
   const prefix = String(featureName || '').toLowerCase();
@@ -4207,8 +4294,12 @@ function sectionLandingPage({ section, articles, page: rawPage }) {
     const main =
       // No section-break divider above the first headline on the
       // new section pages (owner order, 2026-12-02); the divider
-      // after the lead story stays.
-      (pg.featured ? featureStory(pg.featured, { heading: 'h2' }) + featureDivider() : '') +
+      // after the lead story stays. On Sports & Outdoors the big
+      // green scoreboard sits directly under the feature article
+      // (owner order, 2026-12-02), ahead of the divider.
+      (pg.featured ? featureStory(pg.featured, { heading: 'h2' }) : '') +
+      (section === 'sports-outdoors' ? sportsScoreboard(articles) : '') +
+      (pg.featured ? featureDivider() : '') +
       paginatedCardGrid(pg.grid, '');
     body +=
       '<div class="landing-layout"><div class="landing-main">' + main + '</div>' +
@@ -4234,8 +4325,9 @@ function sectionLandingPage({ section, articles, page: rawPage }) {
           '<a href="' + href + '">' + esc(r.cta) + ' &rarr;</a></div>'
         );
       }).join('') +
-      '</div></section>' +
-      briefingBox(false, 'section');
+      '</div></section>';
+      // No newsletter box at the foot of the two new section
+      // pages (owner order, 2026-12-02).
   } else {
     body +=
       (pg.featured ? featureStory(pg.featured, { heading: 'h2' }) + featureDivider() : '') +
