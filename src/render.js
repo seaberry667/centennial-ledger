@@ -1129,7 +1129,7 @@ h2.headline,h1.headline{font-family:var(--font-headline);font-weight:800;line-he
    band. Illustrations in the owner's samples are carried by the
    stories' own plates; the modules are typographic. */
 .section-tagline{text-align:center;font-style:italic;font-family:var(--font-body);font-size:1.12rem;color:#444;margin:.1rem 0 1.3rem}
-.landing-layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:0 2.2rem;align-items:start}
+.landing-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0 2.2rem;align-items:start}
 .landing-rail{display:flex;flex-direction:column;gap:1.1rem}
 .feature-module{border:1px solid var(--color-border);border-top:3px solid var(--color-text);background:#fff;padding:.95rem 1.05rem 1.05rem}
 .feature-module-title{font-family:var(--font-ui);font-weight:800;text-transform:uppercase;letter-spacing:.07em;font-size:1.02rem;margin:0 0 .3rem;line-height:1.25}
@@ -4194,6 +4194,9 @@ function sectionLandingPage({ section, articles, page: rawPage }) {
   } else if (pg.page === 1 && spec) {
     const trending = articles.slice(1, 6);
     const rail =
+      // Find Us on Google box at the top of the right column
+      // (owner order, 2026-12-02), above the feature modules.
+      googleFavoritesBox() +
       spec.rail.map((f) => featureModule(f, articles)).join('') +
       (trending.length
         ? '<section class="trending-box"><h3 class="trending-title">Trending in ' + esc(name) + '</h3><ol class="trending-list">' +
@@ -4202,7 +4205,10 @@ function sectionLandingPage({ section, articles, page: rawPage }) {
           ).join('') + '</ol></section>'
         : '');
     const main =
-      (pg.featured ? featureDivider() + featureStory(pg.featured, { heading: 'h2' }) + featureDivider() : '') +
+      // No section-break divider above the first headline on the
+      // new section pages (owner order, 2026-12-02); the divider
+      // after the lead story stays.
+      (pg.featured ? featureStory(pg.featured, { heading: 'h2' }) + featureDivider() : '') +
       paginatedCardGrid(pg.grid, '');
     body +=
       '<div class="landing-layout"><div class="landing-main">' + main + '</div>' +
@@ -4232,7 +4238,7 @@ function sectionLandingPage({ section, articles, page: rawPage }) {
       briefingBox(false, 'section');
   } else {
     body +=
-      (pg.featured ? featureDivider() + featureStory(pg.featured, { heading: 'h2' }) + featureDivider() : '') +
+      (pg.featured ? featureStory(pg.featured, { heading: 'h2' }) + featureDivider() : '') +
       paginatedCardGrid(pg.grid, '');
   }
   body += listingPager('/section/' + section, pg.page, pg.totalPages);
