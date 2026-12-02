@@ -2481,9 +2481,17 @@ const FAVORITES_SCRIPT =
   'var box=document.querySelector(".google-favorites-box");' +
   'if(box){watch(box,"google_favorites_impression","sidebar");' +
   'box.addEventListener("click",function(){fire("google_favorites_click","sidebar");},true);' +
-  'setTimeout(function(){var slot=box.querySelector("[google-add-preferred-source-btn]");' +
-  'if(slot&&!slot.children.length){var fb=box.querySelector(".favorites-fallback");if(fb){fb.hidden=false;}' +
-  'var wrap=box.querySelector(".favorites-btn");if(wrap){wrap.style.display="none";}}},4000);}' +
+  /* Google renders its button inside the placeholder's shadow DOM, so
+     light-DOM children stay empty: judge "rendered" by the slot's
+     layout height or shadow content, and poll for up to ~12s before
+     falling back (first version hid a working button — 2026-12-02). */
+  'var tries=0;var iv=setInterval(function(){tries++;' +
+  'var slot=box.querySelector("[google-add-preferred-source-btn]");var rendered=false;' +
+  'if(!slot){rendered=true;}' +
+  'else if(slot.children.length||(slot.shadowRoot&&slot.shadowRoot.childNodes.length)||slot.getBoundingClientRect().height>4){rendered=true;}' +
+  'if(rendered){clearInterval(iv);return;}' +
+  'if(tries>=5){clearInterval(iv);var fb=box.querySelector(".favorites-fallback");if(fb){fb.hidden=false;}' +
+  'var wrap=box.querySelector(".favorites-btn");if(wrap){wrap.style.display="none";}}},2500);}' +
   'var link=document.querySelector(".google-favorites-link");' +
   'if(link){watch(link,"google_favorites_impression","footer");' +
   'link.addEventListener("click",function(){fire("google_favorites_click","footer");});}' +
