@@ -1111,10 +1111,12 @@ figure.art-figure figcaption{font-style:italic;font-size:.8125rem;line-height:1.
 /* Google Favorites rail module (owner order, 2026-12-02): inherits the
    .briefing cream box; heading reuses .briefing-kicker. No rounded
    corners, shadows or gradients — plain editorial furniture. */
-.google-favorites-box{text-align:center}
-.google-favorites-box .favorites-copy{font-size:.9rem;line-height:1.45;margin:.55rem 0 .7rem}
-.google-favorites-box .favorites-btn{display:flex;justify-content:center;min-height:40px}
-.google-favorites-box .favorites-fallback{font-size:.9rem;color:var(--color-red);text-decoration:underline}
+.google-favorites-box{text-align:center;background:#eaf1fd;border:2px solid #1a73e8;outline:1px solid rgba(26,115,232,.5);outline-offset:-6px}
+.google-favorites-box .favorites-title{font:800 1.12rem 'Archivo',sans-serif;letter-spacing:.26em;text-transform:uppercase;text-align:center;text-indent:.26em;color:#1a73e8}
+.google-favorites-box .favorites-copy{font-size:.9rem;line-height:1.45;margin:.55rem 0 .75rem}
+.google-favorites-box .favorites-add-btn{background:#1a73e8;color:#fff;font-family:var(--font-ui);font-size:.8rem;font-weight:bold;letter-spacing:.1em;text-transform:uppercase;padding:.65rem 1.1rem;border:1px solid #174ea6;cursor:pointer}
+.google-favorites-box .favorites-add-btn:hover{background:#1765cc}
+.google-favorites-box .favorites-fallback{font-size:.9rem;color:#1a73e8;text-decoration:underline}
 .briefing .briefing-title{font-family:var(--font-headline);font-weight:700;font-size:1.75rem;line-height:1.15;margin:.35rem 0 .5rem}
 .briefing .briefing-tag{margin:0 0 .8rem;font-style:italic}
 .briefing form{display:flex;flex-direction:column;gap:.5rem;margin-top:.6rem}
@@ -2051,8 +2053,8 @@ function layout({ title, description, path, ogType = 'website', ogImage = '', og
   gtag('js', new Date());
   gtag('config', 'G-K8M2GTSM4D');
 </script>
-<!-- Google Favorites (preferred source) library: loaded once, sitewide -->
-<script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
+<!-- Google Favorites (preferred source) library: loaded once, sitewide, manual control — the rail module's own button triggers the flow -->
+<script async preferred-sources-control="manual" src="https://news.google.com/swg/js/v1/publisher.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="UqshzzuCgZVhRdVyE8HdU96yZw1hMI8SbgJ8Ii1Tnuw">
@@ -2378,19 +2380,21 @@ function podcastBox(episode, briefDates) {
 /**
  * Google Favorites module (owner order, 2026-12-02): sits in the rail
  * directly under the podcast box — above the Scoreboard box on the
- * homepage — wherever that rail is shared. Google's publisher.js
- * (loaded once in the head) renders the official button into the
- * attribute div; if the library does not load, FAVORITES_SCRIPT
- * reveals the deeplink fallback below. Copy is the owner's, verbatim.
+ * homepage — wherever that rail is shared. Redesigned the same day at
+ * the owner's order: "Find Us on Google" title at the Scoreboard
+ * title's size, Google-blue theme with a double-frame border, and
+ * the module's own ADD TO GOOGLE FAVORITES button, which triggers
+ * Google's flow via the manual integration (FAVORITES_SCRIPT); if
+ * Google's library does not load, the button opens the deeplink.
+ * Supporting copy is the owner's, verbatim.
  */
 function googleFavoritesBox() {
   return (
     '<section class="briefing google-favorites-box" aria-label="Add The Centennial Ledger to your Google favorites">' +
-    '<div class="briefing-kicker">Make Us a Favorite</div>' +
+    '<div class="favorites-title">Find Us on Google</div>' +
     '<p class="favorites-copy">See more independent Colorado news from The Centennial Ledger in Google Search, Discover and AI-powered search results.</p>' +
-    '<div class="favorites-btn"><div google-add-preferred-source-btn></div></div>' +
-    '<a class="favorites-fallback" href="https://www.google.com/preferences/favorites?q=centennialledger.com" target="_blank" rel="noopener" hidden>Add The Centennial Ledger to your Google favorites</a>' +
-    '<noscript><a class="favorites-fallback" href="https://www.google.com/preferences/favorites?q=centennialledger.com" target="_blank" rel="noopener">Add The Centennial Ledger to your Google favorites</a></noscript>' +
+    '<button type="button" class="favorites-add-btn">Add to Google Favorites</button>' +
+    '<noscript><p style="margin:.6rem 0 0"><a class="favorites-fallback" href="https://www.google.com/preferences/favorites?q=centennialledger.com" target="_blank" rel="noopener">Add The Centennial Ledger to your Google favorites</a></p></noscript>' +
     '</section>'
   );
 }
@@ -2468,33 +2472,33 @@ function regionCheckboxes(selected) {
  * closing the menu resets the submenu to collapsed; a fresh page
  * load always starts collapsed.
  */
-/* Google Favorites analytics + fallback (owner order, 2026-12-02):
+/* Google Favorites analytics + flow trigger (owner order, 2026-12-02):
  * GA4 impression/click events with a placement parameter (sidebar /
  * footer) — a click is engagement only, never a completed favorite,
- * which happens inside Google's flow. If Google's publisher.js has
- * not rendered the button after a few seconds, reveal the deeplink
- * fallback inside the rail module. */
+ * which happens inside Google's flow. The module's own button
+ * triggers that flow via the manual PREFERRED_SOURCE integration,
+ * falling back to the deeplink if the library never initializes. */
 const FAVORITES_SCRIPT =
   '<script>(function(){' +
   'function fire(n,p){if(typeof gtag==="function"){try{gtag("event",n,{placement:p});}catch(e){}}}' +
   'function watch(el,n,p){if(!el)return;if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){fire(n,p);io.disconnect();}});},{threshold:0.4});io.observe(el);}else{fire(n,p);}}' +
   'var box=document.querySelector(".google-favorites-box");' +
   'if(box){watch(box,"google_favorites_impression","sidebar");' +
-  'box.addEventListener("click",function(){fire("google_favorites_click","sidebar");},true);' +
-  /* Google renders its button inside the placeholder's shadow DOM, so
-     light-DOM children stay empty: judge "rendered" by the slot's
-     layout height or shadow content, and poll for up to ~12s before
-     falling back (first version hid a working button — 2026-12-02). */
-  'var tries=0;var iv=setInterval(function(){tries++;' +
-  'var slot=box.querySelector("[google-add-preferred-source-btn]");var rendered=false;' +
-  'if(!slot){rendered=true;}' +
-  'else if(slot.children.length||(slot.shadowRoot&&slot.shadowRoot.childNodes.length)||slot.getBoundingClientRect().height>4){rendered=true;}' +
-  'if(rendered){clearInterval(iv);return;}' +
-  'if(tries>=5){clearInterval(iv);var fb=box.querySelector(".favorites-fallback");if(fb){fb.hidden=false;}' +
-  'var wrap=box.querySelector(".favorites-btn");if(wrap){wrap.style.display="none";}}},2500);}' +
+  'box.addEventListener("click",function(){fire("google_favorites_click","sidebar");},true);}' +
   'var link=document.querySelector(".google-favorites-link");' +
   'if(link){watch(link,"google_favorites_impression","footer");' +
   'link.addEventListener("click",function(){fire("google_favorites_click","footer");});}' +
+  /* Advanced (manual) integration, per Google's docs: publisher.js is
+     loaded with preferred-sources-control="manual" and our own
+     ADD TO GOOGLE FAVORITES button triggers Google's flow through
+     the PREFERRED_SOURCE queue. If the library never initializes,
+     the same button falls back to the favorites deeplink. */
+  'var psApi=null;' +
+  '(self.PREFERRED_SOURCE=self.PREFERRED_SOURCE||[]).push(function(ps){try{ps.init({theme:"light",lang:"en"});}catch(e){} psApi=ps;});' +
+  'var btn=document.querySelector(".favorites-add-btn");' +
+  'if(btn){btn.addEventListener("click",function(){' +
+  'if(psApi){psApi.addPreferredSource();}' +
+  'else{window.open("https://www.google.com/preferences/favorites?q=centennialledger.com","_blank","noopener");}});}' +
   '})();</script>';
 
 const NAV_SCRIPT =
