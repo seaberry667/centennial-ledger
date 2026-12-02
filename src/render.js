@@ -3383,8 +3383,8 @@ function explainedPage({ articles, featured, category, cats }) {
   // H1, like the section pages.
   let body = leaderboardAdSlot();
   body +=
-    '<h1 class="headline" style="font-size:2.4rem">How Colorado Works</h1>' +
-    sectionTaglineHtml('explained', 'text-align:left;margin:.1rem 0 .9rem') +
+    '<h1 class="headline" style="font-size:2.4rem;text-align:center">How Colorado Works</h1>' +
+    sectionTaglineHtml('explained') +
     // Owner-supplied top-of-page copy for the series archive
     // (John, 2026-11-08), verbatim.
     '<div class="explained-intro">' +
@@ -3690,8 +3690,8 @@ function briefIndexPage(pages) {
   let body = leaderboardAdSlot();
   body +=
     '<p class="brief-kicker">Podcast</p>' +
-    '<h1 class="headline" style="font-size:2.4rem">Colorado Daily News Brief</h1>' +
-    sectionTaglineHtml('podcasts', 'text-align:left;margin:.1rem 0 .9rem') +
+    '<h1 class="headline" style="font-size:2.4rem;text-align:center">Colorado Daily News Brief</h1>' +
+    sectionTaglineHtml('podcasts') +
     // The show cover, floated right of the dek so the dek and
     // the intro text wrap around it, at the homepage podcast
     // box's size (the rail is 300px and the box art fills it)
