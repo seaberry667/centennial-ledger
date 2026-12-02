@@ -999,9 +999,9 @@ a{color:inherit}
 .tagline::before,.tagline::after{content:"";flex:1 1 0;height:2px;background:var(--color-gold)}
 /* ---------- Navigation: white, thin double black rules, serif labels ---------- */
 nav.main{background:#fff;border-top:4px double var(--color-text);border-bottom:4px double var(--color-text);position:relative}
-nav.main ul.nav-list{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.2rem .55rem;list-style:none;margin:0 auto;padding:.45rem 24px;max-width:1200px}
+nav.main ul.nav-list{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.2rem .55rem;list-style:none;margin:0 auto;padding:.2rem 24px;max-width:1200px}
 nav.main ul.nav-row-2{border-top:1px solid var(--color-border)}
-nav.main a{text-decoration:none;font-family:var(--font-body);font-weight:600;font-size:1rem;letter-spacing:.02em;display:inline-block;padding:.28rem .45rem;border-radius:3px}
+nav.main a{text-decoration:none;font-family:var(--font-body);font-weight:600;font-size:1rem;letter-spacing:.02em;display:inline-block;padding:.13rem .45rem;border-radius:3px}
 nav.main a.active{background:var(--color-red);color:#fff}
 nav.main a:focus-visible,nav.main button:focus-visible{outline:2px solid var(--color-red);outline-offset:2px}
 .nav-toggle{display:none}
@@ -1018,8 +1018,7 @@ nav.main ul.dropdown a:hover{background:var(--color-ivory)}
 }
 nav.main li.nav-search{display:flex;align-items:center}
 .nav-search-form{display:flex;align-items:center;gap:.35rem}
-.nav-search-form input[type=search]{padding:.38rem 0;border:1px solid transparent;border-radius:3px;font-size:.95rem;font-family:var(--font-body);width:0;opacity:0;background:#fff;transition:width .25s ease,opacity .2s ease,padding .25s ease}
-nav.main li.nav-search.search-open input[type=search]{width:170px;opacity:1;padding:.38rem .6rem;border-color:#b9b2a0}
+.nav-search-form input[type=search]{padding:.3rem .6rem;border:1px solid #b9b2a0;border-radius:3px;font-size:.92rem;font-family:var(--font-body);width:185px;background:#fff}
 .nav-search-form button{background:none;border:0;cursor:pointer;color:#555;padding:.15rem;display:flex;align-items:center}
 /* Breaking news ticker: red bar under the top (weather) bar, headlines scrolling
    left; the track is clipped by its viewport so the page itself
@@ -2114,21 +2113,20 @@ function layout({ title, description, path, ogType = 'website', ogImage = '', og
   const sectionBySlug = (slug) => SECTIONS.find((s) => s.slug === slug);
   const navRow1 =
     ['politics', 'business', 'energy-environment', 'education-health', 'local']
-      .map((slug) => sectionNavItem(sectionBySlug(slug))).join('') +
-    // Expandable search (owner order, 2026-12-02): a magnifying
-    // glass button at the end of row 1; clicking it expands the
-    // field inline (NAV_SCRIPT), and the form still GETs the
-    // existing /search route, which reads ?q=.
-    '<li class="nav-search"><form class="nav-search-form" method="get" action="/search" role="search">' +
-    '<input type="search" name="q" placeholder="Search..." aria-label="Search stories" tabindex="-1">' +
-    '<button type="button" class="nav-search-toggle" aria-expanded="false" aria-label="Open search">' + searchSvg + '</button>' +
-    '</form></li>';
+      .map((slug) => sectionNavItem(sectionBySlug(slug))).join('');
   const navRow2 =
     ['sports-outdoors', 'arts-culture']
       .map((slug) => sectionNavItem(sectionBySlug(slug))).join('') +
     '<li><a href="/explained"' + (activeNav === 'explained' ? ' class="active"' : '') + '>How Colorado Works</a></li>' +
     '<li><a href="/section/opinion"' + (activeNav === 'opinion' ? ' class="active"' : '') + '>Opinion</a></li>' +
-    '<li><a href="/podcast"' + (activeNav === 'podcasts' ? ' class="active"' : '') + '>Podcasts</a></li>';
+    '<li><a href="/podcast"' + (activeNav === 'podcasts' ? ' class="active"' : '') + '>Podcast</a></li>' +
+    // Standing search field at the end of row 2 (owner order,
+    // 2026-12-02, replacing the same day's expandable magnifier):
+    // always visible, GETs the existing /search route (?q=).
+    '<li class="nav-search"><form class="nav-search-form" method="get" action="/search" role="search">' +
+    '<input type="search" name="q" placeholder="Search The Centennial Ledger..." aria-label="Search stories">' +
+    '<button type="submit" aria-label="Search">' + searchSvg + '</button>' +
+    '</form></li>';
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -2609,28 +2607,6 @@ const NAV_SCRIPT =
   'if(!open)setLocal(false);});}' +
   'if(localBtn&&localItem){localBtn.addEventListener("click",function(){' +
   'setLocal(!localItem.classList.contains("submenu-open"));});}' +
-  // Expandable search: first click opens the field and focuses
-  // it; a click with text in the field submits the form; a click
-  // with the field open and empty closes it again.
-  'var searchItem=nav.querySelector("li.nav-search");' +
-  'var searchBtn=nav.querySelector(".nav-search-toggle");' +
-  'var searchInput=nav.querySelector(".nav-search-form input[type=search]");' +
-  'if(searchItem&&searchBtn&&searchInput){' +
-  'searchBtn.addEventListener("click",function(){' +
-  'if(!searchItem.classList.contains("search-open")){' +
-  'searchItem.classList.add("search-open");' +
-  'searchBtn.setAttribute("aria-expanded","true");' +
-  'searchBtn.setAttribute("aria-label","Search");' +
-  'searchInput.removeAttribute("tabindex");' +
-  'searchInput.focus();}' +
-  'else if(searchInput.value.trim()){' +
-  'if(searchInput.form.requestSubmit){searchInput.form.requestSubmit();}else{searchInput.form.submit();}}' +
-  'else{' +
-  'searchItem.classList.remove("search-open");' +
-  'searchBtn.setAttribute("aria-expanded","false");' +
-  'searchBtn.setAttribute("aria-label","Open search");' +
-  'searchInput.setAttribute("tabindex","-1");' +
-  'searchBtn.focus();}});}' +
   '})();</script>';
 
 /**
