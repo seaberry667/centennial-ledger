@@ -1612,6 +1612,25 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none}
 .sports-board .sb-scorenote{font:700 .66rem 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(246,240,220,.85);text-align:right}
 .sports-board .sb-next{font:700 .66rem 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#e8c96a;text-align:right}
 @media (max-width:640px){.sports-board{padding:1rem .9rem}.sports-board .sb-title{font-size:1.25rem;letter-spacing:.2em;text-indent:.2em}.sports-board .sb-slot{font-size:1.2rem;min-width:3.6rem}}
+/* Sports landing leaderboards (owner order, 2026-12-02): the two
+   bottom feature tiles became standing boards — Colorado Rodeo
+   Roundup (NFR standings) and Friday Night Colorado (championship
+   finals) — side by side, no article links. Same green language
+   as the main scoreboard, one size down. */
+.landing-boards{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:1.6rem 0 .4rem}
+@media (max-width:900px){.landing-boards{grid-template-columns:1fr}}
+.lb-board{background:linear-gradient(180deg,#437350 0%,#386040 45%,#2e5134 100%);border:4px solid #21402a;box-shadow:inset 0 0 0 2px rgba(246,240,220,.55),0 6px 18px rgba(20,40,26,.22);color:#f6f0dc;padding:1rem 1.1rem .9rem}
+.lb-head{text-align:center;border-bottom:2px solid rgba(246,240,220,.7);padding-bottom:.6rem;margin-bottom:.3rem}
+.lb-title{font:800 1.02rem 'Archivo',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#f6f0dc}
+.lb-sub{font:700 .66rem 'Archivo',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(246,240,220,.85);margin-top:.3rem}
+.lb-group{font:800 .68rem 'Archivo',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#e8c96a;border-bottom:1px solid rgba(246,240,220,.3);padding:.65rem 0 .35rem}
+.lb-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.25rem .8rem;align-items:center;padding:.45rem 0;border-bottom:1px solid rgba(246,240,220,.18)}
+.lb-row:last-child{border-bottom:none}
+.lb-tag{display:inline-flex;align-items:center;justify-content:center;background:#1d3323;border:1px solid rgba(246,240,220,.35);box-shadow:inset 0 2px 6px rgba(0,0,0,.6);font:800 .82rem 'Archivo',sans-serif;color:#f6f0dc;padding:.14rem .4rem;min-width:2.2rem;font-variant-numeric:tabular-nums}
+.lb-name{font:700 .92rem 'Archivo',sans-serif;letter-spacing:.04em;color:#f6f0dc}
+.lb-note{font-size:.82rem;line-height:1.4;color:rgba(246,240,220,.88);margin-top:.1rem}
+.lb-fig{font:800 .95rem 'Archivo',sans-serif;color:#f6f0dc;font-variant-numeric:tabular-nums;text-align:right}
+.lb-foot{font:600 .68rem 'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(246,240,220,.75);text-align:center;padding-top:.6rem}
 /* Politics listing promo as the Scoreboard itself (owner order, 2026-11-29). */
 .promo-sb{display:block;text-decoration:none;background:linear-gradient(180deg,#437350 0%,#386040 45%,#2e5134 100%);border:4px solid #21402a;box-shadow:inset 0 0 0 2px rgba(246,240,220,.55),0 4px 12px rgba(20,40,26,.2);color:#f6f0dc;padding:.95rem 1.1rem .9rem;margin:1.2rem auto .4rem;max-width:600px;transition:transform .15s ease,box-shadow .15s ease}
 .promo-sb:hover{text-decoration:none;transform:translateY(-2px);box-shadow:inset 0 0 0 2px rgba(246,240,220,.55),0 8px 18px rgba(20,40,26,.28)}
@@ -3977,10 +3996,10 @@ const SECTION_FEATURES = {
       { name: 'Field & Stream Report', topics: ['Hunting Seasons', 'Fishing Conditions', 'Wildlife Updates'], blurb: 'Weekly hunting, fishing, wildlife, and recreational access news.', cta: 'Get the field & stream report' },
       { name: 'The Great Outdoors', topics: ['Trails', 'Camping', 'Public Lands'], blurb: 'Hiking, camping, skiing, and more across Colorado\u2019s public lands.', cta: 'Explore Colorado outdoors' },
     ],
-    tiles: [
-      { name: 'Colorado Rodeo Roundup', blurb: 'Results, standings, and standout competitors from Colorado\u2019s rodeo circuit.', cta: 'See the latest roundup' },
-      { name: 'Friday Night Colorado', blurb: 'Scores, stories, and standout players from across the state.', cta: 'This week\u2019s coverage' },
-    ],
+    // No tiles: Colorado Rodeo Roundup and Friday Night Colorado
+    // are standing leaderboards on this page, not article series
+    // (owner order, 2026-12-02).
+    tiles: [],
     resourcesTitle: 'Resources for Colorado Sports & Outdoors Fans',
     resources: [
       { label: 'Ski Conditions', note: 'Resort reports, snow totals and weather outlooks.', cta: 'Check conditions', feature: 'The Snow Report' },
@@ -4246,6 +4265,88 @@ function sectionPage({ section, articles, page: rawPage }) {
 }
 
 /**
+ * Sports landing leaderboards (owner order, 2026-12-02): Colorado
+ * Rodeo Roundup and Friday Night Colorado are NOT article series —
+ * they are standing boards at the foot of the sports page, with no
+ * links out. Data seeded from the verified launch-day stories
+ * (NFR standings entering the Dec 3–12 finals; the CHSAA
+ * championship weekend). Refresh the figures here as results land.
+ */
+const SPORTS_LEADERBOARDS = [
+  {
+    title: 'Colorado Rodeo Roundup',
+    sub: 'NFR World Standings · Las Vegas, Dec 3–12',
+    foot: 'Standings entering the National Finals Rodeo',
+    groups: [
+      {
+        label: '',
+        rows: [
+          { tag: '3', name: 'Luke Mackey — Ignacio', note: 'Bull Riding', fig: '$280,145' },
+          { tag: '5', name: 'Keenan Hayes — Hayden', note: 'Bareback Riding · 2023 world champion', fig: '$199,420' },
+          { tag: '10', name: 'Waitley Sharon — Ordway', note: 'Saddle Bronc Riding · the event\u2019s only rookie', fig: '$190,947' },
+          { tag: '11', name: 'Colten Fritzlan — Rifle', note: 'Bull Riding', fig: '$174,285' },
+          { tag: '13', name: 'Trey Yates — Pueblo', note: 'Team Roping (Heeling) · fifth NFR', fig: '$123,489' },
+        ],
+      },
+    ],
+  },
+  {
+    title: 'Friday Night Colorado',
+    sub: 'State Championship Finals',
+    foot: '',
+    groups: [
+      {
+        label: 'Saturday, Dec 5 · Canvas Stadium, Fort Collins',
+        rows: [
+          { tag: '3A', name: 'No. 1 Palmer Ridge vs. No. 7 Timnath', note: 'Timnath\u2019s first state final', fig: '10 AM' },
+          { tag: '4A', name: 'No. 1 Roosevelt vs. No. 2 Montrose', note: 'Montrose seeks its first title since 1950', fig: '2 PM' },
+          { tag: '5A', name: 'No. 1 Cherry Creek vs. No. 2 Valor Christian', note: 'Sixth title-game meeting; Creek goes for three straight', fig: '6 PM' },
+        ],
+      },
+      {
+        label: 'Decided Nov 27–28 · Dutch Clark Stadium, Pueblo',
+        rows: [
+          { tag: '2A', name: 'Wellington vs. Delta', note: 'Wellington — state champion', fig: '40-0' },
+          { tag: '1A', name: 'Limon vs. Burlington', note: 'Limon\u2019s record 24th state title', fig: '14-8' },
+          { tag: '8M', name: 'McClave vs. West Grand', note: 'McClave\u2019s first state title', fig: '52-40' },
+          { tag: '6M', name: 'Idalia vs. Peetz', note: 'Idalia — state champion', fig: '30-19' },
+        ],
+      },
+    ],
+  },
+];
+
+function sportsLeaderboards() {
+  return (
+    '<div class="landing-boards">' +
+    SPORTS_LEADERBOARDS.map(
+      (b) =>
+        '<section class="lb-board" aria-label="' + esc(b.title) + '">' +
+        '<div class="lb-head"><div class="lb-title">' + esc(b.title) + '</div>' +
+        '<div class="lb-sub">' + esc(b.sub) + '</div></div>' +
+        b.groups
+          .map(
+            (g) =>
+              (g.label ? '<div class="lb-group">' + esc(g.label) + '</div>' : '') +
+              g.rows
+                .map(
+                  (r) =>
+                    '<div class="lb-row"><span class="lb-tag">' + esc(r.tag) + '</span>' +
+                    '<div><div class="lb-name">' + esc(r.name) + '</div>' +
+                    '<div class="lb-note">' + esc(r.note) + '</div></div>' +
+                    '<span class="lb-fig">' + esc(r.fig) + '</span></div>'
+                )
+                .join('')
+          )
+          .join('') +
+        (b.foot ? '<div class="lb-foot">' + esc(b.foot) + '</div>' : '') +
+        '</section>'
+    ).join('') +
+    '</div>'
+  );
+}
+
+/**
  * Landing page for Sports & Outdoors and Arts & Culture (owner
  * layout samples, 2026-12-02): centered H1 and tagline, the lead
  * story and card grid in the main column, the section's feature
@@ -4316,18 +4417,23 @@ function sectionLandingPage({ section, articles, page: rawPage }) {
     body +=
       '<div class="landing-layout"><div class="landing-main">' + main + '</div>' +
       '<aside class="landing-rail">' + rail + '</aside></div>' +
-      '<div class="feature-tiles">' +
-      spec.tiles.map((f) => {
-        const story = latestFeatureStory(articles, f.name);
-        return (
-          '<div class="feature-tile"><h4 class="feature-tile-title">' + esc(f.name) + '</h4><p>' + esc(f.blurb) + '</p>' +
-          (story
-            ? '<a href="/article/' + esc(story.slug) + '">' + esc(f.cta) + ' &rarr;</a>'
-            : '')
-          + '</div>'
-        );
-      }).join('') +
-      '</div>' +
+      // Sports & Outdoors: the bottom strip is the two standing
+      // leaderboards, not article tiles (owner order, 2026-12-02).
+      // Arts & Culture keeps its feature tiles.
+      (section === 'sports-outdoors'
+        ? sportsLeaderboards()
+        : '<div class="feature-tiles">' +
+          spec.tiles.map((f) => {
+            const story = latestFeatureStory(articles, f.name);
+            return (
+              '<div class="feature-tile"><h4 class="feature-tile-title">' + esc(f.name) + '</h4><p>' + esc(f.blurb) + '</p>' +
+              (story
+                ? '<a href="/article/' + esc(story.slug) + '">' + esc(f.cta) + ' &rarr;</a>'
+                : '')
+              + '</div>'
+            );
+          }).join('') +
+          '</div>') +
       '<section class="resources-band"><h2 class="resources-title">' + esc(spec.resourcesTitle) + '</h2><div class="resources-grid">' +
       spec.resources.map((r) => {
         const story = latestFeatureStory(articles, r.feature);
