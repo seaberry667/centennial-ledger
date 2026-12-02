@@ -24,16 +24,20 @@ const fs = require('fs');
 const path = require('path');
 
 const SECTIONS = [
-  // The seven primary editorial categories (owner restructure,
+  // The primary editorial categories (owner restructure,
   // 2026-11-08), in navigation order. Satire and political cartoons
   // are no longer a section of their own: they live under Opinion
   // with format 'satire' on the article record, and their bare
   // presentation is keyed off that format, not the section.
+  // Sports & Outdoors and Arts & Culture were added as full
+  // sections by owner order on 2026-12-02 (second navigation row).
   { slug: 'politics', name: 'Politics' },
   { slug: 'business', name: 'Business & Taxes' },
   { slug: 'energy-environment', name: 'Energy & Environment' },
   { slug: 'education-health', name: 'Education & Health' },
   { slug: 'local', name: 'Local News' },
+  { slug: 'sports-outdoors', name: 'Sports & Outdoors' },
+  { slug: 'arts-culture', name: 'Arts & Culture' },
   { slug: 'opinion', name: 'Opinion' },
 ];
 
@@ -91,9 +95,20 @@ const SECTION_ALIASES = {
   life: 'local',
   'colorado life': 'local',
   'colorado-life': 'local',
-  sports: 'local',
-  outdoors: 'local',
-  'sports & outdoors': 'local',
+  // Sports & Outdoors became a section of its own (owner order,
+  // 2026-12-02); sports coverage files there, not in Local.
+  sports: 'sports-outdoors',
+  outdoors: 'sports-outdoors',
+  'sports & outdoors': 'sports-outdoors',
+  'sports and outdoors': 'sports-outdoors',
+  'sports-outdoors': 'sports-outdoors',
+  // Arts & Culture likewise (owner order, 2026-12-02).
+  arts: 'arts-culture',
+  culture: 'arts-culture',
+  'arts & culture': 'arts-culture',
+  'arts and culture': 'arts-culture',
+  'arts-culture': 'arts-culture',
+  entertainment: 'arts-culture',
   history: 'local',
   local: 'local',
   'local news': 'local',

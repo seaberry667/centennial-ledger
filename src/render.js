@@ -975,7 +975,8 @@ a{color:inherit}
 .tagline::before,.tagline::after{content:"";flex:1 1 0;height:2px;background:var(--color-gold)}
 /* ---------- Navigation: white, thin double black rules, serif labels ---------- */
 nav.main{background:#fff;border-top:4px double var(--color-text);border-bottom:4px double var(--color-text);position:relative}
-nav.main ul.nav-list{display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:.2rem .55rem;list-style:none;margin:0 auto;padding:.5rem 24px;max-width:1200px}
+nav.main ul.nav-list{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.2rem .55rem;list-style:none;margin:0 auto;padding:.45rem 24px;max-width:1200px}
+nav.main ul.nav-row-2{border-top:1px solid var(--color-border)}
 nav.main a{text-decoration:none;font-family:var(--font-body);font-weight:600;font-size:1rem;letter-spacing:.02em;display:inline-block;padding:.28rem .45rem;border-radius:3px}
 nav.main a.active{background:var(--color-red);color:#fff}
 nav.main a:focus-visible,nav.main button:focus-visible{outline:2px solid var(--color-red);outline-offset:2px}
@@ -991,9 +992,10 @@ nav.main ul.dropdown a:hover{background:var(--color-ivory)}
 @media (min-width:768px){
   nav.main li.has-dropdown>a::after{content:" \\25BE";font-size:.8em}
 }
-nav.main li.nav-search{margin-left:auto;display:flex;align-items:center}
+nav.main li.nav-search{display:flex;align-items:center}
 .nav-search-form{display:flex;align-items:center;gap:.35rem}
-.nav-search-form input[type=search]{padding:.38rem .6rem;border:1px solid #b9b2a0;border-radius:3px;font-size:.95rem;font-family:var(--font-body);width:170px;background:#fff}
+.nav-search-form input[type=search]{padding:.38rem 0;border:1px solid transparent;border-radius:3px;font-size:.95rem;font-family:var(--font-body);width:0;opacity:0;background:#fff;transition:width .25s ease,opacity .2s ease,padding .25s ease}
+nav.main li.nav-search.search-open input[type=search]{width:170px;opacity:1;padding:.38rem .6rem;border-color:#b9b2a0}
 .nav-search-form button{background:none;border:0;cursor:pointer;color:#555;padding:.15rem;display:flex;align-items:center}
 /* Breaking news ticker: red bar under the top (weather) bar, headlines scrolling
    left; the track is clipped by its viewport so the page itself
@@ -1031,7 +1033,7 @@ nav.main li.nav-search{margin-left:auto;display:flex;align-items:center}
   nav.main ul.dropdown a{font-size:.95rem;padding:.4rem .2rem}
   nav.main li.nav-search{margin-left:0;padding:.5rem 0 .2rem}
   .nav-search-form{width:100%}
-  .nav-search-form input[type=search]{flex:1;width:auto}
+  .nav-search-form input[type=search]{flex:1;width:auto;opacity:1;padding:.38rem .6rem;border-color:#b9b2a0}
   .topbar .topbar-left{white-space:normal}
   .topbar .center{flex-basis:100%;order:3;text-align:center}
 }
@@ -1999,47 +2001,54 @@ function layout({ title, description, path, ogType = 'website', ogImage = '', og
     '<ul class="dropdown" id="local-submenu">' +
     REGIONS.map((r) => '<li><a href="/local/' + r.slug + '">' + r.name + '</a></li>').join('') +
     '</ul>';
-  // Nav composition (owner orders, 2026-11-08): no Home link
-  // (removed in the evening, superseding its same-day return);
-  // Opinion is out (no longer public, see the store's read layer);
-  // "How Colorado Works" — the series renamed from Colorado
-  // Explained the same evening — joins the nav as a plain
-  // left-justified link like the section links, after Local
-  // (an earlier same-evening red button at the right was
-  // corrected by the owner to match the other links).
-  const navItems =
-    SECTIONS.filter((s) => s.slug !== 'opinion').map((s) => {
-      // Nav-only short label (owner instruction, 2026-11-08): the
-      // Local section is labeled "Local" in the nav bar; its full
-      // name "Local News" still stands everywhere else (footer,
-      // page titles, kickers). Politics shows under its plain
-      // section name (the nav-only "Colorado Politics" label was
-      // retired the same evening).
-      const label =
-        s.slug === 'local' ? 'Local' : s.name;
-      const link =
-        '<a href="/section/' + s.slug + '"' +
-        (activeNav === s.slug ? ' class="active"' : '') + '>' + label + '</a>';
-      return s.slug === 'local'
-        ? '<li class="has-dropdown">' + link +
-          // Mobile only (hidden on desktop): a separate chevron
-          // button toggles the regions submenu; the Local link
-          // itself still navigates to the Local section page.
-          '<button class="local-toggle" type="button" aria-expanded="false" aria-controls="local-submenu" aria-label="Show Local regions">' +
-          chevronSvg + '</button>' + localDropdown + '</li>'
-        : '<li>' + link + '</li>';
-    }).join('') +
-    // How Colorado Works: a plain nav link like the section
-    // links (owner correction, 2026-11-08), left-justified with
-    // them and highlighted on the series archive like a section
-    // link on its section page.
-    '<li><a href="/explained"' + (activeNav === 'explained' ? ' class="active"' : '') + '>How Colorado Works</a></li>' +
-    // Search box at the right end of the nav row, as in dev: a GET
-    // form on the existing /search route, which reads ?q=.
+  // Nav composition (owner order, 2026-12-02): the main navigation
+  // runs as TWO horizontally centered rows of identical typography
+  // and weight inside the one nav bar — neither row subordinate.
+  // Row 1: Politics | Business & Taxes | Energy & Environment |
+  // Education & Health | Local, with the expandable search at the
+  // end. Row 2: Sports & Outdoors | Arts & Culture | How Colorado
+  // Works | Opinion | Podcasts. (Earlier composition, 2026-11-08:
+  // a single left-justified row with Opinion out of the top nav;
+  // Opinion rejoins the navigation here, and "How Colorado Works"
+  // keeps its plain-link treatment from that evening.)
+  const searchSvg =
+    '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  const sectionNavItem = (s) => {
+    // Nav-only short label (owner instruction, 2026-11-08): the
+    // Local section is labeled "Local" in the nav bar; its full
+    // name "Local News" still stands everywhere else (footer,
+    // page titles, kickers).
+    const label = s.slug === 'local' ? 'Local' : s.name;
+    const link =
+      '<a href="/section/' + s.slug + '"' +
+      (activeNav === s.slug ? ' class="active"' : '') + '>' + label + '</a>';
+    return s.slug === 'local'
+      ? '<li class="has-dropdown">' + link +
+        // Mobile only (hidden on desktop): a separate chevron
+        // button toggles the regions submenu; the Local link
+        // itself still navigates to the Local section page.
+        '<button class="local-toggle" type="button" aria-expanded="false" aria-controls="local-submenu" aria-label="Show Local regions">' +
+        chevronSvg + '</button>' + localDropdown + '</li>'
+      : '<li>' + link + '</li>';
+  };
+  const sectionBySlug = (slug) => SECTIONS.find((s) => s.slug === slug);
+  const navRow1 =
+    ['politics', 'business', 'energy-environment', 'education-health', 'local']
+      .map((slug) => sectionNavItem(sectionBySlug(slug))).join('') +
+    // Expandable search (owner order, 2026-12-02): a magnifying
+    // glass button at the end of row 1; clicking it expands the
+    // field inline (NAV_SCRIPT), and the form still GETs the
+    // existing /search route, which reads ?q=.
     '<li class="nav-search"><form class="nav-search-form" method="get" action="/search" role="search">' +
-    '<input type="search" name="q" placeholder="Search..." aria-label="Search stories">' +
-    '<button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>' +
+    '<input type="search" name="q" placeholder="Search..." aria-label="Search stories" tabindex="-1">' +
+    '<button type="button" class="nav-search-toggle" aria-expanded="false" aria-label="Open search">' + searchSvg + '</button>' +
     '</form></li>';
+  const navRow2 =
+    ['sports-outdoors', 'arts-culture']
+      .map((slug) => sectionNavItem(sectionBySlug(slug))).join('') +
+    '<li><a href="/explained"' + (activeNav === 'explained' ? ' class="active"' : '') + '>How Colorado Works</a></li>' +
+    '<li><a href="/section/opinion"' + (activeNav === 'opinion' ? ' class="active"' : '') + '>Opinion</a></li>' +
+    '<li><a href="/podcast"' + (activeNav === 'podcasts' ? ' class="active"' : '') + '>Podcasts</a></li>';
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -2093,7 +2102,7 @@ ${tickerHtml()}
   <div class="masthead-banner"><a href="/" aria-label="${SITE_NAME}"><picture><source media="(max-width: 767px)" srcset="/mobile-masthead-banner.webp" type="image/webp"><source srcset="/masthead-banner.webp" type="image/webp"><img src="/masthead-banner.png" alt="The Centennial Ledger" width="990" height="101"></picture></a></div>
   <div class="tagline">${TAGLINE}</div>
 </header>
-<nav class="main"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav-list">Menu <svg class="nav-toggle-caret" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><ul class="nav-list" id="main-nav-list">${navItems}</ul></nav>
+<nav class="main"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav-list">Menu <svg class="nav-toggle-caret" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="nav-rows" id="main-nav-list"><ul class="nav-list nav-row-1">${navRow1}</ul><ul class="nav-list nav-row-2">${navRow2}</ul></div></nav>
 <main class="wrap">
 ${body}
 </main>
@@ -2112,6 +2121,8 @@ ${body}
           <li><a href="/section/energy-environment">Energy &amp; Environment</a></li>
           <li><a href="/section/education-health">Education &amp; Health</a></li>
           <li><a href="/section/local">Local News</a></li>
+          <li><a href="/section/sports-outdoors">Sports &amp; Outdoors</a></li>
+          <li><a href="/section/arts-culture">Arts &amp; Culture</a></li>
           <li><a href="/section/opinion">Opinion &amp; Satire</a></li>
           <li><a href="/podcast">Podcast</a></li>
           <li><a href="/about">About Us</a></li>
@@ -2518,6 +2529,28 @@ const NAV_SCRIPT =
   'if(!open)setLocal(false);});}' +
   'if(localBtn&&localItem){localBtn.addEventListener("click",function(){' +
   'setLocal(!localItem.classList.contains("submenu-open"));});}' +
+  // Expandable search: first click opens the field and focuses
+  // it; a click with text in the field submits the form; a click
+  // with the field open and empty closes it again.
+  'var searchItem=nav.querySelector("li.nav-search");' +
+  'var searchBtn=nav.querySelector(".nav-search-toggle");' +
+  'var searchInput=nav.querySelector(".nav-search-form input[type=search]");' +
+  'if(searchItem&&searchBtn&&searchInput){' +
+  'searchBtn.addEventListener("click",function(){' +
+  'if(!searchItem.classList.contains("search-open")){' +
+  'searchItem.classList.add("search-open");' +
+  'searchBtn.setAttribute("aria-expanded","true");' +
+  'searchBtn.setAttribute("aria-label","Search");' +
+  'searchInput.removeAttribute("tabindex");' +
+  'searchInput.focus();}' +
+  'else if(searchInput.value.trim()){' +
+  'if(searchInput.form.requestSubmit){searchInput.form.requestSubmit();}else{searchInput.form.submit();}}' +
+  'else{' +
+  'searchItem.classList.remove("search-open");' +
+  'searchBtn.setAttribute("aria-expanded","false");' +
+  'searchBtn.setAttribute("aria-label","Open search");' +
+  'searchInput.setAttribute("tabindex","-1");' +
+  'searchBtn.focus();}});}' +
   '})();</script>';
 
 /**
@@ -3541,6 +3574,7 @@ function briefPage(page, newer, older) {
         ? absUrl(page.illustration.src)
         : absUrl('/images/podcast-cover.jpg'),
     path: '/podcast/' + page.date,
+    activeNav: 'podcasts',
     jsonLd,
     body,
   });
@@ -3673,6 +3707,7 @@ function briefIndexPage(pages) {
       'Listen to the Colorado Daily News Brief from The Centennial Ledger: weekday Colorado news, weather and sports by 6 AM, a Saturday history edition, and sources.'
     ),
     path: '/podcast',
+    activeNav: 'podcasts',
     jsonLd,
     body,
   });
