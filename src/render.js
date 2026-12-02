@@ -2942,6 +2942,16 @@ const SECTION_META = {
     description:
       'Read Colorado opinion columns, editorials, cartoons and satire on politics, taxes, schools and state decisions, with sharp arguments worth weighing. Read today.',
   },
+  'sports-outdoors': {
+    title: 'Colorado Sports & Outdoors News: Scores, Skiing, Hunting & Rodeo',
+    description:
+      'Follow Colorado sports and the outdoors: Broncos, Nuggets, Avalanche and college scores, skiing and snow reports, hunting, fishing, rodeo and public lands. Read today.',
+  },
+  'arts-culture': {
+    title: 'Colorado Arts & Culture News: Music, Festivals, Food & Landmarks',
+    description:
+      'Explore Colorado arts and culture: live music and Red Rocks, festivals and county fairs, food and drink, craftsmen, historic places and Colorado originals. Read today.',
+  },
 };
 
 /** Per-region meta descriptions for the Local region pages. */
@@ -3018,6 +3028,20 @@ const SECTION_DESCRIPTIONS = {
     paragraphs: [
       "Discover Colorado life through the sports, outdoor adventures, history, culture, and people that make the Centennial State distinctive. The Centennial Ledger covers Colorado sports news, including the Denver Broncos, Colorado Avalanche, Denver Nuggets, Colorado Rockies, college athletics, and high school sports. Explore Colorado skiing and snowboarding, hiking trails, camping, hunting, fishing, outdoor recreation, and adventures in the Rocky Mountains.",
       "Our lifestyle coverage also explores Colorado history, Old West legends, historic towns, famous Coloradans, travel destinations, arts and entertainment, festivals, food, and local traditions. From Colorado ski resort news and national park travel to historical events, unusual discoveries, and inspiring human-interest stories, Colorado Life celebrates the places, personalities, pastimes, and remarkable stories that define living in Colorado.",
+    ],
+  },
+  "sports-outdoors": {
+    title: "Colorado Sports & Outdoors News, Scores, Skiing, Hunting, Fishing & Rodeo",
+    paragraphs: [
+      "Colorado sports and outdoors news covers the games, seasons, and wild places Coloradans live for. The Centennial Ledger follows the Denver Broncos, Denver Nuggets, Colorado Avalanche, Colorado Rockies, and Colorado Rapids, along with the Buffaloes, Rams, Falcons, Pioneers, and college programs across the state, plus high school athletics from the Front Range to the smallest gyms on the Eastern Plains. The Colorado Scoreboard keeps up with scores, standings, and schedules, and Friday Night Colorado follows the high school football season every week.",
+      "Our outdoors coverage follows skiing and snowboarding at Colorado's resorts with The Snow Report, hunting and fishing seasons and wildlife news in the Field & Stream Report, rodeo results in the Colorado Rodeo Roundup, and hiking, mountain biking, camping, endurance sports, public lands, and recreational access in The Great Outdoors. From early-season powder and fourth-season elk camps to trailheads, boat ramps, and the outdoor recreation industry that employs much of mountain Colorado, this section reports the developments, accomplishments, affordability, and access questions that shape life outside in the Centennial State.",
+    ],
+  },
+  "arts-culture": {
+    title: "Colorado Arts & Culture News, Music, Festivals, Food, Crafts & Landmarks",
+    paragraphs: [
+      "Colorado arts and culture news celebrates the music, food, craft, and character of the Centennial State. The Centennial Ledger covers Colorado's live music scene and independent musicians across country, Americana, bluegrass, and rock, with The Colorado Soundstage following new releases and concert announcements and The Red Rocks Report keeping up with the most famous stage in America. The Colorado Weekend, published every Thursday, curates the festivals, county fairs, concerts, markets, and small-town celebrations worth the drive anywhere in the state.",
+      "Our cultural coverage also profiles the people and places that give Colorado its identity: Made in Colorado meets the craftsmen and creators building distinctive businesses by hand, Colorado Originals tells the stories of extraordinary Coloradans, The Colorado Institution visits the historic restaurants, saloons, venues, and landmarks still serving their communities, Colorado on Screen follows film and television with real Colorado connections, and The Living West explores the state's Western heritage as it is actually lived today. This is coverage of Colorado life on its own merits, from Denver's theaters to the dance halls, diners, and fairgrounds of the whole state.",
     ],
   },
   "local": {
@@ -3969,7 +3993,7 @@ function sectionPage({ section, articles, page: rawPage }) {
     // element it gets the frame's 1.2rem above and its own 1.4rem
     // below, exactly the homepage top ad's spacing.
     leaderboardAdSlot() +
-    '<h1 class="headline" style="font-size:2.4rem">' + esc(h1) + '</h1>' +
+    '<h1 class="headline" style="font-size:2.4rem;text-align:center">' + esc(h1) + '</h1>' +
     sectionIntro(section) +
     (articles.length
       ? listing
