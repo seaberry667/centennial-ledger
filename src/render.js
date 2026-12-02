@@ -3408,7 +3408,7 @@ function explainedPage({ articles, featured, category, cats }) {
   let body = leaderboardAdSlot();
   body +=
     '<h1 class="headline" style="font-size:2.4rem">How Colorado Works</h1>' +
-    '<p class="dek">The laws, institutions, history, and peculiarities that make Colorado tick.</p>' +
+    sectionTaglineHtml('explained', 'text-align:left;margin:.1rem 0 .9rem') +
     // Owner-supplied top-of-page copy for the series archive
     // (John, 2026-11-08), verbatim.
     '<div class="explained-intro">' +
@@ -3715,6 +3715,7 @@ function briefIndexPage(pages) {
   body +=
     '<p class="brief-kicker">Podcast</p>' +
     '<h1 class="headline" style="font-size:2.4rem">Colorado Daily News Brief</h1>' +
+    sectionTaglineHtml('podcasts', 'text-align:left;margin:.1rem 0 .9rem') +
     // The show cover, floated right of the dek so the dek and
     // the intro text wrap around it, at the homepage podcast
     // box's size (the rail is 300px and the box art fills it)
@@ -4013,6 +4014,30 @@ const SECTION_FEATURES = {
   },
 };
 
+/**
+ * Section subheaders (owner-supplied, 2026-12-02): the italic
+ * tagline that runs under each section's H1. Keys are section
+ * slugs, plus 'explained' (How Colorado Works) and 'podcasts'.
+ */
+const SECTION_TAGLINES = {
+  politics: 'The people, power, and policies shaping Colorado.',
+  business: 'How Colorado earns, spends, and prospers.',
+  'energy-environment': 'The resources that power us and the landscapes that define us.',
+  'education-health': 'How Colorado learns, lives, and thrives.',
+  local: 'From the smallest towns to the biggest cities, every community has a story.',
+  'sports-outdoors': 'From the stadium to the summit.',
+  'arts-culture': 'The people, places, sounds, and traditions that make Colorado, Colorado.',
+  explained: 'Understanding the machinery of the Centennial State.',
+  opinion: 'Independent thought. Uncommon sense.',
+  podcasts: 'The Colorado story, told aloud.',
+};
+
+function sectionTaglineHtml(key, style) {
+  const t = SECTION_TAGLINES[key];
+  if (!t) return '';
+  return '<p class="section-tagline"' + (style ? ' style="' + style + '"' : '') + '>' + esc(t) + '</p>';
+}
+
 /** Newest article whose headline opens with the feature's name. */
 function latestFeatureStory(articles, featureName) {
   const prefix = String(featureName || '').toLowerCase();
@@ -4121,6 +4146,7 @@ function sectionPage({ section, articles, page: rawPage }) {
     // below, exactly the homepage top ad's spacing.
     leaderboardAdSlot() +
     '<h1 class="headline" style="font-size:2.4rem;text-align:center">' + esc(h1) + '</h1>' +
+    sectionTaglineHtml(section) +
     sectionIntro(section) +
     (articles.length
       ? listing
@@ -4183,7 +4209,7 @@ function sectionLandingPage({ section, articles, page: rawPage }) {
   const pg = paginateListing(articles, rawPage);
   let body = leaderboardAdSlot() +
     '<h1 class="headline" style="font-size:2.4rem;text-align:center">' + esc(h1) + '</h1>' +
-    (spec ? '<p class="section-tagline">' + esc(spec.tagline) + '</p>' : '');
+    sectionTaglineHtml(section);
   if (!articles.length) {
     body += '<p>No stories in this section yet. Check back after the next edition.</p>';
   } else if (pg.page === 1 && spec) {
@@ -4283,7 +4309,8 @@ function localHubPage({ articles, page: rawPage }) {
   // Same no-kicker rule as the section pages (owner, 2026-11-03).
   const body =
     leaderboardAdSlot() +
-    '<h1 class="headline" style="font-size:2.4rem">Colorado Local News</h1>' +
+    '<h1 class="headline" style="font-size:2.4rem;text-align:center">Colorado Local News</h1>' +
+    sectionTaglineHtml('local') +
     sectionIntro('local') +
     regionNavList('') +
     (articles.length
