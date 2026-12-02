@@ -387,7 +387,10 @@ function displayCaption(caption) {
     .replace(/\s*S\.I\.-generated image\.\s*$/i, '')
     .trim();
   if (!base) return '';
-  if (/AI illustration\.$/i.test(base)) return base;
+  // The likeness credit "AI-generated editorial illustration."
+  // (owner likeness rule, 2026-12-02) is a complete credit too —
+  // captions ending with it are not given a second one.
+  if (/AI(-generated editorial)? illustration\.$/i.test(base)) return base;
   return base + (/[.!?]$/.test(base) ? ' ' : '. ') + 'AI illustration.';
 }
 

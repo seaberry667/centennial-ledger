@@ -1028,6 +1028,42 @@ function applyVanguardMinutesSource(article) {
   return true;
 }
 
+/**
+ * Launch batch section fix (2026-12-02): the 14 launch stories for
+ * the new Sports & Outdoors and Arts & Culture sections are stored
+ * correctly in the newsroom but arrived in the live store filed
+ * under Politics (the upload conversion between the two stores
+ * defaulted the two new category names; the live SECTION_ALIASES
+ * map itself resolves both names correctly). This guarded swap,
+ * keyed on the batch slugs, files each story in its ordered
+ * section. Idempotent: once a story carries its target section,
+ * later boots change nothing.
+ */
+const LAUNCH_BATCH_SECTIONS_2026_12_02 = {
+  'field-stream-report-late-plains-deer-split-duck-season-slow-freeze': 'sports-outdoors',
+  'the-great-outdoors-three-new-miles-of-canyon-trail-open-west-of-golden': 'sports-outdoors',
+  'colorado-rodeo-roundup-five-coloradans-nfr': 'sports-outdoors',
+  'the-snow-report-a-quiet-wednesday-and-a-loud-weekend-coming': 'sports-outdoors',
+  'colorado-scoreboard-avalanche-win-fifth-in-a-row-csu-fires-mora': 'sports-outdoors',
+  'friday-night-colorado-championship-saturday-canvas-stadium': 'sports-outdoors',
+  'made-in-colorado-the-greeley-hatmaker-keeping-the-american-west-in-style': 'arts-culture',
+  'colorado-originals-the-teacher-who-didnt-like-school': 'arts-culture',
+  'the-living-west-denvers-stock-show-is-121-years-young': 'arts-culture',
+  'the-colorado-institution-inside-colorados-oldest-continuously-operating-saloons': 'arts-culture',
+  'colorado-on-screen-boulder-is-building-the-biggest-screen-in-sundance-history': 'arts-culture',
+  'the-colorado-soundstage-rateliff-beaver-creek-heilung-denver-indie-scene': 'arts-culture',
+  'the-red-rocks-report-the-2027-calendar-is-already-57-shows-deep': 'arts-culture',
+  'the-colorado-weekend-parades-of-lights-limon-to-grand-junction': 'arts-culture',
+};
+
+function applyLaunchBatchSection(article) {
+  if (!article) return false;
+  const target = LAUNCH_BATCH_SECTIONS_2026_12_02[article.slug];
+  if (!target || article.section === target) return false;
+  article.section = target;
+  return true;
+}
+
 const SCHOOLMISTRESS_BLURB_V3 = {
   slug: 'colorado-schoolmistress-teaches-tolerance-all-beliefs-are-equal-some-less-so',
   fromMarker: 'provided nobody takes religion too seriously',
@@ -1688,6 +1724,12 @@ class FileStore {
       if (applyVanguardMinutesSource(a)) vanguardMinutesChanged = true;
     }
     if (vanguardMinutesChanged) this._save();
+    // Launch batch sections (see LAUNCH_BATCH_SECTIONS_2026_12_02 above).
+    let launchBatchChanged = false;
+    for (const a of this.data.articles) {
+      if (applyLaunchBatchSection(a)) launchBatchChanged = true;
+    }
+    if (launchBatchChanged) this._save();
     // Newsletter tables (2026-11-12): ensure the arrays exist, then
     // migrate legacy briefing subscribers once (idempotent: rows
     // already present in nlSubscribers are skipped by email).
@@ -2741,6 +2783,23 @@ class PgStore {
         );
       }
     }
+    // Launch batch sections (see LAUNCH_BATCH_SECTIONS_2026_12_02
+    // above): guarded UPDATEs keyed on the batch slugs; the WHERE
+    // guard keeps later boots from changing anything.
+    const launchSports = Object.keys(LAUNCH_BATCH_SECTIONS_2026_12_02).filter(
+      (s) => LAUNCH_BATCH_SECTIONS_2026_12_02[s] === 'sports-outdoors'
+    );
+    const launchArts = Object.keys(LAUNCH_BATCH_SECTIONS_2026_12_02).filter(
+      (s) => LAUNCH_BATCH_SECTIONS_2026_12_02[s] === 'arts-culture'
+    );
+    await this.pool.query(
+      'UPDATE articles SET section = $1 WHERE slug = ANY($2) AND section <> $1',
+      ['sports-outdoors', launchSports]
+    );
+    await this.pool.query(
+      'UPDATE articles SET section = $1 WHERE slug = ANY($2) AND section <> $1',
+      ['arts-culture', launchArts]
+    );
     // One-time, idempotent series rename (owner order, 2026-11-08):
     // "Colorado Explained" became "How Colorado Works"; the WHERE
     // guard keeps later boots from changing anything.
