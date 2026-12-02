@@ -4045,7 +4045,8 @@ function sectionTaglineHtml(key, style) {
  * verified results as games are played. Facts only as verified;
  * a row's `next` is omitted when no game is confirmed. Team logos
  * are self-hosted under public/logos/ (editorial identification);
- * DU and CC hockey carry monogram badges in team colors.
+ * the DU and CC marks were supplied by the owner by email on
+ * 2026-12-02 after no verifiable file could be found online.
  */
 const SPORTS_SCOREBOARD = {
   asOf: 'Results through Tuesday, December 1, 2026',
@@ -4066,8 +4067,8 @@ const SPORTS_SCOREBOARD = {
         { team: 'Colorado Buffaloes Football', logo: '/logos/cu.png', record: '5-7', latest: 'Season complete behind 306 rushing yards; Deion Sanders returns in 2027.', score: '47-28', scoreNote: 'Beat UCF', next: '' },
         { team: 'Colorado State Rams Football', logo: '/logos/csu.png', record: '3-9', latest: 'Jim Mora fired for cause on Dec. 1; the coaching search is underway.', score: '', scoreNote: '', next: '' },
         { team: 'Air Force Falcons Football', logo: '/logos/af.png', record: '9-3', latest: 'The state\u2019s best mark; a four-game win streak ended Friday.', score: '19-42', scoreNote: 'Lost at New Mexico', next: 'Next: bowl assignment pending' },
-        { team: 'Denver Pioneers Hockey', badge: { text: 'DU', bg: '#862633', fg: '#d6ba8b' }, record: '10-4-2', latest: 'Ranked No. 7; unbeaten in regulation in 12 straight, after a weekend split at Boston University.', score: '2-3 OT', scoreNote: 'Lost at Boston U.', next: 'Next: vs. North Dakota — Fri & Sat' },
-        { team: 'Colorado College Hockey', badge: { text: 'CC', bg: '#111111', fg: '#ffb81d' }, record: '8-7-1', latest: 'Ranked No. 20 in the USA Hockey poll.', score: '', scoreNote: '', next: 'Next: at Arizona State — Fri & Sat' },
+        { team: 'Denver Pioneers Hockey', logo: '/logos/du.png', record: '10-4-2', latest: 'Ranked No. 7; unbeaten in regulation in 12 straight, after a weekend split at Boston University.', score: '2-3 OT', scoreNote: 'Lost at Boston U.', next: 'Next: vs. North Dakota — Fri & Sat' },
+        { team: 'Colorado College Hockey', logo: '/logos/cc.png', record: '8-7-1', latest: 'Ranked No. 20 in the USA Hockey poll.', score: '', scoreNote: '', next: 'Next: at Arizona State — Fri & Sat' },
         { team: 'Colorado Buffaloes Basketball', logo: '/logos/cu.png', record: '4-4', latest: 'A rout of the Miners on Tuesday night.', score: '88-56', scoreNote: 'Beat UTEP', next: 'Next: vs. Colorado State — Sat, Boulder' },
         { team: 'Colorado State Rams Basketball', logo: '/logos/csu.png', record: '6-3', latest: 'A second straight win on Tuesday night.', score: '95-74', scoreNote: 'Beat UT Arlington', next: 'Next: at Colorado — Sat, Boulder' },
       ],
