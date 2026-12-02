@@ -1001,7 +1001,7 @@ a{color:inherit}
 nav.main{background:#fff;border-top:4px double var(--color-text);border-bottom:4px double var(--color-text);position:relative}
 nav.main ul.nav-list{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.2rem .55rem;list-style:none;margin:0 auto;padding:.2rem 24px;max-width:1200px}
 nav.main ul.nav-row-2{border-top:1px solid var(--color-border)}
-nav.main a{text-decoration:none;font-family:var(--font-body);font-weight:600;font-size:1rem;letter-spacing:.02em;display:inline-block;padding:.13rem .45rem;border-radius:3px}
+nav.main a{text-decoration:none;font-family:var(--font-body);font-weight:600;font-size:1rem;letter-spacing:.02em;display:inline-block;padding:.05rem .45rem;border-radius:3px}
 nav.main a.active{background:var(--color-red);color:#fff}
 nav.main a:focus-visible,nav.main button:focus-visible{outline:2px solid var(--color-red);outline-offset:2px}
 .nav-toggle{display:none}
@@ -1018,7 +1018,7 @@ nav.main ul.dropdown a:hover{background:var(--color-ivory)}
 }
 nav.main li.nav-search{display:flex;align-items:center}
 .nav-search-form{display:flex;align-items:center;gap:.35rem}
-.nav-search-form input[type=search]{padding:.3rem .6rem;border:1px solid #b9b2a0;border-radius:3px;font-size:.92rem;font-family:var(--font-body);width:185px;background:#fff}
+.nav-search-form input[type=search]{padding:.1rem .6rem;border:1px solid #b9b2a0;border-radius:3px;font-size:.9rem;font-family:var(--font-body);width:185px;background:#fff}
 .nav-search-form button{background:none;border:0;cursor:pointer;color:#555;padding:.15rem;display:flex;align-items:center}
 /* Breaking news ticker: red bar under the top (weather) bar, headlines scrolling
    left; the track is clipped by its viewport so the page itself
