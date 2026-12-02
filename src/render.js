@@ -3754,10 +3754,10 @@ function homePage({ lead, second, third, gridFeatures, latest, railGroups, lates
     body +=
       '<div class="home-layout"><div class="home-features">' + features + '</div>' +
       '<aside class="home-rail" aria-label="Sidebar">' +
-      podcastBox(podcast, briefDates) +
-      // Google Favorites module directly under the podcast box and
-      // above the Scoreboard box (owner order, 2026-12-02).
+      // Google Favorites module at the very top of the homepage
+      // rail, above the podcast box (owner order, 2026-12-02).
       googleFavoritesBox() +
+      podcastBox(podcast, briefDates) +
       // Tracker scoreboard box at the head of the rail groups,
       // above Politics (owner order, 2026-11-29).
       tracker.scoreboardRailBox() +
