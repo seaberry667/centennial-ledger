@@ -142,6 +142,28 @@ function fmtDate(iso) {
 }
 
 /**
+ * Mobile topbar date (owner order, 2026-12-02): abbreviated
+ * weekday and month, no year — "WED DEC 2" — so the top blue bar
+ * stays one line tall on phones. Shown only under 768px; the
+ * full date stands on wider screens.
+ */
+function fmtDateMobile(iso) {
+  try {
+    return new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Denver',
+      weekday: 'short',
+      month: 'short',
+      day: 'numeric',
+    })
+      .format(new Date(iso))
+      .toUpperCase()
+      .replace(/,/g, '');
+  } catch {
+    return '';
+  }
+}
+
+/**
  * Card meta date: the article's publication date in Denver time.
  * (This formatter previously shared the name fmtDateShort with the
  * last-reviewed formatter above; the duplicate declaration silently
@@ -965,6 +987,8 @@ a{color:inherit}
 #wx-rotor{white-space:nowrap}
 .topbar .topbar-right{display:flex;align-items:center;gap:.9rem;white-space:nowrap}
 .topbar a{color:#fff;text-decoration:none}
+.topbar .date-short{display:none}
+.topbar .tb-icon{display:none}
 .btn-subscribe{background:var(--color-red);color:#fff!important;padding:.3rem .8rem;border-radius:3px;font-weight:bold}
 /* ---------- Masthead: the supplied banner artwork on pure white ---------- */
 .masthead{text-align:center;padding:1.1rem 1rem .4rem;background:#fff}
@@ -1034,7 +1058,19 @@ nav.main li.nav-search.search-open input[type=search]{width:170px;opacity:1;padd
   nav.main li.nav-search{margin-left:0;padding:.5rem 0 .2rem}
   .nav-search-form{width:100%}
   .nav-search-form input[type=search]{flex:1;width:auto;opacity:1;padding:.38rem .6rem;border-color:#b9b2a0}
-  .topbar .topbar-left{white-space:normal}
+  /* Mobile topbar (owner order, 2026-12-02): the blue bar never
+     grows taller — one line only. The date shortens to "WED DEC 2"
+     (no year), the right-hand links become icons, and anything
+     still too wide clips with an ellipsis instead of wrapping. */
+  .topbar{flex-wrap:nowrap;overflow:hidden}
+  .topbar .topbar-left{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .topbar .date-full{display:none}
+  .topbar .date-short{display:inline}
+  .topbar .topbar-right{gap:.75rem;flex:0 0 auto}
+  .topbar .topbar-right a{display:flex;align-items:center}
+  .topbar .tb-label{display:none}
+  .topbar .tb-icon{display:block}
+  .topbar .btn-subscribe{padding:.3rem .5rem}
   .topbar .center{flex-basis:100%;order:3;text-align:center}
 }
 .region-list{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;list-style:none;margin:.7rem 0 1.1rem;padding:.7rem 0;border-top:1px solid var(--color-border);border-bottom:1px solid var(--color-border)}
@@ -2090,8 +2126,8 @@ ${adsense}
 </head>
 <body>
 <div class="topbar">
-  <span class="topbar-left">${esc(fmtDate(new Date().toISOString()).toUpperCase())} | ${topbarSegment()}</span>
-  <span class="topbar-right"><a href="/signin">Sign In</a><a class="btn-subscribe" href="/subscribe">Subscribe</a></span>
+  <span class="topbar-left"><span class="date-full">${esc(fmtDate(new Date().toISOString()).toUpperCase())}</span><span class="date-short">${esc(fmtDateMobile(new Date().toISOString()))}</span> | ${topbarSegment()}</span>
+  <span class="topbar-right"><a href="/signin" aria-label="Sign In"><svg class="tb-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 19.5c1.2-3.2 3.9-4.8 7-4.8s5.8 1.6 7 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="tb-label">Sign In</span></a><a class="btn-subscribe" href="/subscribe" aria-label="Subscribe"><svg class="tb-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 7.5 12 13l7.5-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tb-label">Subscribe</span></a></span>
 </div>
 ${tickerHtml()}
 <header class="masthead">
