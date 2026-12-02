@@ -1600,7 +1600,9 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none}
 .sports-board .sb-sub{font:700 .72rem 'Archivo',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,240,220,.85);margin-top:.35rem;text-indent:.2em}
 .sports-board .sb-sub a{color:#f6f0dc;text-decoration:underline;text-underline-offset:3px}
 .sports-board .sb-group{font:800 .76rem 'Archivo',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#f6f0dc;border-bottom:2px solid rgba(246,240,220,.4);padding:.8rem 0 .4rem;text-indent:.05em}
-.sports-board .sb-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem 1.2rem;align-items:center;padding:.55rem 0;border-bottom:1px solid rgba(246,240,220,.22)}
+.sports-board .sb-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.3rem 1rem;align-items:center;padding:.55rem 0;border-bottom:1px solid rgba(246,240,220,.22)}
+.sports-board .sb-logo{height:2.6rem;width:2.6rem;object-fit:contain;display:block}
+.sports-board .sb-badge{height:2.6rem;width:2.6rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 .82rem 'Archivo',sans-serif;letter-spacing:.04em;box-shadow:inset 0 0 0 2px rgba(246,240,220,.35)}
 .sports-board .sb-row:last-child{border-bottom:none}
 .sports-board .sb-team{font:800 .95rem 'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#f6f0dc}
 .sports-board .sb-rec{font-weight:600;letter-spacing:.05em;color:rgba(246,240,220,.88)}
@@ -3971,19 +3973,16 @@ const SECTION_FEATURES = {
   'sports-outdoors': {
     tagline: 'From the stadium to the summit.',
     rail: [
-      { name: 'The Colorado Scoreboard', topics: ['Scores', 'Standings', 'Schedules'], blurb: 'Daily scores, standings, schedules, and the developments that matter in Colorado sports.', cta: 'Live scores, standings & more' },
       { name: 'The Snow Report', topics: ['Resort Conditions', 'New Snow Totals', 'Weather Outlook'], blurb: 'Daily snowfall, resort conditions, terrain, and ski industry news.', cta: 'See the latest snow report' },
       { name: 'Field & Stream Report', topics: ['Hunting Seasons', 'Fishing Conditions', 'Wildlife Updates'], blurb: 'Weekly hunting, fishing, wildlife, and recreational access news.', cta: 'Get the field & stream report' },
+      { name: 'The Great Outdoors', topics: ['Trails', 'Camping', 'Public Lands'], blurb: 'Hiking, camping, skiing, and more across Colorado\u2019s public lands.', cta: 'Explore Colorado outdoors' },
     ],
     tiles: [
       { name: 'Colorado Rodeo Roundup', blurb: 'Results, standings, and standout competitors from Colorado\u2019s rodeo circuit.', cta: 'See the latest roundup' },
-      { name: 'The Great Outdoors', blurb: 'Hiking, camping, skiing, and more across Colorado\u2019s public lands.', cta: 'Explore Colorado outdoors' },
       { name: 'Friday Night Colorado', blurb: 'Scores, stories, and standout players from across the state.', cta: 'This week\u2019s coverage' },
     ],
     resourcesTitle: 'Resources for Colorado Sports & Outdoors Fans',
     resources: [
-      { label: 'Schedules', note: 'Games, events and key dates across Colorado.', cta: 'View schedules', feature: 'The Colorado Scoreboard' },
-      { label: 'Standings', note: 'Pro, college and high school standings.', cta: 'See standings', feature: 'The Colorado Scoreboard' },
       { label: 'Ski Conditions', note: 'Resort reports, snow totals and weather outlooks.', cta: 'Check conditions', feature: 'The Snow Report' },
       { label: 'Hunting & Fishing Seasons', note: 'Dates, regulations and license information.', cta: 'See seasons', feature: 'Field & Stream Report' },
       { label: 'Trail & Public Lands', note: 'Closures, new access and project updates across the state.', cta: 'View updates', feature: 'The Great Outdoors' },
@@ -4040,11 +4039,13 @@ function sectionTaglineHtml(key, style) {
 
 /**
  * Sports scoreboard data (owner order, 2026-12-02): the board on
- * the Sports & Outdoors landing page. Seeded from the verified
- * launch-day Scoreboard story (2026-12-02); this block is the
- * update point — refresh it from each new Colorado Scoreboard
- * story as the daily feature runs. Facts only as verified in the
- * story; a row's `next` is omitted when no game is confirmed.
+ * the Sports & Outdoors landing page. The owner ditched the daily
+ * Scoreboard article the same day — "this scoreboard is plenty" —
+ * so this block IS the scoreboard: refresh it directly from
+ * verified results as games are played. Facts only as verified;
+ * a row's `next` is omitted when no game is confirmed. Team logos
+ * are self-hosted under public/logos/ (editorial identification);
+ * DU and CC hockey carry monogram badges in team colors.
  */
 const SPORTS_SCOREBOARD = {
   asOf: 'Results through Tuesday, December 1, 2026',
@@ -4052,23 +4053,23 @@ const SPORTS_SCOREBOARD = {
     {
       label: 'Professional',
       rows: [
-        { team: 'Denver Broncos', record: '8-3', latest: 'Idle since Nov. 27; tied for first in the AFC West, 5-0 at home.', score: '5-27', scoreNote: 'Lost at Pittsburgh', next: 'Next: vs. Miami — Sun, 2:05 p.m. MT' },
-        { team: 'Colorado Avalanche', record: '17-7-3', latest: 'A fifth straight win; Makar scored twice, Landeskog a goal and two assists.', score: '6-3', scoreNote: 'Won at Boston', next: 'Next: at Detroit — Thu, 5 p.m. MT' },
-        { team: 'Denver Nuggets', record: '11-8', latest: 'A second straight loss; Jokić led Denver with 28 points and 18 rebounds.', score: '99-112', scoreNote: 'Lost at Detroit', next: 'Next: at Philadelphia — tonight, 5 p.m. MT' },
-        { team: 'Colorado Rockies', record: 'Offseason', latest: 'Rotation rebuilt: Luis Castillo and Davis Martin acquired, David Peterson and Patrick Sandoval signed — $74 million committed.', score: '', scoreNote: '', next: '' },
-        { team: 'Colorado Rapids', record: 'Offseason', latest: 'Defender Miguel Navarro signed permanently from Talleres through June 2029.', score: '', scoreNote: '', next: '' },
+        { team: 'Denver Broncos', logo: '/logos/broncos.png', record: '8-3', latest: 'Idle since Nov. 27; tied for first in the AFC West, 5-0 at home.', score: '5-27', scoreNote: 'Lost at Pittsburgh', next: 'Next: vs. Miami — Sun, 2:05 p.m. MT' },
+        { team: 'Colorado Avalanche', logo: '/logos/avalanche.png', record: '17-7-3', latest: 'A fifth straight win; Makar scored twice, Landeskog a goal and two assists.', score: '6-3', scoreNote: 'Won at Boston', next: 'Next: at Detroit — Thu, 5 p.m. MT' },
+        { team: 'Denver Nuggets', logo: '/logos/nuggets.png', record: '11-8', latest: 'A second straight loss; Jokić led Denver with 28 points and 18 rebounds.', score: '99-112', scoreNote: 'Lost at Detroit', next: 'Next: at Philadelphia — tonight, 5 p.m. MT' },
+        { team: 'Colorado Rockies', logo: '/logos/rockies.png', record: 'Offseason', latest: 'Rotation rebuilt: Luis Castillo and Davis Martin acquired, David Peterson and Patrick Sandoval signed — $74 million committed.', score: '', scoreNote: '', next: '' },
+        { team: 'Colorado Rapids', logo: '/logos/rapids.png', record: 'Offseason', latest: 'Defender Miguel Navarro signed permanently from Talleres through June 2029.', score: '', scoreNote: '', next: '' },
       ],
     },
     {
       label: 'College',
       rows: [
-        { team: 'Colorado Buffaloes Football', record: '5-7', latest: 'Season complete behind 306 rushing yards; Deion Sanders returns in 2027.', score: '47-28', scoreNote: 'Beat UCF', next: '' },
-        { team: 'Colorado State Rams Football', record: '3-9', latest: 'Jim Mora fired for cause on Dec. 1; the coaching search is underway.', score: '', scoreNote: '', next: '' },
-        { team: 'Air Force Falcons Football', record: '9-3', latest: 'The state\u2019s best mark; a four-game win streak ended Friday.', score: '19-42', scoreNote: 'Lost at New Mexico', next: 'Next: bowl assignment pending' },
-        { team: 'Denver Pioneers Hockey', record: '10-4-2', latest: 'Ranked No. 7; unbeaten in regulation in 12 straight, after a weekend split at Boston University.', score: '2-3 OT', scoreNote: 'Lost at Boston U.', next: 'Next: vs. North Dakota — Fri & Sat' },
-        { team: 'Colorado College Hockey', record: '8-7-1', latest: 'Ranked No. 20 in the USA Hockey poll.', score: '', scoreNote: '', next: 'Next: at Arizona State — Fri & Sat' },
-        { team: 'Colorado Buffaloes Basketball', record: '4-4', latest: 'A rout of the Miners on Tuesday night.', score: '88-56', scoreNote: 'Beat UTEP', next: 'Next: vs. Colorado State — Sat, Boulder' },
-        { team: 'Colorado State Rams Basketball', record: '6-3', latest: 'A second straight win on Tuesday night.', score: '95-74', scoreNote: 'Beat UT Arlington', next: 'Next: at Colorado — Sat, Boulder' },
+        { team: 'Colorado Buffaloes Football', logo: '/logos/cu.png', record: '5-7', latest: 'Season complete behind 306 rushing yards; Deion Sanders returns in 2027.', score: '47-28', scoreNote: 'Beat UCF', next: '' },
+        { team: 'Colorado State Rams Football', logo: '/logos/csu.png', record: '3-9', latest: 'Jim Mora fired for cause on Dec. 1; the coaching search is underway.', score: '', scoreNote: '', next: '' },
+        { team: 'Air Force Falcons Football', logo: '/logos/af.png', record: '9-3', latest: 'The state\u2019s best mark; a four-game win streak ended Friday.', score: '19-42', scoreNote: 'Lost at New Mexico', next: 'Next: bowl assignment pending' },
+        { team: 'Denver Pioneers Hockey', badge: { text: 'DU', bg: '#862633', fg: '#d6ba8b' }, record: '10-4-2', latest: 'Ranked No. 7; unbeaten in regulation in 12 straight, after a weekend split at Boston University.', score: '2-3 OT', scoreNote: 'Lost at Boston U.', next: 'Next: vs. North Dakota — Fri & Sat' },
+        { team: 'Colorado College Hockey', badge: { text: 'CC', bg: '#111111', fg: '#ffb81d' }, record: '8-7-1', latest: 'Ranked No. 20 in the USA Hockey poll.', score: '', scoreNote: '', next: 'Next: at Arizona State — Fri & Sat' },
+        { team: 'Colorado Buffaloes Basketball', logo: '/logos/cu.png', record: '4-4', latest: 'A rout of the Miners on Tuesday night.', score: '88-56', scoreNote: 'Beat UTEP', next: 'Next: vs. Colorado State — Sat, Boulder' },
+        { team: 'Colorado State Rams Basketball', logo: '/logos/csu.png', record: '6-3', latest: 'A second straight win on Tuesday night.', score: '95-74', scoreNote: 'Beat UT Arlington', next: 'Next: at Colorado — Sat, Boulder' },
       ],
     },
   ],
@@ -4079,8 +4080,7 @@ const SPORTS_SCOREBOARD = {
  * (owner order, 2026-12-02), rendered under the feature article.
  * Links to the newest Colorado Scoreboard story when one exists.
  */
-function sportsScoreboard(articles) {
-  const story = latestFeatureStory(articles || [], 'The Colorado Scoreboard');
+function sportsScoreboard() {
   const groups = SPORTS_SCOREBOARD.groups
     .map(
       (g) =>
@@ -4088,7 +4088,11 @@ function sportsScoreboard(articles) {
         g.rows
           .map(
             (r) =>
-              '<div class="sb-row"><div><div class="sb-team">' + esc(r.team) +
+              '<div class="sb-row">' +
+              (r.logo
+                ? '<img class="sb-logo" src="' + esc(r.logo) + '" alt="" loading="lazy">'
+                : '<span class="sb-badge" style="background:' + esc(r.badge.bg) + ';color:' + esc(r.badge.fg) + '">' + esc(r.badge.text) + '</span>') +
+              '<div><div class="sb-team">' + esc(r.team) +
               ' <span class="sb-rec">(' + esc(r.record) + ')</span></div>' +
               '<div class="sb-latest">' + esc(r.latest) + '</div></div>' +
               '<div class="sb-right">' +
@@ -4101,10 +4105,9 @@ function sportsScoreboard(articles) {
     )
     .join('');
   return (
-    '<section class="sports-board" aria-label="The Colorado Scoreboard">' +
+    '<section class="sports-board" id="scoreboard" aria-label="The Colorado Scoreboard">' +
     '<div class="sb-head"><div class="sb-title">The Colorado Scoreboard</div>' +
     '<div class="sb-sub">' + esc(SPORTS_SCOREBOARD.asOf) +
-    (story ? ' &middot; <a href="/article/' + esc(story.slug) + '">Read today\u2019s full Scoreboard</a>' : '') +
     '</div></div>' +
     groups +
     '</section>'
@@ -4307,7 +4310,7 @@ function sectionLandingPage({ section, articles, page: rawPage }) {
       // before.
       (pg.featured ? featureStory(pg.featured, { heading: 'h2' }) : '') +
       (pg.featured ? featureDivider() : '') +
-      (section === 'sports-outdoors' ? sportsScoreboard(articles) : '') +
+      (section === 'sports-outdoors' ? sportsScoreboard() : '') +
       paginatedCardGrid(pg.grid, '');
     body +=
       '<div class="landing-layout"><div class="landing-main">' + main + '</div>' +
