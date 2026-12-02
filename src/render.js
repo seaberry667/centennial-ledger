@@ -2225,7 +2225,6 @@ ${body}
           <li><a href="/section/arts-culture">Arts &amp; Culture</a></li>
           <li><a href="/section/opinion">Opinion &amp; Satire</a></li>
           <li><a href="/podcast">Podcast</a></li>
-          <li><a href="/about">About Us</a></li>
         </ul>
       </nav>
       <nav class="footer-col" aria-label="Colorado regions">
@@ -2243,6 +2242,7 @@ ${body}
           <li><a href="https://open.spotify.com/show/5r0ObdqenGKnYskuKRxWrX" target="_blank" rel="noopener">Spotify</a></li>
           <li><a href="https://www.pandora.com/podcast/colorado-daily-news-brief/PC:1001124564" target="_blank" rel="noopener">Pandora</a></li>
           <li><a href="/rss.xml">RSS Feed</a></li>
+          <li><a href="/about">About Us</a></li>
         </ul>
         <form class="footer-signup" method="post" action="/briefing">
           <input type="hidden" name="source" value="footer">
