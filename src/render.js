@@ -2392,7 +2392,7 @@ function googleFavoritesBox() {
   return (
     '<section class="briefing google-favorites-box" aria-label="Add The Centennial Ledger to your Google favorites">' +
     '<div class="favorites-title">Find Us on Google</div>' +
-    '<p class="favorites-copy">See more independent Colorado news from The Centennial Ledger in Google Search, Discover and AI-powered search results.</p>' +
+    '<p class="favorites-copy">See more news from The Centennial Ledger in Google Search, Discover and AI-powered search results.</p>' +
     '<button type="button" class="favorites-add-btn">Add to Google Favorites</button>' +
     '<noscript><p style="margin:.6rem 0 0"><a class="favorites-fallback" href="https://www.google.com/preferences/favorites?q=centennialledger.com" target="_blank" rel="noopener">Add The Centennial Ledger to your Google favorites</a></p></noscript>' +
     '</section>'
