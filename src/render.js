@@ -787,8 +787,9 @@ function railSectionGroup(g) {
 /**
  * The rail's Sports score strip (owner order, 2026-11-23): the
  * same rail-group dress as the section groups, but the heading is
- * plain text and the rows are bare score lines — the box links
- * nowhere and expands into nothing. Absent when no Colorado team
+ * plain text and the rows are bare score lines. The whole box
+ * clicks through to the sports page (owner order, 2026-12-03).
+ * Absent when no Colorado team
  * has a recent or upcoming game. Lines are derived from the main
  * sports scoreboard's data (scoreboardRailLines, 2026-12-03).
  */
@@ -815,7 +816,7 @@ function sportsRailBox(lines) {
   const rows = (Array.isArray(lines) ? lines : []).filter(Boolean);
   if (!rows.length) return '';
   return (
-    '<div class="rail-group sports-box">' +
+    '<a class="rail-group sports-box" href="/section/sports-outdoors" aria-label="Sports — full scoreboard and boards">' +
     '<h3 class="rail-group-title">Sports</h3>' +
     rows
       .map((l) => {
@@ -827,7 +828,7 @@ function sportsRailBox(lines) {
         return '<div class="sports-line">' + icon + esc(text) + '</div>';
       })
       .join('') +
-    '</div>'
+    '</a>'
   );
 }
 
@@ -1815,6 +1816,8 @@ button,input[type="submit"],.btn-read,.btn-save,.btn-share,.btn-signup,.btn-subs
 .rail-group-title a{text-decoration:none;color:inherit}
 .rail-group-title a:hover{text-decoration:underline}
 .sports-line{font-family:var(--font-ui);font-size:.9rem;padding:.38rem 0;border-bottom:1px solid var(--color-border)}
+a.sports-box{display:block;text-decoration:none;color:inherit}
+a.sports-box:hover .rail-group-title{color:var(--color-accent,#8a6d1f)}
 .sports-line:last-child{border-bottom:0;padding-bottom:0}
 .sports-icon{display:inline-block;width:16px;height:16px;margin-right:.45rem;color:var(--color-navy);vertical-align:-2px}
 .sports-icon.sport-football{color:#7B4B26}
