@@ -1631,6 +1631,21 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none}
 .lb-note{font-size:.82rem;line-height:1.4;color:rgba(246,240,220,.88);margin-top:.1rem}
 .lb-fig{font:800 .95rem 'Archivo',sans-serif;color:#f6f0dc;font-variant-numeric:tabular-nums;text-align:right}
 .lb-foot{font:600 .68rem 'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(246,240,220,.75);text-align:center;padding-top:.6rem}
+/* Condition-board themes (owner order, 2026-12-03): the Ski
+   Conditions board runs alpine blue and Trail & Public Lands runs
+   sandstone, so the sports page boards are not all one green. */
+.lb-board.theme-ski{background:linear-gradient(180deg,#3a6188 0%,#2a4a6b 45%,#1f3a56 100%);border-color:#152a42;box-shadow:inset 0 0 0 2px rgba(234,243,251,.5),0 6px 18px rgba(15,32,52,.25);color:#eef5fc}
+.lb-board.theme-ski .lb-title,.lb-board.theme-ski .lb-name,.lb-board.theme-ski .lb-fig{color:#eef5fc}
+.lb-board.theme-ski .lb-sub{color:rgba(238,245,252,.85)}
+.lb-board.theme-ski .lb-head{border-bottom-color:rgba(238,245,252,.7)}
+.lb-board.theme-ski .lb-group{color:#a9cbe8;border-bottom-color:rgba(238,245,252,.3)}
+.lb-board.theme-ski .lb-row{border-bottom-color:rgba(238,245,252,.18)}
+.lb-board.theme-ski .lb-tag{background:#122539;border-color:rgba(238,245,252,.35);color:#eef5fc}
+.lb-board.theme-ski .lb-note{color:rgba(238,245,252,.88)}
+.lb-board.theme-ski .lb-foot{color:rgba(238,245,252,.75)}
+.lb-board.theme-trail{background:linear-gradient(180deg,#8a5a33 0%,#6f4525 45%,#57351d 100%);border-color:#3f2712;box-shadow:inset 0 0 0 2px rgba(246,240,220,.5),0 6px 18px rgba(52,32,12,.25)}
+.lb-board.theme-trail .lb-group{color:#eec27f}
+.lb-board.theme-trail .lb-tag{background:#33200f}
 /* Politics listing promo as the Scoreboard itself (owner order, 2026-11-29). */
 .promo-sb{display:block;text-decoration:none;background:linear-gradient(180deg,#437350 0%,#386040 45%,#2e5134 100%);border:4px solid #21402a;box-shadow:inset 0 0 0 2px rgba(246,240,220,.55),0 4px 12px rgba(20,40,26,.2);color:#f6f0dc;padding:.95rem 1.1rem .9rem;margin:1.2rem auto .4rem;max-width:600px;transition:transform .15s ease,box-shadow .15s ease}
 .promo-sb:hover{text-decoration:none;transform:translateY(-2px);box-shadow:inset 0 0 0 2px rgba(246,240,220,.55),0 8px 18px rgba(20,40,26,.28)}
@@ -4054,10 +4069,11 @@ const SECTION_FEATURES = {
     // (owner order, 2026-12-02).
     tiles: [],
     resourcesTitle: 'Resources for Colorado Sports & Outdoors Fans',
+    // Ski Conditions and Trail & Public Lands are standing
+    // condition boards at the foot of this page (owner order,
+    // 2026-12-03), not resource links to article features.
     resources: [
-      { label: 'Ski Conditions', note: 'Resort reports, snow totals and weather outlooks.', cta: 'Check conditions', feature: 'The Snow Report' },
       { label: 'Hunting & Fishing Seasons', note: 'Dates, regulations and license information.', cta: 'See seasons', feature: 'Field & Stream Report' },
-      { label: 'Trail & Public Lands', note: 'Closures, new access and project updates across the state.', cta: 'View updates', feature: 'The Great Outdoors' },
     ],
   },
   'arts-culture': {
@@ -4369,12 +4385,88 @@ const SPORTS_LEADERBOARDS = [
   },
 ];
 
-function sportsLeaderboards() {
+/**
+ * Standing condition boards (owner order, 2026-12-03): Ski
+ * Conditions (alpine blue) and Trail & Public Lands (sandstone)
+ * sit under the leaderboards — conditions and closures at a
+ * glance, NOT article series and no links out. Ski figures are
+ * the resorts' own reports for the morning of Thu, Dec 3, 2026
+ * (24-hour new snow via Stoke's Colorado report; base and lifts
+ * via OnTheSnow resort data); trail items are from NPS, CPW,
+ * COTREX, USFS and CAIC pages checked the same morning. Refresh
+ * the figures here as conditions change.
+ */
+const SPORTS_CONDITION_BOARDS = [
+  {
+    title: 'Ski Conditions',
+    sub: 'New snow in the last 24 hours · Thu, Dec 3',
+    theme: 'ski',
+    foot: 'I-70 flagged closed toward Copper & Vail Thu morning · Snowpack 76% of median · 1–2 ft more Fri night–Sun',
+    groups: [
+      {
+        label: 'Open resorts · tag = new snow · figure = lifts open',
+        rows: [
+          { tag: '8\u2033', name: 'Breckenridge', note: 'Base 18\u2033 · 7 of 188 runs open', fig: '16/35' },
+          { tag: '8\u2033', name: 'Crested Butte', note: 'Base 18\u2033 · 9 of 165 runs open', fig: '3/15' },
+          { tag: '7\u2033', name: 'Winter Park', note: 'Base 18\u2033 · 12 of 171 runs open · Mary Jane not yet open', fig: '7/24' },
+          { tag: '6\u2033', name: 'Copper Mountain', note: 'Base 18\u2033 · 10 of 150 runs open', fig: '6/24' },
+          { tag: '6\u2033', name: 'Snowmass', note: 'Base 20\u2033', fig: '5/20' },
+          { tag: '5\u2033', name: 'Loveland', note: 'Base 18\u2033 · 4 of 94 runs open', fig: '4/10' },
+          { tag: '4\u2033', name: 'Wolf Creek', note: 'Base 37\u2033 — deepest in the state · 100% open, all 144 runs', fig: '10/11' },
+          { tag: '4\u2033', name: 'Eldora', note: 'Base 20\u2033 · 6 of 63 runs open', fig: '3/10' },
+          { tag: '3\u2033', name: 'Arapahoe Basin', note: 'Base 18\u2033 · 4 of 147 runs open', fig: '4/9' },
+          { tag: '3\u2033', name: 'Keystone', note: 'Base 18\u2033 · 15 of 140 runs open', fig: '9/21' },
+          { tag: '3\u2033', name: 'Vail', note: 'Base 18\u2033 · 19 of 277 runs open', fig: '7/33' },
+          { tag: '1\u2033', name: 'Steamboat', note: 'Base 9\u2033 · 5 of 184 runs open', fig: '7/23' },
+          { tag: '1\u2033', name: 'Purgatory', note: 'Base 18\u2033 · 36 of 114 runs open', fig: '2/12' },
+        ],
+      },
+      {
+        label: 'Opening soon',
+        rows: [
+          { tag: 'DEC 9', name: 'Ski Cooper', note: 'Opens Wednesday, Dec 9', fig: '' },
+          { tag: 'DEC 11', name: 'Telluride', note: 'Opens Friday, Dec 11 — opening delayed twice for lower-mountain coverage', fig: '' },
+          { tag: 'DEC 11', name: 'Sunlight Mountain', note: 'Opens Friday, Dec 11', fig: '' },
+          { tag: 'DEC 12', name: 'Aspen Highlands & Buttermilk', note: 'Open Saturday, Dec 12', fig: '' },
+          { tag: 'DEC 31', name: 'Silverton Mountain', note: 'Opens Dec 31 · 33\u2033 base already', fig: '' },
+        ],
+      },
+    ],
+  },
+  {
+    title: 'Trail & Public Lands',
+    sub: 'Conditions & closures · Thu, Dec 3',
+    theme: 'trail',
+    foot: 'Check COTREX and agency alerts before you go',
+    groups: [
+      {
+        label: 'Closures',
+        rows: [
+          { tag: 'CLOSED', name: 'Trail Ridge Road — Rocky Mountain NP', note: 'Closed for winter since Nov 13 at Many Parks Curve and the Colorado River Trailhead; the road stays open to pedestrians, bicyclists and leashed pets', fig: '' },
+          { tag: 'CLOSED', name: 'Old Fall River Road — Rocky Mountain NP', note: 'Closed to vehicles for the season; Upper Beaver Meadows and Fern Lake roads also closed at their winter gates', fig: '' },
+          { tag: 'CLOSED', name: 'Bodo & Perins Peak SWAs — Durango', note: 'Winter-range closure Dec 1–Apr 30; Smelter Mountain Trail open to foot traffic only, 10 a.m.–2 p.m., no dogs', fig: '' },
+          { tag: 'CLOSED', name: 'Gunnison Basin SWAs', note: 'Almont Triangle and Gunnison SWA closed Dec 1–Apr 30; Centennial SWA closed through Jun 30', fig: '' },
+          { tag: 'CLOSED', name: 'Grizzly Creek Trail — Glenwood Canyon', note: 'Closed for Grizzly Fire damage and bridge replacement through Dec 31', fig: '' },
+          { tag: 'CLOSED', name: 'Intemann Trail — Colorado Springs', note: 'Sutherland Creek bridge replacement; detour via the Sand Canyon Trail, work done by mid-December', fig: '' },
+        ],
+      },
+      {
+        label: 'Advisories',
+        rows: [
+          { tag: 'ADVISORY', name: 'Frisco Peninsula Trails', note: 'Winter closures in effect; open trails reached via the Frisco Nordic Center only, fees apply, through Apr 14', fig: '' },
+          { tag: 'DANGER', name: 'Backcountry avalanche — CAIC', note: 'Moderate (2 of 5) in most zones, Considerable (3 of 5) near Aspen and Crested Butte; a persistent slab layer — avoid wind-loaded slopes', fig: '' },
+        ],
+      },
+    ],
+  },
+];
+
+function renderBoards(boards) {
   return (
     '<div class="landing-boards">' +
-    SPORTS_LEADERBOARDS.map(
+    boards.map(
       (b) =>
-        '<section class="lb-board" aria-label="' + esc(b.title) + '">' +
+        '<section class="lb-board' + (b.theme ? ' theme-' + b.theme : '') + '" aria-label="' + esc(b.title) + '">' +
         '<div class="lb-head"><div class="lb-title">' + esc(b.title) + '</div>' +
         '<div class="lb-sub">' + esc(b.sub) + '</div></div>' +
         b.groups
@@ -4397,6 +4489,14 @@ function sportsLeaderboards() {
     ).join('') +
     '</div>'
   );
+}
+
+function sportsLeaderboards() {
+  return renderBoards(SPORTS_LEADERBOARDS);
+}
+
+function sportsConditionBoards() {
+  return renderBoards(SPORTS_CONDITION_BOARDS);
 }
 
 /**
@@ -4474,7 +4574,7 @@ function sectionLandingPage({ section, articles, page: rawPage }) {
       // leaderboards, not article tiles (owner order, 2026-12-02).
       // Arts & Culture keeps its feature tiles.
       (section === 'sports-outdoors'
-        ? sportsLeaderboards()
+        ? sportsLeaderboards() + sportsConditionBoards()
         : '<div class="feature-tiles">' +
           spec.tiles.map((f) => {
             const story = latestFeatureStory(articles, f.name);
