@@ -1932,7 +1932,14 @@ article.full figure.article-hero{margin:1.1rem 0}
 .podcast-listen{display:flex;gap:.7rem;flex-wrap:wrap;margin:1rem 0 1.6rem;clear:both}
 .podcast-page-art{float:right;width:300px;height:auto;margin:.2rem 0 .8rem 1.4rem;border:1px solid var(--color-border)}
 @media (max-width:640px){.podcast-page-art{width:160px;margin-left:1rem}}
-.podcast-feature{border-top:2px solid var(--color-navy);border-bottom:1px solid var(--color-border);padding:1.1rem 0 1.3rem;margin:0 0 1.6rem}
+.podcast-feature{border-top:2px solid var(--color-navy);border-bottom:1px solid var(--color-border);padding:1.1rem 0 1.3rem;margin:0 0 1.6rem;overflow:hidden}
+/* Latest Episode daily cover (owner order, 2026-12-03): smaller,
+   floated right with the headline, intro and story list wrapping
+   around it — same size and treatment as the show cover above. */
+figure.podcast-feature-art{float:right;width:300px;margin:.2rem 0 .8rem 1.4rem}
+figure.podcast-feature-art img{display:block;width:100%;height:auto}
+figure.podcast-feature-art figcaption{font-style:italic;font-size:.8125rem;line-height:1.4;color:#444;text-align:center;padding:.45rem .3rem .15rem}
+@media (max-width:640px){figure.podcast-feature-art{width:160px;margin-left:1rem}}
 .podcast-feature-headline{font-family:var(--font-headline);font-size:1.9rem;line-height:1.2;margin:.2rem 0 .5rem}
 .podcast-feature-headline a{color:var(--color-navy);text-decoration:none}
 .podcast-feature-headline a:hover{text-decoration:underline}
@@ -3766,7 +3773,7 @@ function briefIndexPage(pages) {
     body += '<p class="brief-dateline">' + esc(dateLine(latest.date)) + '</p>';
     if (latest.illustration && latest.illustration.src) {
       body +=
-        '<figure class="art-figure"><img src="' + esc(latest.illustration.src) +
+        '<figure class="podcast-feature-art"><img src="' + esc(latest.illustration.src) +
         '" alt="' + esc(latest.illustration.alt || '') + '" loading="lazy">' +
         (latest.illustration.caption
           ? '<figcaption>' + esc(latest.illustration.caption) + '</figcaption>'
