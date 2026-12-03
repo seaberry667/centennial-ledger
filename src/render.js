@@ -4283,7 +4283,7 @@ function scoreboardRailLines() {
         const sm = /^(\d+)-(\d+)( OT)?$/.exec(String(r.score).trim());
         const om = /^(?:Beat|Won at|Lost at|Lost to)\s+(.+)$/.exec(String(r.scoreNote).trim());
         if (sm && om) {
-          text = label + ' ' + sm[1] + ', ' + om[1] + ' ' + sm[2] + ' · ' + (sm[3] ? 'Final/OT' : 'Final');
+          text = label + ' ' + sm[1] + ', ' + om[1] + ' ' + sm[2] + (sm[3] ? ' · OT' : '');
         }
       }
       if (!text && r.next) {
