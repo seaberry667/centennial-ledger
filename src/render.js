@@ -1629,9 +1629,9 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none}
 .ski-board .lb-title{color:#eef5fc}
 .ski-board .lb-sub{color:rgba(238,245,252,.85)}
 .ski-board .lb-foot{color:rgba(238,245,252,.75)}
-.ski-scroll{overflow-x:auto}
-.ski-table{width:100%;border-collapse:collapse;table-layout:fixed}
-.ski-table th{font:800 .64rem 'Archivo',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#a9cbe8;text-align:right;padding:.45rem .5rem;border-bottom:2px solid rgba(238,245,252,.45);white-space:nowrap}
+.ski-scroll{overflow:hidden}
+.ski-table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed}
+.ski-table th{font:800 .64rem 'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#a9cbe8;text-align:right;padding:.45rem .4rem;border-bottom:2px solid rgba(238,245,252,.45)}
 .ski-table th.l{text-align:left;padding-left:0}
 .ski-table th.tc{text-align:center;background:rgba(238,245,252,.05)}
 .ski-table th.tc:nth-child(7){border-left:1px solid rgba(238,245,252,.3)}
@@ -4578,7 +4578,7 @@ function skiReportBoard() {
     '<section class="ski-board" aria-label="Colorado Ski Report">' +
     '<div class="lb-head"><div class="lb-title">Colorado Ski Report</div>' +
     '<div class="lb-sub">Colorado Ski Country USA snow report · Updated ' + esc(SKI_REPORT.updated) + '</div></div>' +
-    '<div class="ski-scroll"><table class="ski-table"><colgroup><col style="width:10%"><col style="width:6.5%"><col style="width:6.5%"><col style="width:6.5%"><col style="width:29%"><col style="width:8.5%"><col style="width:8.25%"><col style="width:8.25%"><col style="width:8.25%"><col style="width:8.25%"></colgroup>' + head + '<tbody>' + rows + '</tbody></table></div>' +
+    '<div class="ski-scroll"><table class="ski-table"><colgroup><col style="width:13%"><col style="width:6.5%"><col style="width:6.5%"><col style="width:6.5%"><col style="width:26%"><col style="width:8.5%"><col style="width:8.25%"><col style="width:8.25%"><col style="width:8.25%"><col style="width:8.25%"></colgroup>' + head + '<tbody>' + rows + '</tbody></table></div>' +
     '<div class="ski-opening">' + esc(SKI_REPORT.opening) + '</div>' +
     '<div class="lb-foot">Terrain % = runs open at that difficulty · Refreshed every 4 hours</div>' +
     '</section>'
