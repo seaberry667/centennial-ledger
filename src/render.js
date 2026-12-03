@@ -3441,7 +3441,12 @@ function explainedFeature(a, opts) {
     if (excerpt) s += '<div class="feature-excerpt">' + excerpt + '</div>';
     s +=
       '<div class="feature-actions"><a class="btn-read" href="/article/' +
-      esc(a.slug) + '">Read More &rarr;</a></div>';
+      esc(a.slug) + '">Read More &rarr;</a>' +
+      // Same Save and Share buttons the other features carry
+      // (owner order, 2026-12-03, for the homepage module's
+      // featured explainer).
+      '<button type="button" class="btn-save" data-save-slug="' + esc(a.slug) +
+      '" aria-pressed="false">📌 Save</button>' + shareControl(a) + '</div>';
     s += '</article>';
     return s;
   }
