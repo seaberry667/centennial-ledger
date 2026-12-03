@@ -1630,7 +1630,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none}
 .ski-board .lb-sub{color:rgba(238,245,252,.85)}
 .ski-board .lb-foot{color:rgba(238,245,252,.75)}
 .ski-scroll{overflow-x:auto}
-.ski-table{width:100%;border-collapse:collapse;min-width:660px;table-layout:fixed}
+.ski-table{width:100%;border-collapse:collapse;table-layout:fixed}
 .ski-table th{font:800 .64rem 'Archivo',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#a9cbe8;text-align:right;padding:.45rem .5rem;border-bottom:2px solid rgba(238,245,252,.45);white-space:nowrap}
 .ski-table th.l{text-align:left;padding-left:0}
 .ski-table th.tc{text-align:center;background:rgba(238,245,252,.05)}
@@ -1639,7 +1639,8 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none}
 .ski-table tr.ski-grouprow th{border-bottom:none;padding-bottom:0}
 .ski-table th.tgroup{text-align:center;color:#eef5fc;font-size:.7rem;letter-spacing:.2em;background:rgba(238,245,252,.07);border-left:1px solid rgba(238,245,252,.3);border-right:1px solid rgba(238,245,252,.3)}
 .ski-table td{font:600 .88rem 'Archivo',sans-serif;color:#eef5fc;padding:.42rem .5rem;border-bottom:1px solid rgba(238,245,252,.16);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.ski-table td.l{text-align:left;padding-left:0;font-weight:700}
+.ski-table td.l{text-align:left;padding-left:0;font-weight:700;white-space:normal;line-height:1.3}
+@media (max-width:640px){.ski-table th{font-size:.54rem;letter-spacing:.05em;padding:.35rem .22rem}.ski-table td{font-size:.76rem;padding:.36rem .22rem}.ski-table .terr-icon{width:.62rem;height:.62rem;margin-right:.14rem}}
 .ski-table td.surf{text-align:left;font-weight:600;white-space:normal;line-height:1.35}
 .ski-table td.tc{text-align:center;background:rgba(238,245,252,.05)}
 .ski-table td.tc:nth-child(7){border-left:1px solid rgba(238,245,252,.3)}
@@ -1687,6 +1688,11 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none}
 .lb-board.theme-rodeo{background:linear-gradient(180deg,#96503a 0%,#74382a 45%,#5a2a1e 100%);border-color:#452217;box-shadow:inset 0 0 0 2px rgba(246,240,220,.5),0 6px 18px rgba(60,26,14,.25)}
 .lb-board.theme-rodeo .lb-group{color:#f0c98a}
 .lb-board.theme-rodeo .lb-tag{background:#331a10}
+/* Rodeo board: fixed-width date/rank column so the name column
+   starts on one hard left edge in every row (owner order,
+   2026-12-03 — the auto-width tags made the middle column wobble). */
+.lb-board.theme-rodeo .lb-row{grid-template-columns:5.6rem minmax(0,1fr) auto}
+.lb-board.theme-rodeo .lb-tag{width:100%}
 .lb-board.theme-friday{background:linear-gradient(180deg,#3b4a7d 0%,#2a3560 45%,#1e2749 100%);border-color:#141b36;box-shadow:inset 0 0 0 2px rgba(238,243,255,.5),0 6px 18px rgba(12,18,44,.28)}
 .lb-board.theme-friday .lb-tag{background:#121830}
 /* Politics listing promo as the Scoreboard itself (owner order, 2026-11-29). */
@@ -4574,7 +4580,7 @@ function skiReportBoard() {
     '<section class="ski-board" aria-label="Colorado Ski Report">' +
     '<div class="lb-head"><div class="lb-title">Colorado Ski Report</div>' +
     '<div class="lb-sub">Colorado Ski Country USA snow report · Updated ' + esc(SKI_REPORT.updated) + '</div></div>' +
-    '<div class="ski-scroll"><table class="ski-table"><colgroup><col style="width:17%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:18%"><col style="width:9%"><col style="width:8.75%"><col style="width:8.75%"><col style="width:8.75%"><col style="width:8.75%"></colgroup>' + head + '<tbody>' + rows + '</tbody></table></div>' +
+    '<div class="ski-scroll"><table class="ski-table"><colgroup><col style="width:14%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:21%"><col style="width:9%"><col style="width:8.75%"><col style="width:8.75%"><col style="width:8.75%"><col style="width:8.75%"></colgroup>' + head + '<tbody>' + rows + '</tbody></table></div>' +
     '<div class="ski-opening">' + esc(SKI_REPORT.opening) + '</div>' +
     '<div class="lb-foot">Terrain % = runs open at that difficulty · Refreshed every 4 hours</div>' +
     '</section>'
