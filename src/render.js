@@ -4158,7 +4158,7 @@ const SPORTS_SCOREBOARD = {
       ],
     },
     {
-      label: 'College',
+      label: 'College Men',
       rows: [
         { team: 'Colorado Buffaloes Football', logo: '/logos/cu.png', record: '5-7', latest: 'Closed the season Saturday behind 306 rushing yards, finishing 5-7 (3-6 in the Big 12). Athletic director Fernando Lovo said Monday that Deion Sanders returns in 2027.', score: '47-28', scoreNote: 'Beat UCF', next: '' },
         { team: 'Colorado State Rams Football', logo: '/logos/csu.png', record: '3-9', latest: 'Jim Mora fired for cause on Dec. 1 after one 3-9 season — the university cited a pattern of intimidating and demeaning conduct, and the for-cause firing avoids a buyout of roughly $8 million. Athletic director John Weber was fired on Dec. 2; Kyle Krantz and Colton Bosnos co-lead the program during the search.', score: '', scoreNote: '', next: '' },
@@ -4167,6 +4167,15 @@ const SPORTS_SCOREBOARD = {
         { team: 'Colorado College Hockey', logo: '/logos/cc.png', record: '8-7-1', latest: 'Ranked No. 20 in the USA Hockey poll. The Tigers are on the road this weekend while Denver hosts North Dakota.', score: '', scoreNote: '', next: 'Next: at Arizona State — Fri & Sat' },
         { team: 'Colorado Buffaloes Basketball', logo: '/logos/cu.png', record: '4-4', latest: 'A rout of the Miners in Boulder on Tuesday night. Saturday brings the rivalry game — Colorado State won last season\u2019s meeting 91-86 in Fort Collins.', score: '88-56', scoreNote: 'Beat UTEP', next: 'Next: vs. Colorado State — Sat, Boulder' },
         { team: 'Colorado State Rams Basketball', logo: '/logos/csu.png', record: '6-3', latest: 'A second straight win on Tuesday night, and the Rams hold the rivalry\u2019s most recent word — a 91-86 win over CU in Fort Collins last season.', score: '95-74', scoreNote: 'Beat UT Arlington', next: 'Next: at Colorado — Sat, Boulder' },
+      ],
+    },
+    {
+      label: 'College Women',
+      rows: [
+        { team: 'Colorado Buffaloes Basketball', logo: '/logos/cu.png', record: '8-0', latest: 'Perfect through eight, including a 3-0 run at the Cancun Challenge capped by Saturday\u2019s rout of Maryland Eastern Shore. Tonight brings an in-state trip down to Denver.', score: '83-49', scoreNote: 'Beat Maryland Eastern Shore', next: 'Next: at Denver — Thu, 6 p.m. MT' },
+        { team: 'Colorado State Rams Basketball', logo: '/logos/csu.png', record: '5-3', latest: 'Three straight wins to close November, capped by a 45-point rout at Little Rock on Friday.', score: '71-26', scoreNote: 'Won at Little Rock', next: 'Next: vs. Southern — Sat, 1 p.m. MT' },
+        { team: 'Air Force Falcons Basketball', logo: '/logos/af.png', record: '3-6', latest: 'Tuesday\u2019s 98-57 rout of Chadron State snapped a five-game skid. Jayda McNabb leads the Falcons at 15 points and nearly 11 rebounds a game.', score: '98-57', scoreNote: 'Beat Chadron State', next: 'Next: vs. Army — Sat, 1 p.m. MT' },
+        { team: 'Denver Pioneers Basketball', logo: '/logos/du.png', record: '3-5', latest: 'Tori Baker leads the Pioneers at 14.6 points a game. Tonight they host the unbeaten Buffs at Hamilton Gymnasium.', score: '87-46', scoreNote: 'Beat Colorado Christian', next: 'Next: vs. Colorado — Thu, 6 p.m. MT' },
       ],
     },
   ],
