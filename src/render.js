@@ -4580,7 +4580,6 @@ function skiReportBoard() {
     '<div class="lb-sub">Colorado Ski Country USA snow report · Updated ' + esc(SKI_REPORT.updated) + '</div></div>' +
     '<div class="ski-scroll"><table class="ski-table"><colgroup><col style="width:13%"><col style="width:6.5%"><col style="width:6.5%"><col style="width:6.5%"><col style="width:26%"><col style="width:8.5%"><col style="width:8.25%"><col style="width:8.25%"><col style="width:8.25%"><col style="width:8.25%"></colgroup>' + head + '<tbody>' + rows + '</tbody></table></div>' +
     '<div class="ski-opening">' + esc(SKI_REPORT.opening) + '</div>' +
-    '<div class="lb-foot">Terrain % = runs open at that difficulty · Refreshed every 4 hours</div>' +
     '</section>'
   );
 }
