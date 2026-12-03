@@ -4568,7 +4568,7 @@ const SPORTS_LEADERBOARDS = [
  */
 // SKI-REPORT-DATA-START
 const SKI_REPORT = {
-  updated: 'Thu, Dec 3 · 12:22 p.m. MT',
+  updated: 'Thu, Dec 3 · 3:59 p.m. MT',
   rows: [
     { name: 'Monarch', s24: '7\u2033', s48: '7\u2033', base: '22\u2033', surf: 'Powder / Packed Powder', lifts: '2/8', g: '80%', b: '45%', k: '15%', d: '0%' },
     { name: 'Snowmass', s24: '7\u2033', s48: '7\u2033', base: '15\u2033', surf: 'Powder / Packed Powder', lifts: '5/20', g: '50%', b: '0%', k: '0%', d: '0%' },
@@ -4582,7 +4582,7 @@ const SKI_REPORT = {
     { name: 'Steamboat', s24: '2\u2033', s48: '2\u2033', base: '9\u2033', surf: 'Machine-Made / Packed Powder', lifts: '9/23', g: '19%', b: '5%', k: '0%', d: '0%' },
     { name: 'Purgatory', s24: '0\u2033', s48: '0\u2033', base: '20\u2033', surf: 'Powder / Packed Powder', lifts: '2/11', g: '42%', b: '49%', k: '17%', d: '19%' },
   ],
-  opening: 'Opening soon: Cooper — Dec 9 · Sunlight & Telluride — Dec 11 · Aspen Highlands & Buttermilk — Dec 12 · Silverton — Dec 31 · Echo Mountain, Howelsen Hill & Powderhorn — dates to come',
+  opening: 'Opening soon: Sunlight & Telluride — Dec 11 · Aspen Highlands & Buttermilk — Dec 12 · Silverton — Dec 31 · Cooper, Echo Mountain, Howelsen Hill & Powderhorn — dates to come',
 };
 // SKI-REPORT-DATA-END
 
