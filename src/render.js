@@ -2580,17 +2580,20 @@ function podcastBox(episode, briefDates) {
    * sources at /podcast/YYYY-MM-DD; under it, a link to the
    * podcast archive at /podcast, which lists every past
    * episode's page. When the episode has no page of its own, the
-   * read line itself points at the archive (same wording as the
-   * fallback state) and no separate archive link is stacked
-   * under it. */
+   * button itself points at the archive and no separate archive
+   * link is stacked under it. The read control became a
+   * "Read This Episode" button on 2026-12-03 (owner order). */
   if (hasPage) {
     inner +=
-      '<a class="podcast-read" href="' + pageUrl +
-      '">Read this episode&rsquo;s stories, with sources</a>' +
+      // The read line is a button now, in the same .btn-read
+      // dress as the Listen buttons (owner order, 2026-12-03);
+      // the archive link stays a text link under it.
+      '<div class="podcast-listen-wrap"><a class="btn-read" href="' + pageUrl +
+      '">Read This Episode</a></div>' +
       '<a class="podcast-read" href="/podcast">Podcast archive &mdash; all past episodes</a>';
   } else {
     inner +=
-      '<a class="podcast-read" href="/podcast">Read the episodes&rsquo; stories, with sources</a>';
+      '<div class="podcast-listen-wrap"><a class="btn-read" href="/podcast">Read This Episode</a></div>';
   }
   return '<section class="briefing podcast-box">' + inner + '</section>';
 }
