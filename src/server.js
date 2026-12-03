@@ -85,7 +85,6 @@ async function ensureLocalCover(ep) {
 }
 
 const tracker = require('./tracker');
-const scores = require('./scores');
 
 const app = express();
 app.disable('x-powered-by');
@@ -497,11 +496,12 @@ app.get('/', async (req, res) => {
       // its headlines to the episode's own page only when that
       // page exists, and to the /podcast archive otherwise.
       briefDates: new Set(briefPagesHome.map((p) => p.date)),
-      // Sports score strip for the rail (owner order, 2026-11-23):
-      // brief plain-text lines from the cached ESPN pull in
-      // src/scores.js; empty when no Colorado team has a game in
-      // the window, and the box is then absent.
-      sportsLines: await scores.getSportsLines(),
+      // Sports score strip for the rail (owner order, 2026-11-23;
+      // source changed 2026-12-03): brief plain-text lines derived
+      // from the main sports scoreboard's own data, so the rail
+      // always matches the sports page; the box is absent when the
+      // scoreboard carries no score or upcoming game.
+      sportsLines: render.scoreboardRailLines(),
     })
   );
 });

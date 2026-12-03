@@ -789,7 +789,8 @@ function railSectionGroup(g) {
  * same rail-group dress as the section groups, but the heading is
  * plain text and the rows are bare score lines — the box links
  * nowhere and expands into nothing. Absent when no Colorado team
- * has a recent or upcoming game. Lines come from src/scores.js.
+ * has a recent or upcoming game. Lines are derived from the main
+ * sports scoreboard's data (scoreboardRailLines, 2026-12-03).
  */
 /**
  * Sport icons marking each sports-strip line (owner orders,
@@ -1618,6 +1619,23 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none}
    finals) — side by side, no article links. Same green language
    as the main scoreboard, one size down. */
 .landing-boards{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:1.6rem 0 .4rem}
+.landing-boards.single{grid-template-columns:1fr}
+/* Full-width ski report table (owner order, 2026-12-03): a real
+   table under the scoreboard, so every number sits in a fixed
+   column — tabular figures, right-aligned, no wobble. */
+.ski-board{background:linear-gradient(180deg,#3a6188 0%,#2a4a6b 45%,#1f3a56 100%);border:4px solid #152a42;box-shadow:inset 0 0 0 2px rgba(234,243,251,.5),0 6px 18px rgba(15,32,52,.25);color:#eef5fc;padding:1rem 1.1rem .9rem;margin:0 0 1.6rem}
+.ski-board .lb-head{border-bottom:2px solid rgba(238,245,252,.7);padding-bottom:.55rem;margin-bottom:.35rem}
+.ski-board .lb-title{color:#eef5fc}
+.ski-board .lb-sub{color:rgba(238,245,252,.85)}
+.ski-board .lb-foot{color:rgba(238,245,252,.75)}
+.ski-scroll{overflow-x:auto}
+.ski-table{width:100%;border-collapse:collapse;min-width:660px}
+.ski-table th{font:800 .64rem 'Archivo',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#a9cbe8;text-align:right;padding:.45rem .5rem;border-bottom:2px solid rgba(238,245,252,.45);white-space:nowrap}
+.ski-table th.l{text-align:left;padding-left:0}
+.ski-table td{font:600 .88rem 'Archivo',sans-serif;color:#eef5fc;padding:.42rem .5rem;border-bottom:1px solid rgba(238,245,252,.16);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ski-table td.l{text-align:left;padding-left:0;font-weight:700}
+.ski-table td.surf{text-align:left;font-weight:600}
+.ski-opening{font:600 .8rem 'Archivo',sans-serif;color:rgba(238,245,252,.92);padding:.6rem 0 .1rem;line-height:1.5}
 @media (max-width:900px){.landing-boards{grid-template-columns:1fr}}
 .lb-board{background:linear-gradient(180deg,#437350 0%,#386040 45%,#2e5134 100%);border:4px solid #21402a;box-shadow:inset 0 0 0 2px rgba(246,240,220,.55),0 6px 18px rgba(20,40,26,.22);color:#f6f0dc;padding:1rem 1.1rem .9rem}
 .lb-head{text-align:center;border-bottom:2px solid rgba(246,240,220,.7);padding-bottom:.6rem;margin-bottom:.3rem}
@@ -4227,6 +4245,63 @@ function sportsScoreboard() {
   );
 }
 
+/**
+ * Homepage rail Sports strip lines, derived from the SAME
+ * SPORTS_SCOREBOARD data as the sports page scoreboard (owner
+ * order, 2026-12-03) so the two can never disagree: one brief
+ * line per team — the latest final when the board carries a
+ * score, otherwise the next game. The box's format is unchanged;
+ * only its source changed (it previously pulled ESPN separately).
+ */
+const RAIL_LABELS = {
+  'Denver Broncos': ['Broncos', 'football'],
+  'Colorado Avalanche': ['Avalanche', 'hockey'],
+  'Denver Nuggets': ['Nuggets', 'basketball'],
+  'Colorado Rockies': ['Rockies', 'baseball'],
+  'Colorado Rapids': ['Rapids', 'soccer'],
+  'Colorado Buffaloes Football': ['Colorado', 'football'],
+  'Colorado State Rams Football': ['Colorado St.', 'football'],
+  'Air Force Falcons Football': ['Air Force', 'football'],
+  'Denver Pioneers Hockey': ['Denver', 'hockey'],
+  'Colorado College Hockey': ['Colorado College', 'hockey'],
+  'Colorado Buffaloes Basketball': ['Colorado', 'basketball'],
+  'Colorado State Rams Basketball': ['Colorado St.', 'basketball'],
+  'Air Force Falcons Basketball': ['Air Force', 'basketball'],
+  'Denver Pioneers Basketball': ['Denver', 'basketball'],
+};
+
+function scoreboardRailLines() {
+  const lines = [];
+  for (const g of SPORTS_SCOREBOARD.groups) {
+    const women = /women/i.test(g.label);
+    for (const r of g.rows) {
+      const m = RAIL_LABELS[r.team];
+      if (!m) continue;
+      const label = m[0] + (women && /Basketball/.test(r.team) ? ' (W)' : '');
+      let text = null;
+      if (r.score && r.scoreNote) {
+        const sm = /^(\d+)-(\d+)( OT)?$/.exec(String(r.score).trim());
+        const om = /^(?:Beat|Won at|Lost at|Lost to)\s+(.+)$/.exec(String(r.scoreNote).trim());
+        if (sm && om) {
+          text = label + ' ' + sm[1] + ', ' + om[1] + ' ' + sm[2] + ' · ' + (sm[3] ? 'Final/OT' : 'Final');
+        }
+      }
+      if (!text && r.next) {
+        const nm = /^Next:\s+(vs\.?|at)\s+(.+?)\s+—\s+(.+)$/.exec(String(r.next).trim());
+        if (nm) {
+          const when = nm[3]
+            .replace(/\s+MT$/, '')
+            .replace(/p\.m\./gi, 'PM')
+            .replace(/a\.m\./gi, 'AM');
+          text = label + ' ' + (nm[1].startsWith('vs') ? 'vs' : 'at') + ' ' + nm[2] + ' · ' + when;
+        }
+      }
+      if (text) lines.push({ sport: m[1], text });
+    }
+  }
+  return lines;
+}
+
 /** Newest article whose headline opens with the feature's name. */
 function latestFeatureStory(articles, featureName) {
   const prefix = String(featureName || '').toLowerCase();
@@ -4423,45 +4498,58 @@ const SPORTS_LEADERBOARDS = [
  * COTREX, USFS and CAIC pages checked the same morning. Refresh
  * the figures here as conditions change.
  */
+/**
+ * The Colorado Ski Report (owner order, 2026-12-03): a full-width
+ * table directly under the main scoreboard, fed by Colorado Ski
+ * Country USA's snow report (coloradoski.com/snow-report) and
+ * refreshed every four hours by the ledger-ski-report-refresh
+ * cron, which replaces ONLY the data between the SKI-REPORT
+ * markers. Terrain columns are the percent of runs open at each
+ * difficulty, exactly as the source reports them.
+ */
+// SKI-REPORT-DATA-START
+const SKI_REPORT = {
+  updated: 'Thu, Dec 3 · 12:22 p.m. MT',
+  rows: [
+    { name: 'Monarch', s24: '7\u2033', s48: '7\u2033', base: '22\u2033', surf: 'P/PP', lifts: '2/8', g: '80%', b: '45%', k: '15%', d: '0%' },
+    { name: 'Snowmass', s24: '7\u2033', s48: '7\u2033', base: '15\u2033', surf: 'P/PP', lifts: '5/20', g: '50%', b: '0%', k: '0%', d: '0%' },
+    { name: 'Winter Park', s24: '7\u2033', s48: '7\u2033', base: '18\u2033', surf: 'PP/MM', lifts: '8/23', g: '13%', b: '4%', k: '0%', d: '0%' },
+    { name: 'Aspen Mountain', s24: '5\u2033', s48: '5\u2033', base: '13\u2033', surf: 'P/PP', lifts: '2/9', g: '—', b: '12%', k: '0%', d: '0%' },
+    { name: 'Arapahoe Basin', s24: '4\u2033', s48: '4\u2033', base: '18\u2033', surf: 'P/PP', lifts: '4/9', g: '20%', b: '6%', k: '0%', d: '0%' },
+    { name: 'Copper Mountain', s24: '4\u2033', s48: '4\u2033', base: '18\u2033', surf: 'P', lifts: '6/24', g: '14%', b: '15%', k: '0%', d: '0%' },
+    { name: 'Eldora', s24: '3\u2033', s48: '3\u2033', base: '20\u2033', surf: 'MM', lifts: '4/10', g: '17%', b: '17%', k: '0%', d: '0%' },
+    { name: 'Loveland', s24: '3\u2033', s48: '3\u2033', base: '22\u2033', surf: 'PP/MM', lifts: '4/10', g: '18%', b: '3%', k: '0%', d: '0%' },
+    { name: 'Granby Ranch', s24: '2\u2033', s48: '2\u2033', base: '19\u2033', surf: 'MM', lifts: '5/5', g: '50%', b: '43%', k: '34%', d: '—' },
+    { name: 'Steamboat', s24: '2\u2033', s48: '2\u2033', base: '9\u2033', surf: 'MM/PP', lifts: '9/23', g: '19%', b: '5%', k: '0%', d: '0%' },
+    { name: 'Purgatory', s24: '0\u2033', s48: '0\u2033', base: '20\u2033', surf: 'P/PP', lifts: '2/11', g: '42%', b: '49%', k: '17%', d: '19%' },
+  ],
+  opening: 'Opening soon: Cooper — Dec 9 · Sunlight & Telluride — Dec 11 · Aspen Highlands & Buttermilk — Dec 12 · Silverton — Dec 31 · Echo Mountain, Howelsen Hill & Powderhorn — dates to come',
+};
+// SKI-REPORT-DATA-END
+
+function skiReportBoard() {
+  const head =
+    '<thead><tr><th class="l">Resort</th><th>24 HR</th><th>48 HR</th><th>Base</th>' +
+    '<th class="l">Surface</th><th>Lifts Open</th><th>Green</th><th>Blue</th><th>Black</th><th>Dbl Black</th></tr></thead>';
+  const rows = SKI_REPORT.rows
+    .map(
+      (r) =>
+        '<tr><td class="l">' + esc(r.name) + '</td><td>' + esc(r.s24) + '</td><td>' + esc(r.s48) + '</td><td>' + esc(r.base) + '</td>' +
+        '<td class="surf">' + esc(r.surf) + '</td><td>' + esc(r.lifts) + '</td><td>' + esc(r.g) + '</td><td>' + esc(r.b) + '</td><td>' + esc(r.k) + '</td><td>' + esc(r.d) + '</td></tr>'
+    )
+    .join('');
+  return (
+    '<section class="ski-board" aria-label="Colorado Ski Report">' +
+    '<div class="lb-head"><div class="lb-title">Colorado Ski Report</div>' +
+    '<div class="lb-sub">Colorado Ski Country USA snow report · Updated ' + esc(SKI_REPORT.updated) + '</div></div>' +
+    '<div class="ski-scroll"><table class="ski-table">' + head + '<tbody>' + rows + '</tbody></table></div>' +
+    '<div class="ski-opening">' + esc(SKI_REPORT.opening) + '</div>' +
+    '<div class="lb-foot">Surface: P Powder · PP Packed Powder · MM Machine-Made · Terrain % = runs open at that difficulty · Refreshed every 4 hours</div>' +
+    '</section>'
+  );
+}
+
 const SPORTS_CONDITION_BOARDS = [
-  {
-    title: 'Ski Conditions',
-    sub: 'New snow in the last 24 hours · Thu, Dec 3',
-    theme: 'ski',
-    nameFirst: true,
-    foot: 'I-70 flagged closed toward Copper & Vail Thu morning · Snowpack 76% of median · 1–2 ft more Fri night–Sun',
-    groups: [
-      {
-        label: 'Open resorts',
-        head: ['Ski Area', 'New Snow', 'Lifts Open'],
-        rows: [
-          { tag: '8\u2033', name: 'Breckenridge', note: 'Base 18\u2033 · 7 of 188 runs open', fig: '16/35' },
-          { tag: '8\u2033', name: 'Crested Butte', note: 'Base 18\u2033 · 9 of 165 runs open', fig: '3/15' },
-          { tag: '7\u2033', name: 'Winter Park', note: 'Base 18\u2033 · 12 of 171 runs open · Mary Jane not yet open', fig: '7/24' },
-          { tag: '6\u2033', name: 'Copper Mountain', note: 'Base 18\u2033 · 10 of 150 runs open', fig: '6/24' },
-          { tag: '6\u2033', name: 'Snowmass', note: 'Base 20\u2033', fig: '5/20' },
-          { tag: '5\u2033', name: 'Loveland', note: 'Base 18\u2033 · 4 of 94 runs open', fig: '4/10' },
-          { tag: '4\u2033', name: 'Wolf Creek', note: 'Base 37\u2033 — deepest in the state · 100% open, all 144 runs', fig: '10/11' },
-          { tag: '4\u2033', name: 'Eldora', note: 'Base 20\u2033 · 6 of 63 runs open', fig: '3/10' },
-          { tag: '3\u2033', name: 'Arapahoe Basin', note: 'Base 18\u2033 · 4 of 147 runs open', fig: '4/9' },
-          { tag: '3\u2033', name: 'Keystone', note: 'Base 18\u2033 · 15 of 140 runs open', fig: '9/21' },
-          { tag: '3\u2033', name: 'Vail', note: 'Base 18\u2033 · 19 of 277 runs open', fig: '7/33' },
-          { tag: '1\u2033', name: 'Steamboat', note: 'Base 9\u2033 · 5 of 184 runs open', fig: '7/23' },
-          { tag: '1\u2033', name: 'Purgatory', note: 'Base 18\u2033 · 36 of 114 runs open', fig: '2/12' },
-        ],
-      },
-      {
-        label: 'Opening soon',
-        rows: [
-          { tag: 'DEC 9', name: 'Ski Cooper', note: 'Opens Wednesday, Dec 9', fig: '' },
-          { tag: 'DEC 11', name: 'Telluride', note: 'Opens Friday, Dec 11 — opening delayed twice for lower-mountain coverage', fig: '' },
-          { tag: 'DEC 11', name: 'Sunlight Mountain', note: 'Opens Friday, Dec 11', fig: '' },
-          { tag: 'DEC 12', name: 'Aspen Highlands & Buttermilk', note: 'Open Saturday, Dec 12', fig: '' },
-          { tag: 'DEC 31', name: 'Silverton Mountain', note: 'Opens Dec 31 · 33\u2033 base already', fig: '' },
-        ],
-      },
-    ],
-  },
   {
     title: 'Trail & Public Lands',
     sub: 'Conditions & closures · Thu, Dec 3',
@@ -4492,7 +4580,7 @@ const SPORTS_CONDITION_BOARDS = [
 
 function renderBoards(boards) {
   return (
-    '<div class="landing-boards">' +
+    '<div class="landing-boards' + (boards.length === 1 ? ' single' : '') + '">' +
     boards.map(
       (b) =>
         '<section class="lb-board' + (b.theme ? ' theme-' + b.theme : '') + (b.nameFirst ? ' cols-nfl' : '') + '" aria-label="' + esc(b.title) + '">' +
@@ -4587,6 +4675,7 @@ function sectionLandingPage({ section, articles, page: rawPage }) {
     // and the rest of the site; they simply are not listed here.
     body +=
       sportsScoreboard() +
+      skiReportBoard() +
       sportsLeaderboards() +
       sportsConditionBoards();
   } else if (!articles.length) {
@@ -5935,6 +6024,7 @@ module.exports = {
   articleDescription,
   fmtDate,
   homePage,
+  scoreboardRailLines,
   sectionPage,
   sectionLandingPage,
   lawsuitTrackerPage,
