@@ -1630,6 +1630,12 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none}
 .lb-name{font:700 .92rem 'Archivo',sans-serif;letter-spacing:.04em;color:#f6f0dc}
 .lb-note{font-size:.82rem;line-height:1.4;color:rgba(246,240,220,.88);margin-top:.1rem}
 .lb-fig{font:800 .95rem 'Archivo',sans-serif;color:#f6f0dc;font-variant-numeric:tabular-nums;text-align:right}
+.lb-board.cols-nfl .lb-row{grid-template-columns:minmax(0,1fr) auto auto}
+.lb-headrow{border-bottom:2px solid rgba(246,240,220,.45);padding:.3rem 0 .4rem}
+.lb-headrow span{font:800 .66rem 'Archivo',sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.lb-headrow .lb-htag{text-align:center;min-width:2.2rem}
+.lb-headrow .lb-hfig{text-align:right}
+.lb-board.theme-ski .lb-headrow{border-bottom-color:rgba(238,245,252,.45)}
 .lb-foot{font:600 .68rem 'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(246,240,220,.75);text-align:center;padding-top:.6rem}
 /* Condition-board themes (owner order, 2026-12-03): the Ski
    Conditions board runs alpine blue and Trail & Public Lands runs
@@ -4420,10 +4426,12 @@ const SPORTS_CONDITION_BOARDS = [
     title: 'Ski Conditions',
     sub: 'New snow in the last 24 hours · Thu, Dec 3',
     theme: 'ski',
+    nameFirst: true,
     foot: 'I-70 flagged closed toward Copper & Vail Thu morning · Snowpack 76% of median · 1–2 ft more Fri night–Sun',
     groups: [
       {
-        label: 'Open resorts · tag = new snow · figure = lifts open',
+        label: 'Open resorts',
+        head: ['Ski Area', 'New Snow', 'Lifts Open'],
         rows: [
           { tag: '8\u2033', name: 'Breckenridge', note: 'Base 18\u2033 · 7 of 188 runs open', fig: '16/35' },
           { tag: '8\u2033', name: 'Crested Butte', note: 'Base 18\u2033 · 9 of 165 runs open', fig: '3/15' },
@@ -4485,20 +4493,28 @@ function renderBoards(boards) {
     '<div class="landing-boards">' +
     boards.map(
       (b) =>
-        '<section class="lb-board' + (b.theme ? ' theme-' + b.theme : '') + '" aria-label="' + esc(b.title) + '">' +
+        '<section class="lb-board' + (b.theme ? ' theme-' + b.theme : '') + (b.nameFirst ? ' cols-nfl' : '') + '" aria-label="' + esc(b.title) + '">' +
         '<div class="lb-head"><div class="lb-title">' + esc(b.title) + '</div>' +
         '<div class="lb-sub">' + esc(b.sub) + '</div></div>' +
         b.groups
           .map(
             (g) =>
               (g.label ? '<div class="lb-group">' + esc(g.label) + '</div>' : '') +
+              (g.head
+                ? '<div class="lb-row lb-headrow"><span>' + esc(g.head[0]) + '</span>' +
+                  '<span class="lb-htag">' + esc(g.head[1]) + '</span>' +
+                  '<span class="lb-hfig">' + esc(g.head[2]) + '</span></div>'
+                : '') +
               g.rows
                 .map(
-                  (r) =>
-                    '<div class="lb-row"><span class="lb-tag">' + esc(r.tag) + '</span>' +
-                    '<div><div class="lb-name">' + esc(r.name) + '</div>' +
-                    '<div class="lb-note">' + esc(r.note) + '</div></div>' +
-                    '<span class="lb-fig">' + esc(r.fig) + '</span></div>'
+                  (r) => {
+                    const nm =
+                      '<div><div class="lb-name">' + esc(r.name) + '</div>' +
+                      '<div class="lb-note">' + esc(r.note) + '</div></div>';
+                    const tg = '<span class="lb-tag">' + esc(r.tag) + '</span>';
+                    const fg = '<span class="lb-fig">' + esc(r.fig) + '</span>';
+                    return '<div class="lb-row">' + (b.nameFirst ? nm + tg + fg : tg + nm + fg) + '</div>';
+                  }
                 )
                 .join('')
           )
