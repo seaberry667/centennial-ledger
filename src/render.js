@@ -1621,6 +1621,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none}
    as the main scoreboard, one size down. */
 .landing-boards{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:1.6rem 0 .4rem}
 .landing-boards.single{grid-template-columns:1fr}
+.boards-col{display:flex;flex-direction:column;gap:1.2rem;min-width:0}
 /* Full-width ski report table (owner order, 2026-12-03): a real
    table under the scoreboard, so every number sits in a fixed
    column — tabular figures, right-aligned, no wobble. */
@@ -4613,11 +4614,8 @@ const SPORTS_CONDITION_BOARDS = [
   },
 ];
 
-function renderBoards(boards) {
+function boardSection(b) {
   return (
-    '<div class="landing-boards' + (boards.length === 1 ? ' single' : '') + '">' +
-    boards.map(
-      (b) =>
         '<section class="lb-board' + (b.theme ? ' theme-' + b.theme : '') + (b.nameFirst ? ' cols-nfl' : '') + '" aria-label="' + esc(b.title) + '">' +
         '<div class="lb-head"><div class="lb-title">' + esc(b.title) + '</div>' +
         '<div class="lb-sub">' + esc(b.sub) + '</div></div>' +
@@ -4648,17 +4646,36 @@ function renderBoards(boards) {
           .join('') +
         (b.foot ? '<div class="lb-foot">' + esc(b.foot) + '</div>' : '') +
         '</section>'
-    ).join('') +
+  );
+}
+
+function renderBoards(boards) {
+  return (
+    '<div class="landing-boards' + (boards.length === 1 ? ' single' : '') + '">' +
+    boards.map(boardSection).join('') +
     '</div>'
   );
 }
 
-function sportsLeaderboards() {
-  return renderBoards(SPORTS_LEADERBOARDS);
-}
-
-function sportsConditionBoards() {
-  return renderBoards(SPORTS_CONDITION_BOARDS);
+/**
+ * The sports boards in their two-column arrangement (owner order,
+ * 2026-12-03): Rodeo Roundup alone in the left column; Friday Night
+ * Colorado in the right column with Trail & Public Lands directly
+ * under it.
+ */
+function sportsBoardsColumns() {
+  const byTheme = (arr, t) => arr.find((b) => b.theme === t);
+  const rodeo = byTheme(SPORTS_LEADERBOARDS, 'rodeo');
+  const friday = byTheme(SPORTS_LEADERBOARDS, 'friday');
+  const trail = byTheme(SPORTS_CONDITION_BOARDS, 'trail');
+  return (
+    '<div class="landing-boards">' +
+    '<div class="boards-col">' + (rodeo ? boardSection(rodeo) : '') + '</div>' +
+    '<div class="boards-col">' +
+    (friday ? boardSection(friday) : '') +
+    (trail ? boardSection(trail) : '') +
+    '</div></div>'
+  );
 }
 
 /**
@@ -4712,8 +4729,7 @@ function sectionLandingPage({ section, articles, page: rawPage }) {
     body +=
       sportsScoreboard() +
       skiReportBoard() +
-      sportsLeaderboards() +
-      sportsConditionBoards();
+      sportsBoardsColumns();
   } else if (!articles.length) {
     body += '<p>No stories in this section yet. Check back after the next edition.</p>';
   } else if (pg.page === 1 && spec) {
@@ -4747,7 +4763,7 @@ function sectionLandingPage({ section, articles, page: rawPage }) {
       // leaderboards, not article tiles (owner order, 2026-12-02).
       // Arts & Culture keeps its feature tiles.
       (section === 'sports-outdoors'
-        ? sportsLeaderboards() + sportsConditionBoards()
+        ? sportsBoardsColumns()
         : '<div class="feature-tiles">' +
           spec.tiles.map((f) => {
             const story = latestFeatureStory(articles, f.name);
