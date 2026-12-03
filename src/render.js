@@ -1949,6 +1949,17 @@ figure.podcast-feature-art figcaption{font-style:italic;font-size:.8125rem;line-
 .podcast-feature-stories a{font-family:var(--font-headline);font-size:1.05rem;color:var(--color-navy);text-decoration:none}
 .podcast-feature-stories a:hover{text-decoration:underline}
 .podcast-archive-title{font-family:var(--font-headline);font-size:1.7rem;margin:1.8rem 0 .2rem}
+/* Episode Archive accordion (owner order, 2026-12-03): episodes
+   grouped by month in collapsible details blocks; the newest
+   month renders open, older months collapsed. */
+.podcast-archive-month{border-top:2px solid var(--color-navy)}
+.podcast-archive-month:last-of-type{border-bottom:1px solid var(--color-border)}
+.podcast-archive-month summary{font-family:var(--font-headline);font-size:1.25rem;color:var(--color-navy);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;padding:.7rem .1rem}
+.podcast-archive-month summary::-webkit-details-marker{display:none}
+.podcast-archive-month summary::after{content:"+";font-family:var(--font-ui);font-weight:bold;font-size:1.1rem;margin-left:1rem}
+.podcast-archive-month[open] summary::after{content:"−"}
+.podcast-archive-month .month-count{font-family:var(--font-ui);font-size:.78rem;font-weight:bold;letter-spacing:.1em;text-transform:uppercase;color:#666;margin-left:auto}
+.podcast-archive-month .brief-index-list{margin:0 0 .6rem}
 .brief-index-list .bi-date{display:block;font-family:var(--font-ui);font-size:.76rem;font-weight:bold;letter-spacing:.12em;text-transform:uppercase;color:#666;margin-bottom:.15rem}
 .brief-index-list .bi-title{font-family:var(--font-headline);font-size:1.2rem;color:var(--color-navy)}
 .brief-index-list li{border-top:1px solid var(--color-border);padding:.7rem 0}
@@ -3808,28 +3819,63 @@ function briefIndexPage(pages) {
         '" target="_blank" rel="noopener">Listen to This Episode</a>';
     }
     body += '</div></section>';
-    body +=
-      '<h2 class="podcast-archive-title">Episode Archive</h2>' +
-      '<ul class="brief-index-list">' +
-      list
-        .map((p) => {
-          const title =
-            p.format === 'article'
-              ? p.episodeTitle
-              : (p.stories[0] && p.stories[0].headline) || p.episodeTitle;
-          const meta =
-            (p.episodeNumber ? 'Episode ' + p.episodeNumber + ' &middot; ' : '') +
-            (p.format === 'article' ? 'Saturday History Edition &middot; ' : '') +
-            esc(dateLine(p.date));
-          return (
-            '<li><a href="/podcast/' + esc(p.date) + '">' +
-            '<span class="bi-date">' + meta + '</span>' +
-            '<span class="bi-title">' + esc(title) + '</span>' +
-            '</a></li>'
-          );
-        })
-        .join('') +
-      '</ul>';
+    // Episode Archive accordion (owner order, 2026-12-03): the
+    // archived episode pages grouped by month, newest month
+    // first and open, older months collapsed. The list arrives
+    // newest-first, so grouping preserves that order.
+    const MONTH_NAMES = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December',
+    ];
+    const archiveItem = (p) => {
+      const title =
+        p.format === 'article'
+          ? p.episodeTitle
+          : (p.stories[0] && p.stories[0].headline) || p.episodeTitle;
+      const meta =
+        (p.episodeNumber ? 'Episode ' + p.episodeNumber + ' &middot; ' : '') +
+        (p.format === 'article' ? 'Saturday History Edition &middot; ' : '') +
+        esc(dateLine(p.date));
+      return (
+        '<li><a href="/podcast/' + esc(p.date) + '">' +
+        '<span class="bi-date">' + meta + '</span>' +
+        '<span class="bi-title">' + esc(title) + '</span>' +
+        '</a></li>'
+      );
+    };
+    const monthGroups = [];
+    for (const p of list) {
+      const key = String(p.date).slice(0, 7);
+      let group = monthGroups[monthGroups.length - 1];
+      if (!group || group.key !== key) {
+        const year = Number(key.slice(0, 4));
+        const month = Number(key.slice(5, 7));
+        group = {
+          key,
+          label: MONTH_NAMES[month - 1] + ' ' + year,
+          items: [],
+        };
+        monthGroups.push(group);
+      }
+      group.items.push(p);
+    }
+    body += '<h2 class="podcast-archive-title">Episode Archive</h2>';
+    body += monthGroups
+      .map(
+        (group, gi) =>
+          '<details class="podcast-archive-month"' +
+          (gi === 0 ? ' open' : '') +
+          '><summary>' +
+          esc(group.label) +
+          '<span class="month-count">' +
+          group.items.length +
+          (group.items.length === 1 ? ' episode' : ' episodes') +
+          '</span></summary>' +
+          '<ul class="brief-index-list">' +
+          group.items.map(archiveItem).join('') +
+          '</ul></details>'
+      )
+      .join('');
   } else {
     body += '<p>The first episode pages are on the way.</p>';
   }
