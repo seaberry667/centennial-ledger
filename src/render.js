@@ -1990,6 +1990,10 @@ article.full figure.article-hero{margin:1.1rem 0}
 .brief-sources{margin-top:.2rem}
 .brief-sources h3,.brief-sources h4{font-family:var(--font-ui);font-size:.78rem;font-weight:bold;letter-spacing:.12em;text-transform:uppercase;color:#666;margin:0 0 .3rem}
 .brief-listen{display:inline-block;background:var(--color-navy);color:#fff;text-decoration:none;padding:.55rem 1.1rem;font-family:var(--font-ui);margin:.2rem 0 .6rem}
+.brief-listen-row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0 .9rem}
+.brief-cover{float:right;width:min(300px,45%);margin:.3rem 0 1rem 1.2rem}
+.brief-cover img{width:100%;height:auto;display:block}
+.brief-nav{clear:both}
 .brief-around{font-family:var(--font-headline);font-size:1.7rem;margin:2.2rem 0 .2rem}
 .brief-nav{display:flex;justify-content:space-between;gap:1rem;margin-top:2.2rem;font-family:var(--font-ui);font-size:.95rem}
 .brief-index-list{list-style:none;margin:1rem 0;padding:0}
@@ -3647,17 +3651,28 @@ function briefPage(page, newer, older) {
         ) +
         ' &middot; The Centennial Ledger</p>'
       : '') +
+    (page.format !== 'article' && page.illustration && page.illustration.src
+      ? '<figure class="brief-cover"><img src="' + esc(page.illustration.src) +
+        '" alt="' + esc(page.illustration.alt || 'Cover art for this episode of the Colorado Daily News Brief') + '"></figure>'
+      : '') +
     '<p class="dek">' +
     inline(
       page.intro ||
         "The stories from this episode of the Colorado Daily News Brief, in short form, with their sources."
     ) +
     '</p>';
-  if (page.spotifyUrl) {
-    body +=
-      '<a class="brief-listen" href="' + esc(page.spotifyUrl) +
-      '" rel="noopener" target="_blank">Listen on Spotify</a>';
-  }
+  /* Listen and archive buttons in the site's .btn-read dress
+   * (owner order, 2026-12-03): Spotify beside Pandora, plus the
+   * Episode Archive, matching the /podcast index page's buttons. */
+  body +=
+    '<div class="brief-listen-row">' +
+    (page.spotifyUrl
+      ? '<a class="btn-read" href="' + esc(page.spotifyUrl) +
+        '" rel="noopener" target="_blank">Listen on Spotify</a>'
+      : '') +
+    '<a class="btn-read" href="' + PODCAST_PANDORA_URL +
+    '" rel="noopener" target="_blank">Listen on Pandora</a>' +
+    '<a class="btn-read" href="/podcast#archive">Episode Archive</a></div>';
   /* Each top story carries a story-N anchor (owner order,
    * 2026-11-20): the homepage podcast box links each of its
    * headlines to the matching story on this page, in order. */
@@ -3923,7 +3938,7 @@ function briefIndexPage(pages) {
       }
       group.items.push(p);
     }
-    body += '<h2 class="podcast-archive-title">Episode Archive</h2>';
+    body += '<h2 class="podcast-archive-title" id="archive">Episode Archive</h2>';
     body += monthGroups
       .map(
         (group, gi) =>
