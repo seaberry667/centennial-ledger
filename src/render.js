@@ -1646,6 +1646,14 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none}
 .lb-board.theme-trail{background:linear-gradient(180deg,#8a5a33 0%,#6f4525 45%,#57351d 100%);border-color:#3f2712;box-shadow:inset 0 0 0 2px rgba(246,240,220,.5),0 6px 18px rgba(52,32,12,.25)}
 .lb-board.theme-trail .lb-group{color:#eec27f}
 .lb-board.theme-trail .lb-tag{background:#33200f}
+/* Leaderboard themes (owner order, 2026-12-03): Rodeo Roundup in
+   arena rust, Friday Night Colorado in stadium midnight navy —
+   each board on the sports page carries its own color. */
+.lb-board.theme-rodeo{background:linear-gradient(180deg,#96503a 0%,#74382a 45%,#5a2a1e 100%);border-color:#452217;box-shadow:inset 0 0 0 2px rgba(246,240,220,.5),0 6px 18px rgba(60,26,14,.25)}
+.lb-board.theme-rodeo .lb-group{color:#f0c98a}
+.lb-board.theme-rodeo .lb-tag{background:#331a10}
+.lb-board.theme-friday{background:linear-gradient(180deg,#3b4a7d 0%,#2a3560 45%,#1e2749 100%);border-color:#141b36;box-shadow:inset 0 0 0 2px rgba(238,243,255,.5),0 6px 18px rgba(12,18,44,.28)}
+.lb-board.theme-friday .lb-tag{background:#121830}
 /* Politics listing promo as the Scoreboard itself (owner order, 2026-11-29). */
 .promo-sb{display:block;text-decoration:none;background:linear-gradient(180deg,#437350 0%,#386040 45%,#2e5134 100%);border:4px solid #21402a;box-shadow:inset 0 0 0 2px rgba(246,240,220,.55),0 4px 12px rgba(20,40,26,.2);color:#f6f0dc;padding:.95rem 1.1rem .9rem;margin:1.2rem auto .4rem;max-width:600px;transition:transform .15s ease,box-shadow .15s ease}
 .promo-sb:hover{text-decoration:none;transform:translateY(-2px);box-shadow:inset 0 0 0 2px rgba(246,240,220,.55),0 8px 18px rgba(20,40,26,.28)}
@@ -4344,6 +4352,7 @@ function sectionPage({ section, articles, page: rawPage }) {
 const SPORTS_LEADERBOARDS = [
   {
     title: 'Colorado Rodeo Roundup',
+    theme: 'rodeo',
     sub: 'NFR World Standings · Las Vegas, Dec 3–12',
     foot: 'Standings entering the National Finals Rodeo',
     groups: [
@@ -4361,6 +4370,7 @@ const SPORTS_LEADERBOARDS = [
   },
   {
     title: 'Friday Night Colorado',
+    theme: 'friday',
     sub: 'State Championship Finals',
     foot: '',
     groups: [
