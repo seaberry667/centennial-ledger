@@ -1599,7 +1599,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none}
 .sports-board .sb-title{font:800 1.3rem 'Archivo',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#f6f0dc;text-indent:.22em}
 .sports-board .sb-sub{font:700 .72rem 'Archivo',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,240,220,.85);margin-top:.35rem;text-indent:.2em}
 .sports-board .sb-sub a{color:#f6f0dc;text-decoration:underline;text-underline-offset:3px}
-.sports-board .sb-group{font:800 .76rem 'Archivo',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#f6f0dc;border-bottom:2px solid rgba(246,240,220,.4);padding:.8rem 0 .4rem;text-indent:.05em}
+.sports-board .sb-group{font:800 1.05rem 'Archivo',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#f6f0dc;border-bottom:2px solid rgba(246,240,220,.4);padding:.9rem 0 .5rem;text-align:center}
 .sports-board .sb-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.3rem 1rem;align-items:center;padding:.55rem 0;border-bottom:1px solid rgba(246,240,220,.22)}
 .sports-board .sb-logo{height:2.6rem;width:2.6rem;object-fit:contain;display:block}
 .sports-board .sb-badge{height:2.6rem;width:2.6rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 .82rem 'Archivo',sans-serif;letter-spacing:.04em;box-shadow:inset 0 0 0 2px rgba(246,240,220,.35)}
