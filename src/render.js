@@ -1630,12 +1630,21 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none}
 .ski-board .lb-sub{color:rgba(238,245,252,.85)}
 .ski-board .lb-foot{color:rgba(238,245,252,.75)}
 .ski-scroll{overflow-x:auto}
-.ski-table{width:100%;border-collapse:collapse;min-width:660px}
+.ski-table{width:100%;border-collapse:collapse;min-width:660px;table-layout:fixed}
 .ski-table th{font:800 .64rem 'Archivo',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#a9cbe8;text-align:right;padding:.45rem .5rem;border-bottom:2px solid rgba(238,245,252,.45);white-space:nowrap}
 .ski-table th.l{text-align:left;padding-left:0}
+.ski-table th.tc{text-align:center;background:rgba(238,245,252,.05)}
+.ski-table th.tc:nth-child(7){border-left:1px solid rgba(238,245,252,.3)}
+.ski-table th.tc:nth-child(10){border-right:1px solid rgba(238,245,252,.3)}
+.ski-table tr.ski-grouprow th{border-bottom:none;padding-bottom:0}
+.ski-table th.tgroup{text-align:center;color:#eef5fc;font-size:.7rem;letter-spacing:.2em;background:rgba(238,245,252,.07);border-left:1px solid rgba(238,245,252,.3);border-right:1px solid rgba(238,245,252,.3)}
 .ski-table td{font:600 .88rem 'Archivo',sans-serif;color:#eef5fc;padding:.42rem .5rem;border-bottom:1px solid rgba(238,245,252,.16);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ski-table td.l{text-align:left;padding-left:0;font-weight:700}
-.ski-table td.surf{text-align:left;font-weight:600}
+.ski-table td.surf{text-align:left;font-weight:600;white-space:normal;line-height:1.35}
+.ski-table td.tc{text-align:center;background:rgba(238,245,252,.05)}
+.ski-table td.tc:nth-child(7){border-left:1px solid rgba(238,245,252,.3)}
+.ski-table td.tc:nth-child(10){border-right:1px solid rgba(238,245,252,.3)}
+.terr-icon{display:inline-block;width:.78rem;height:.78rem;vertical-align:-.08rem;margin-right:.32rem}
 .ski-opening{font:600 .8rem 'Archivo',sans-serif;color:rgba(238,245,252,.92);padding:.6rem 0 .1rem;line-height:1.5}
 @media (max-width:900px){.landing-boards{grid-template-columns:1fr}}
 .lb-board{background:linear-gradient(180deg,#437350 0%,#386040 45%,#2e5134 100%);border:4px solid #21402a;box-shadow:inset 0 0 0 2px rgba(246,240,220,.55),0 6px 18px rgba(20,40,26,.22);color:#f6f0dc;padding:1rem 1.1rem .9rem}
@@ -4524,40 +4533,49 @@ const SPORTS_LEADERBOARDS = [
 const SKI_REPORT = {
   updated: 'Thu, Dec 3 · 12:22 p.m. MT',
   rows: [
-    { name: 'Monarch', s24: '7\u2033', s48: '7\u2033', base: '22\u2033', surf: 'P/PP', lifts: '2/8', g: '80%', b: '45%', k: '15%', d: '0%' },
-    { name: 'Snowmass', s24: '7\u2033', s48: '7\u2033', base: '15\u2033', surf: 'P/PP', lifts: '5/20', g: '50%', b: '0%', k: '0%', d: '0%' },
-    { name: 'Winter Park', s24: '7\u2033', s48: '7\u2033', base: '18\u2033', surf: 'PP/MM', lifts: '8/23', g: '13%', b: '4%', k: '0%', d: '0%' },
-    { name: 'Aspen Mountain', s24: '5\u2033', s48: '5\u2033', base: '13\u2033', surf: 'P/PP', lifts: '2/9', g: '—', b: '12%', k: '0%', d: '0%' },
-    { name: 'Arapahoe Basin', s24: '4\u2033', s48: '4\u2033', base: '18\u2033', surf: 'P/PP', lifts: '4/9', g: '20%', b: '6%', k: '0%', d: '0%' },
-    { name: 'Copper Mountain', s24: '4\u2033', s48: '4\u2033', base: '18\u2033', surf: 'P', lifts: '6/24', g: '14%', b: '15%', k: '0%', d: '0%' },
-    { name: 'Eldora', s24: '3\u2033', s48: '3\u2033', base: '20\u2033', surf: 'MM', lifts: '4/10', g: '17%', b: '17%', k: '0%', d: '0%' },
-    { name: 'Loveland', s24: '3\u2033', s48: '3\u2033', base: '22\u2033', surf: 'PP/MM', lifts: '4/10', g: '18%', b: '3%', k: '0%', d: '0%' },
-    { name: 'Granby Ranch', s24: '2\u2033', s48: '2\u2033', base: '19\u2033', surf: 'MM', lifts: '5/5', g: '50%', b: '43%', k: '34%', d: '—' },
-    { name: 'Steamboat', s24: '2\u2033', s48: '2\u2033', base: '9\u2033', surf: 'MM/PP', lifts: '9/23', g: '19%', b: '5%', k: '0%', d: '0%' },
-    { name: 'Purgatory', s24: '0\u2033', s48: '0\u2033', base: '20\u2033', surf: 'P/PP', lifts: '2/11', g: '42%', b: '49%', k: '17%', d: '19%' },
+    { name: 'Monarch', s24: '7\u2033', s48: '7\u2033', base: '22\u2033', surf: 'Powder / Packed Powder', lifts: '2/8', g: '80%', b: '45%', k: '15%', d: '0%' },
+    { name: 'Snowmass', s24: '7\u2033', s48: '7\u2033', base: '15\u2033', surf: 'Powder / Packed Powder', lifts: '5/20', g: '50%', b: '0%', k: '0%', d: '0%' },
+    { name: 'Winter Park', s24: '7\u2033', s48: '7\u2033', base: '18\u2033', surf: 'Packed Powder / Machine-Made', lifts: '8/23', g: '13%', b: '4%', k: '0%', d: '0%' },
+    { name: 'Aspen Mountain', s24: '5\u2033', s48: '5\u2033', base: '13\u2033', surf: 'Powder / Packed Powder', lifts: '2/9', g: '—', b: '12%', k: '0%', d: '0%' },
+    { name: 'Arapahoe Basin', s24: '4\u2033', s48: '4\u2033', base: '18\u2033', surf: 'Powder / Packed Powder', lifts: '4/9', g: '20%', b: '6%', k: '0%', d: '0%' },
+    { name: 'Copper Mountain', s24: '4\u2033', s48: '4\u2033', base: '18\u2033', surf: 'Powder', lifts: '6/24', g: '14%', b: '15%', k: '0%', d: '0%' },
+    { name: 'Eldora', s24: '3\u2033', s48: '3\u2033', base: '20\u2033', surf: 'Machine-Made', lifts: '4/10', g: '17%', b: '17%', k: '0%', d: '0%' },
+    { name: 'Loveland', s24: '3\u2033', s48: '3\u2033', base: '22\u2033', surf: 'Packed Powder / Machine-Made', lifts: '4/10', g: '18%', b: '3%', k: '0%', d: '0%' },
+    { name: 'Granby Ranch', s24: '2\u2033', s48: '2\u2033', base: '19\u2033', surf: 'Machine-Made', lifts: '5/5', g: '50%', b: '43%', k: '34%', d: '—' },
+    { name: 'Steamboat', s24: '2\u2033', s48: '2\u2033', base: '9\u2033', surf: 'Machine-Made / Packed Powder', lifts: '9/23', g: '19%', b: '5%', k: '0%', d: '0%' },
+    { name: 'Purgatory', s24: '0\u2033', s48: '0\u2033', base: '20\u2033', surf: 'Powder / Packed Powder', lifts: '2/11', g: '42%', b: '49%', k: '17%', d: '19%' },
   ],
   opening: 'Opening soon: Cooper — Dec 9 · Sunlight & Telluride — Dec 11 · Aspen Highlands & Buttermilk — Dec 12 · Silverton — Dec 31 · Echo Mountain, Howelsen Hill & Powderhorn — dates to come',
 };
 // SKI-REPORT-DATA-END
 
 function skiReportBoard() {
+  const terrIcon = (shape) =>
+    '<svg class="terr-icon" viewBox="0 0 24 24" aria-hidden="true">' + shape + '</svg>';
+  const ICON_GREEN = terrIcon('<circle cx="12" cy="12" r="8" fill="#35b558"/>');
+  const ICON_BLUE = terrIcon('<rect x="5" y="5" width="14" height="14" rx="1.5" fill="#3a86d4"/>');
+  const ICON_BLACK = terrIcon('<path d="M12 3 L21 12 L12 21 L3 12 Z" fill="#15181d" stroke="rgba(238,245,252,.6)" stroke-width="1.4"/>');
+  const ICON_DBL = terrIcon('<path d="M7.5 5 L12 12 L7.5 19 L3 12 Z" fill="#15181d" stroke="rgba(238,245,252,.6)" stroke-width="1.2"/><path d="M16.5 5 L21 12 L16.5 19 L12 12 Z" fill="#15181d" stroke="rgba(238,245,252,.6)" stroke-width="1.2"/>');
   const head =
-    '<thead><tr><th class="l">Resort</th><th>24 HR</th><th>48 HR</th><th>Base</th>' +
-    '<th class="l">Surface</th><th>Lifts Open</th><th>Green</th><th>Blue</th><th>Black</th><th>Dbl Black</th></tr></thead>';
+    '<thead><tr class="ski-grouprow"><th colspan="6"></th><th class="tgroup" colspan="4">Terrain Open</th></tr>' +
+    '<tr><th class="l">Resort</th><th>24 HR</th><th>48 HR</th><th>Base</th>' +
+    '<th class="l">Surface</th><th>Lifts Open</th>' +
+    '<th class="tc">' + ICON_GREEN + 'Green</th><th class="tc">' + ICON_BLUE + 'Blue</th>' +
+    '<th class="tc">' + ICON_BLACK + 'Black</th><th class="tc">' + ICON_DBL + 'Dbl Black</th></tr></thead>';
   const rows = SKI_REPORT.rows
     .map(
       (r) =>
         '<tr><td class="l">' + esc(r.name) + '</td><td>' + esc(r.s24) + '</td><td>' + esc(r.s48) + '</td><td>' + esc(r.base) + '</td>' +
-        '<td class="surf">' + esc(r.surf) + '</td><td>' + esc(r.lifts) + '</td><td>' + esc(r.g) + '</td><td>' + esc(r.b) + '</td><td>' + esc(r.k) + '</td><td>' + esc(r.d) + '</td></tr>'
+        '<td class="surf">' + esc(r.surf) + '</td><td>' + esc(r.lifts) + '</td><td class="tc">' + esc(r.g) + '</td><td class="tc">' + esc(r.b) + '</td><td class="tc">' + esc(r.k) + '</td><td class="tc">' + esc(r.d) + '</td></tr>'
     )
     .join('');
   return (
     '<section class="ski-board" aria-label="Colorado Ski Report">' +
     '<div class="lb-head"><div class="lb-title">Colorado Ski Report</div>' +
     '<div class="lb-sub">Colorado Ski Country USA snow report · Updated ' + esc(SKI_REPORT.updated) + '</div></div>' +
-    '<div class="ski-scroll"><table class="ski-table">' + head + '<tbody>' + rows + '</tbody></table></div>' +
+    '<div class="ski-scroll"><table class="ski-table"><colgroup><col style="width:17%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:18%"><col style="width:9%"><col style="width:8.75%"><col style="width:8.75%"><col style="width:8.75%"><col style="width:8.75%"></colgroup>' + head + '<tbody>' + rows + '</tbody></table></div>' +
     '<div class="ski-opening">' + esc(SKI_REPORT.opening) + '</div>' +
-    '<div class="lb-foot">Surface: P Powder · PP Packed Powder · MM Machine-Made · Terrain % = runs open at that difficulty · Refreshed every 4 hours</div>' +
+    '<div class="lb-foot">Terrain % = runs open at that difficulty · Refreshed every 4 hours</div>' +
     '</section>'
   );
 }
