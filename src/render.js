@@ -5406,15 +5406,18 @@ function articlePage(a, related, localStories, explainedRelated, podcast, briefD
   body += '</div></article>';
   // Article sidebar: the same right column as the homepage rail,
   // minus the Sports score strip and minus Local & Statewide
-  // (owner orders, 2026-11-24) — the podcast box, the per-section
-  // story groups, the newsletter (Briefing) signup, then a single
-  // rectangle advertisement.
+  // (owner orders, 2026-11-24) — the Find Us on Google box at the
+  // top (owner order, 2026-12-03), the podcast box, the
+  // per-section story groups, the newsletter (Briefing) signup,
+  // then a single rectangle advertisement.
   const aGroups = (Array.isArray(railGroups) ? railGroups : [])
     .filter((g) => g && Array.isArray(g.articles) && g.articles.length);
   body +=
     '<aside class="article-rail" aria-label="Sidebar">' +
-    podcastBox(podcast, briefDates) +
+    // Find Us on Google box at the very top of the right column
+    // on every page that has one (owner order, 2026-12-03).
     googleFavoritesBox() +
+    podcastBox(podcast, briefDates) +
     (aGroups.length
       ? '<section class="rail-latest" aria-label="Latest stories by section">' +
         aGroups.map(railSectionGroup).join('') + '</section>'
