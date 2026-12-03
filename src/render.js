@@ -1627,7 +1627,8 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none}
    column — tabular figures, right-aligned, no wobble. */
 .ski-board{background:linear-gradient(180deg,#3a6188 0%,#2a4a6b 45%,#1f3a56 100%);border:4px solid #152a42;box-shadow:inset 0 0 0 2px rgba(234,243,251,.5),0 6px 18px rgba(15,32,52,.25);color:#eef5fc;padding:1rem 1.1rem .9rem;margin:0 0 1.6rem}
 .ski-board .lb-head{border-bottom:2px solid rgba(238,245,252,.7);padding-bottom:.55rem;margin-bottom:.35rem}
-.ski-board .lb-title{color:#eef5fc}
+.ski-board .lb-title{color:#eef5fc;font-size:1.3rem}
+@media (max-width:640px){.ski-board .lb-title{font-size:1.25rem}}
 .ski-board .lb-sub{color:rgba(238,245,252,.85)}
 .ski-board .lb-foot{color:rgba(238,245,252,.75)}
 .ski-scroll{overflow:hidden}
