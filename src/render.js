@@ -3551,7 +3551,12 @@ function explainedPage({ articles, featured, category, cats }) {
         .join('') +
       '</nav>';
   }
-  if (featured) body += explainedFeature(featured);
+  // The featured explainer wears the same feature-story format
+  // as every other section page's feature (owner order,
+  // 2026-12-03): featureStory with an H2 headline, floated plate,
+  // Read Full Story / Save / Share actions and the Why It
+  // Matters box, followed by the standard divider.
+  if (featured) body += featureStory(featured, { heading: 'h2' }) + featureDivider();
   if (list.length) {
     // Thin leaderboard above the grid, and another after every
     // sixteen grid stories — grids of four wide by four deep,
