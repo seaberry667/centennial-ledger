@@ -3900,8 +3900,10 @@ function briefIndexPage(pages) {
     body += '</div></section>';
     // Episode Archive accordion (owner order, 2026-12-03): the
     // archived episode pages grouped by month, newest month
-    // first and open, older months collapsed. The list arrives
-    // newest-first, so grouping preserves that order.
+    // first, ALL months collapsed by default (owner order,
+    // 2026-12-03, superseding the open-current-month default).
+    // The list arrives newest-first, so grouping preserves
+    // that order.
     const MONTH_NAMES = [
       'January', 'February', 'March', 'April', 'May', 'June',
       'July', 'August', 'September', 'October', 'November', 'December',
@@ -3943,7 +3945,6 @@ function briefIndexPage(pages) {
       .map(
         (group, gi) =>
           '<details class="podcast-archive-month"' +
-          (gi === 0 ? ' open' : '') +
           '><summary>' +
           esc(group.label) +
           '<span class="month-count">' +
