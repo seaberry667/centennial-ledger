@@ -391,12 +391,14 @@ app.get('/', async (req, res) => {
   const newsPool = articles.filter(
     (a) => a.section !== 'opinion' && !isExplained(a)
   );
-  // Homepage lead pin (owner order, 2026-12-01): the CORA records
-  // editorial runs as the home page feature even though it is an
-  // Opinion piece. While the pin stands it takes the lead slot and
-  // the news pool shifts one place down behind it; the Editorial
-  // Desk strip below skips it so the piece appears only once.
-  const PINNED_LEAD_SLUG = 'colorado-will-show-you-the-receipts-for-1116990';
+  // Homepage lead pin: REMOVED (owner order, 2026-12-03 — the
+  // Opinion piece is no longer the feature article; the most
+  // recent news story takes the lead). The pin stood 2026-12-01
+  // to 2026-12-03 for the CORA records editorial. With the slug
+  // null, pinnedLead is always null: lead = newest news story,
+  // and the Editorial Desk strip again offers the newest
+  // editorial (the CORA piece included) in its own slot.
+  const PINNED_LEAD_SLUG = null;
   // listArticles hides Opinion by design; listOpinionArticles is
   // the dedicated route the Opinion page itself uses.
   const opinionPool = await store.listOpinionArticles(10);
