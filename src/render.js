@@ -4551,7 +4551,17 @@ function sectionLandingPage({ section, articles, page: rawPage }) {
   let body = leaderboardAdSlot() +
     '<h1 class="headline" style="font-size:2.4rem;text-align:center">' + esc(h1) + '</h1>' +
     sectionTaglineHtml(section);
-  if (!articles.length) {
+  if (section === 'sports-outdoors') {
+    // Boards only (owner order, 2026-12-03): no articles on the
+    // Sports & Outdoors page at all — the Colorado Scoreboard and
+    // the four standing boards are the whole page. The section's
+    // stories still publish and live in search, the newsletter
+    // and the rest of the site; they simply are not listed here.
+    body +=
+      sportsScoreboard() +
+      sportsLeaderboards() +
+      sportsConditionBoards();
+  } else if (!articles.length) {
     body += '<p>No stories in this section yet. Check back after the next edition.</p>';
   } else if (pg.page === 1 && spec) {
     const trending = articles.slice(1, 6);
@@ -4614,10 +4624,12 @@ function sectionLandingPage({ section, articles, page: rawPage }) {
       (pg.featured ? featureStory(pg.featured, { heading: 'h2' }) + featureDivider() : '') +
       paginatedCardGrid(pg.grid, '');
   }
-  body += listingPager('/section/' + section, pg.page, pg.totalPages);
+  if (section !== 'sports-outdoors') {
+    body += listingPager('/section/' + section, pg.page, pg.totalPages);
+  }
   body += '<div class="final-ad">' + leaderboardAdSlot() + '</div>';
   return layout({
-    title: fitTitle(meta.title + (pg.page > 1 ? ' — Page ' + pg.page : ''), 70),
+    title: fitTitle(meta.title + (pg.page > 1 && section !== 'sports-outdoors' ? ' — Page ' + pg.page : ''), 70),
     description: fitDescription(meta.description),
     path: '/section/' + section,
     jsonLd,
