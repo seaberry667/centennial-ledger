@@ -4458,7 +4458,7 @@ const SPORTS_LEADERBOARDS = [
     theme: 'rodeo',
     sub: 'NFR World Standings · Las Vegas, Dec 3–12',
     intro: 'The Wrangler National Finals Rodeo opens tonight at the Thomas & Mack Center in Las Vegas — ten go-rounds over ten nights, Dec 3–12, where the world championships are settled. Five Coloradans made the field of 15 in their events, led by Ignacio bull rider Luke Mackey, No. 3 in the world, and Hayden\u2019s Keenan Hayes, the 2023 bareback champion, at No. 5; Ordway\u2019s Waitley Sharon is the saddle bronc field\u2019s only rookie. Every dollar won in Las Vegas counts toward the world standings, so the table below can reshuffle nightly — the titles are decided on the final night, Saturday, Dec 12.',
-    foot: 'Standings entering the National Finals Rodeo',
+    foot: '',
     groups: [
       {
         label: '',
@@ -4469,6 +4469,7 @@ const SPORTS_LEADERBOARDS = [
           { tag: '11', name: 'Colten Fritzlan — Rifle', note: 'Bull Riding', fig: '$174,285' },
           { tag: '13', name: 'Trey Yates — Pueblo', note: 'Team Roping (Heeling) · fifth NFR', fig: '$123,489' },
         ],
+        foot: 'Standings entering the National Finals Rodeo',
       },
       {
         label: 'Upcoming Events',
@@ -4638,7 +4639,8 @@ function renderBoards(boards) {
                     return '<div class="lb-row">' + (b.nameFirst ? nm + tg + fg : tg + nm + fg) + '</div>';
                   }
                 )
-                .join('')
+                .join('') +
+              (g.foot ? '<div class="lb-foot">' + esc(g.foot) + '</div>' : '')
           )
           .join('') +
         (b.foot ? '<div class="lb-foot">' + esc(b.foot) + '</div>' : '') +
