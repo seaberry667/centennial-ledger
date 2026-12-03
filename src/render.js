@@ -1225,6 +1225,7 @@ figure.art-figure figcaption{font-style:italic;font-size:.8125rem;line-height:1.
 .podcast-box .podcast-blurb a:hover{text-decoration:underline}
 .podcast-box .podcast-titles a:hover{text-decoration:underline}
 .podcast-box .podcast-listen-wrap{display:flex;flex-direction:column;align-items:center;gap:.45rem}
+.podcast-box .podcast-read-wrap{margin-top:.55rem}
 .podcast-box .podcast-read{display:block;text-align:center;margin-top:.55rem;font-family:var(--font-body);font-size:.85rem;color:var(--color-red);text-decoration:underline}
 /* ---------- Advertisements ---------- */
 /* An ad unit can never push the page wider than the screen:
@@ -2589,12 +2590,12 @@ function podcastBox(episode, briefDates) {
       // The read line is a button now, in the same .btn-read
       // dress as the Listen buttons (owner order, 2026-12-03);
       // the archive link stays a text link under it.
-      '<div class="podcast-listen-wrap"><a class="btn-read" href="' + pageUrl +
+      '<div class="podcast-listen-wrap podcast-read-wrap"><a class="btn-read" href="' + pageUrl +
       '">Read This Episode</a></div>' +
       '<a class="podcast-read" href="/podcast">Podcast archive &mdash; all past episodes</a>';
   } else {
     inner +=
-      '<div class="podcast-listen-wrap"><a class="btn-read" href="/podcast">Read This Episode</a></div>';
+      '<div class="podcast-listen-wrap podcast-read-wrap"><a class="btn-read" href="/podcast">Read This Episode</a></div>';
   }
   return '<section class="briefing podcast-box">' + inner + '</section>';
 }
