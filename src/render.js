@@ -1637,6 +1637,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none}
 .lb-headrow .lb-hfig{text-align:right}
 .lb-board.theme-ski .lb-headrow{border-bottom-color:rgba(238,245,252,.45)}
 .lb-foot{font:600 .68rem 'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(246,240,220,.75);text-align:center;padding-top:.6rem}
+.lb-intro{font:400 .94rem/1.55 Georgia,'Times New Roman',serif;margin:.65rem 0 .1rem}
 /* Condition-board themes (owner order, 2026-12-03): the Ski
    Conditions board runs alpine blue and Trail & Public Lands runs
    sandstone, so the sports page boards are not all one green. */
@@ -4369,6 +4370,7 @@ const SPORTS_LEADERBOARDS = [
     title: 'Colorado Rodeo Roundup',
     theme: 'rodeo',
     sub: 'NFR World Standings · Las Vegas, Dec 3–12',
+    intro: 'The Wrangler National Finals Rodeo opens tonight at the Thomas & Mack Center in Las Vegas — ten go-rounds over ten nights, Dec 3–12, where the world championships are settled. Five Coloradans made the field of 15 in their events, led by Ignacio bull rider Luke Mackey, No. 3 in the world, and Hayden\u2019s Keenan Hayes, the 2023 bareback champion, at No. 5; Ordway\u2019s Waitley Sharon is the saddle bronc field\u2019s only rookie. Every dollar won in Las Vegas counts toward the world standings, so the table below can reshuffle nightly — the titles are decided on the final night, Saturday, Dec 12.',
     foot: 'Standings entering the National Finals Rodeo',
     groups: [
       {
@@ -4496,6 +4498,7 @@ function renderBoards(boards) {
         '<section class="lb-board' + (b.theme ? ' theme-' + b.theme : '') + (b.nameFirst ? ' cols-nfl' : '') + '" aria-label="' + esc(b.title) + '">' +
         '<div class="lb-head"><div class="lb-title">' + esc(b.title) + '</div>' +
         '<div class="lb-sub">' + esc(b.sub) + '</div></div>' +
+        (b.intro ? '<p class="lb-intro">' + esc(b.intro) + '</p>' : '') +
         b.groups
           .map(
             (g) =>
