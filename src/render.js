@@ -4480,6 +4480,7 @@ const SPORTS_LEADERBOARDS = [
       {
         label: 'Upcoming Events',
         rows: [
+          { tag: 'DEC 12', name: 'NFR Final Round — Las Vegas', note: 'Round 10 at the Thomas & Mack Center; the world championships are decided', fig: '' },
           { tag: 'DEC 31', name: 'New Year\u2019s Eve Extreme Rodeo Challenge — Loveland', note: 'Blue Arena', fig: '7:30 PM' },
           { tag: 'JAN 9', name: 'Colorado vs. the World Rodeo — Denver', note: 'Opens the National Western Stock Show at the Denver Coliseum; finals that night', fig: '8 PM' },
           { tag: 'JAN 9–24', name: 'National Western Stock Show — Denver', note: 'The 121st Stock Show: 16 days of rodeo, livestock and horse shows at the National Western Complex; PRCA Pro Rodeo performances run Jan 14–24', fig: '' },
@@ -4580,7 +4581,7 @@ function skiReportBoard() {
     '<section class="ski-board" aria-label="Colorado Ski Report">' +
     '<div class="lb-head"><div class="lb-title">Colorado Ski Report</div>' +
     '<div class="lb-sub">Colorado Ski Country USA snow report · Updated ' + esc(SKI_REPORT.updated) + '</div></div>' +
-    '<div class="ski-scroll"><table class="ski-table"><colgroup><col style="width:14%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:21%"><col style="width:9%"><col style="width:8.75%"><col style="width:8.75%"><col style="width:8.75%"><col style="width:8.75%"></colgroup>' + head + '<tbody>' + rows + '</tbody></table></div>' +
+    '<div class="ski-scroll"><table class="ski-table"><colgroup><col style="width:13%"><col style="width:6.5%"><col style="width:6.5%"><col style="width:6.5%"><col style="width:26%"><col style="width:8.5%"><col style="width:8.25%"><col style="width:8.25%"><col style="width:8.25%"><col style="width:8.25%"></colgroup>' + head + '<tbody>' + rows + '</tbody></table></div>' +
     '<div class="ski-opening">' + esc(SKI_REPORT.opening) + '</div>' +
     '<div class="lb-foot">Terrain % = runs open at that difficulty · Refreshed every 4 hours</div>' +
     '</section>'
