@@ -4458,6 +4458,16 @@ const SPORTS_LEADERBOARDS = [
           { tag: '13', name: 'Trey Yates — Pueblo', note: 'Team Roping (Heeling) · fifth NFR', fig: '$123,489' },
         ],
       },
+      {
+        label: 'Upcoming Events',
+        rows: [
+          { tag: 'DEC 31', name: 'New Year\u2019s Eve Extreme Rodeo Challenge — Loveland', note: 'Blue Arena', fig: '7:30 PM' },
+          { tag: 'JAN 9', name: 'Colorado vs. the World Rodeo — Denver', note: 'Opens the National Western Stock Show at the Denver Coliseum; finals that night', fig: '8 PM' },
+          { tag: 'JAN 9–24', name: 'National Western Stock Show — Denver', note: 'The 121st Stock Show: 16 days of rodeo, livestock and horse shows at the National Western Complex; PRCA Pro Rodeo performances run Jan 14–24', fig: '' },
+          { tag: 'JAN 11–13', name: 'PBR Bull Riding — Denver', note: 'Three nights at the Denver Coliseum during the Stock Show; finals Wed, Jan 13', fig: '7 PM' },
+          { tag: 'JAN 24', name: 'PRCA Pro Rodeo Finals — Denver', note: 'The Stock Show\u2019s championship round at the Denver Coliseum', fig: '2 PM' },
+        ],
+      },
     ],
   },
   {
