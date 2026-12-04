@@ -1087,7 +1087,10 @@ async function buildAndSendDigests(store, mailer, dateStr, briefCampaign) {
       .forEach((s) => briefIds.add(s));
   }
 
-  const all = await store.listArticlesAll({ limit: 600 });
+  // Light projection (crash fix, 2026-12-04): digest matching and
+  // rendering read section, region, format, date, headline, dek
+  // and the first section's lead — all carried by the light rows.
+  const all = await store.listArticlesAllLight({ limit: 600 });
   const subs = await store.nlListSubscribers();
   const nowMs = Date.now();
   let sent = 0;
