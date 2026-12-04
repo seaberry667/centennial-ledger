@@ -1202,15 +1202,6 @@ figure.art-figure figcaption{font-style:italic;font-size:.8125rem;line-height:1.
 .google-favorites-box .favorites-copy{font-size:.9rem;line-height:1.45;margin:.55rem 0 .7rem}
 .google-favorites-box .favorites-btn{display:flex;justify-content:center;min-height:40px}
 .google-favorites-box .favorites-fallback{font-size:.9rem;color:#1a73e8;text-decoration:underline}
-.google-favorites-box .google-news-badge{display:inline-flex;align-items:center;gap:.55rem;background:#fff;border:1px solid #dadce0;border-radius:8px;padding:.42rem .85rem .42rem .6rem;text-decoration:none;line-height:1.05}
-.google-favorites-box .google-news-badge svg{width:33px;height:33px;flex:none;display:block}
-.google-favorites-box .google-news-badge .gn-text{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
-.google-favorites-box .google-news-badge .gn-follow{font:500 .6rem 'Archivo',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#80868b}
-.google-favorites-box .google-news-badge .gn-name{font:500 1.16rem 'Archivo',sans-serif;color:#5f6368;white-space:nowrap;margin-top:.14rem}
-.google-favorites-box .google-news-badge .g-blue{color:#4285f4}
-.google-favorites-box .google-news-badge .g-red{color:#ea4335}
-.google-favorites-box .google-news-badge .g-yellow{color:#fbbc05}
-.google-favorites-box .google-news-badge .g-green{color:#34a853}
 .briefing .briefing-title{font-family:var(--font-headline);font-weight:700;font-size:1.75rem;line-height:1.15;margin:.35rem 0 .5rem}
 .briefing .briefing-tag{margin:0 0 .8rem;font-style:italic}
 .briefing form{display:flex;flex-direction:column;gap:.5rem;margin-top:.6rem}
@@ -2618,23 +2609,14 @@ function podcastBox(episode, briefDates) {
  * border, and Google's official button (the standard attribute div,
  * rendered by publisher.js); if the library does not load,
  * FAVORITES_SCRIPT reveals the deeplink fallback. Supporting copy
- * is the owner's, verbatim. Restyled 2026-12-04 at the owner's
- * order: the Google-rendered pill button is replaced by our own
- * static "Follow on Google News" badge (inline SVG + styled text)
- * linking to the same preferences deeplink; the hidden deeplink
- * fallback stays as the no-JS path and the FAVORITES_SCRIPT poll
- * now finds no widget slot and exits.
+ * is the owner's, verbatim.
  */
 function googleFavoritesBox() {
   return (
     '<section class="briefing google-favorites-box" aria-label="Add The Centennial Ledger to your Google favorites">' +
     '<div class="favorites-title">Find Us on Google</div>' +
     '<p class="favorites-copy">See more news from The Centennial Ledger in Google Search, Discover and AI-powered search results.</p>' +
-    '<div class="favorites-btn"><a class="google-news-badge" href="https://www.google.com/preferences/favorites?q=centennialledger.com" target="_blank" rel="noopener" aria-label="Add The Centennial Ledger to your Google favorites">' +
-    '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="14" y="3" width="21" height="30" rx="3" fill="#fbbc05"/><rect x="8" y="4" width="21" height="30" rx="3" fill="#34a853" transform="rotate(-14 18.5 19)"/><rect x="19" y="4" width="21" height="30" rx="3" fill="#ea4335" transform="rotate(14 29.5 19)"/><rect x="9" y="12" width="30" height="33" rx="3.5" fill="#4285f4"/><text x="14.5" y="35" font-family="Arial,Helvetica,sans-serif" font-size="16.5" font-weight="700" fill="#ffffff">G</text><rect x="26.5" y="22.5" width="8.5" height="2.7" rx="1.35" fill="#ffffff"/><rect x="26.5" y="28.5" width="8.5" height="2.7" rx="1.35" fill="#ffffff"/></svg>' +
-    '<span class="gn-text"><span class="gn-follow">Follow on</span>' +
-    '<span class="gn-name"><span class="g-blue">G</span><span class="g-red">o</span><span class="g-yellow">o</span><span class="g-blue">g</span><span class="g-green">l</span><span class="g-red">e</span> News</span></span>' +
-    '</a></div>' +
+    '<div class="favorites-btn"><div google-add-preferred-source-btn></div></div>' +
     '<a class="favorites-fallback" href="https://www.google.com/preferences/favorites?q=centennialledger.com" target="_blank" rel="noopener" hidden>Add The Centennial Ledger to your Google favorites</a>' +
     '<noscript><a class="favorites-fallback" href="https://www.google.com/preferences/favorites?q=centennialledger.com" target="_blank" rel="noopener">Add The Centennial Ledger to your Google favorites</a></noscript>' +
     '</section>'
