@@ -2,7 +2,7 @@ services:
   - type: web
     name: centennial-ledger
     env: node
-    plan: standard
+    plan: starter
     buildCommand: npm install
     startCommand: npm start
     envVars:
@@ -18,12 +18,6 @@ services:
         value: https://centennialledger.com
       - key: NODE_ENV
         value: production
-      # Crash fix (2026-12-04): cap the V8 heap below the instance
-      # RAM so the process collects garbage against a known ceiling
-      # instead of a host-sized default. Paired with the Standard
-      # plan (2 GB) above and the store.js memory fixes.
-      - key: NODE_OPTIONS
-        value: --max-old-space-size=384
 
 databases:
   - name: centennial-ledger-db

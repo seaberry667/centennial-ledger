@@ -535,44 +535,6 @@ function normalizeImage(input) {
   };
 }
 
-/**
- * Light listing projection of a normalized article (crash fix,
- * 2026-12-04): same shape as a full article object, minus the two
- * payloads that make listing queries expensive — the full body
- * (sections) and the stored plate (the image's data-URI url).
- * `sections` keeps only the first section's heading and lead,
- * which is all the excerpt fallbacks read (the newsletter
- * summarizer and the card excerpt); `image` keeps its metadata —
- * alt, caption, and the URL itself when it is a remote/relative
- * URL — while an inline data-URI plate is represented by the
- * literal marker 'data:' (present, payload not carried). Light
- * rows are for metadata-only listing surfaces (sitemap, RSS,
- * llms.txt, the breaking ticker, headline strips, digest
- * matching): never render figures, read times or body text from
- * them — plateUrl fingerprints the full stored URL and
- * readTimeMinutes counts body words, so card/feature surfaces
- * keep using the full list methods.
- */
-function lightArticleCopy(a) {
-  if (!a) return a;
-  const first =
-    Array.isArray(a.sections) && a.sections.length ? a.sections[0] : null;
-  let image = null;
-  if (a.image && a.image.url) {
-    image = {
-      url: /^data:/i.test(a.image.url) ? 'data:' : a.image.url,
-      alt: a.image.alt || '',
-      caption: a.image.caption || '',
-    };
-  }
-  return Object.assign({}, a, {
-    sections: first
-      ? [{ heading: first.heading || '', lead: first.lead || '', paragraphs: [] }]
-      : [],
-    image,
-  });
-}
-
 function slugify(text) {
   return String(text || '')
     .toLowerCase()
@@ -2154,20 +2116,6 @@ class FileStore {
       .map((a) => Object.assign({}, a));
   }
 
-  /* Light listing projection (crash fix, 2026-12-04): interface
-   * parity with the PgStore methods of the same names — same
-   * filters and ordering as the full methods, rows projected
-   * through lightArticleCopy. */
-  async listArticlesLight(opts = {}) {
-    const rows = await this.listArticles(opts);
-    return rows.map(lightArticleCopy);
-  }
-
-  async listArticlesAllLight(opts = {}) {
-    const rows = await this.listArticlesAll(opts);
-    return rows.map(lightArticleCopy);
-  }
-
   /* -------- Podcast brief pages -------- */
 
   async upsertBriefPage(page) {
@@ -2205,27 +2153,6 @@ class FileStore {
 /* Postgres backend                                                    */
 /* ------------------------------------------------------------------ */
 
-/**
- * Column list for the light listing projection (see
- * lightArticleCopy above): every article column EXCEPT the body
- * (sections) and the plate payload (the image JSONB). The first
- * section's heading/lead and the image's metadata are extracted
- * server-side with ->> so the data URI itself never crosses the
- * wire; a data-URI plate's url is reported as the marker 'data:'.
- */
-const LIGHT_ARTICLE_COLUMNS = `
-  slug, headline, dek, byline, published_at, modified_at, section,
-  format, topic_label, region, spotlight, why_it_matters,
-  source_name, source_url, sources, seo_title, meta_description,
-  breaking, series, last_reviewed,
-  (sections->0->>'heading') AS first_heading,
-  (sections->0->>'lead') AS first_lead,
-  (image IS NOT NULL AND COALESCE(image->>'url', '') <> '') AS has_image,
-  (CASE WHEN image->>'url' LIKE 'data:%' THEN 'data:'
-        ELSE image->>'url' END) AS image_url,
-  image->>'alt' AS image_alt,
-  image->>'caption' AS image_caption`;
-
 class PgStore {
   constructor(connectionString) {
     const { Pool } = require('pg');
@@ -2235,29 +2162,6 @@ class PgStore {
         ? { rejectUnauthorized: false }
         : undefined,
     });
-  }
-
-  /**
-   * One-time boot-pass flags (app_meta, crash fix 2026-12-04): a
-   * key row exists only after the named init() pass has run to
-   * completion once. _markMigrationApplied is called strictly
-   * after its pass finishes, so a pass that throws leaves the key
-   * unset and retries on the next boot.
-   */
-  async _migrationApplied(key) {
-    const res = await this.pool.query(
-      'SELECT 1 FROM app_meta WHERE key = $1',
-      [key]
-    );
-    return res.rows.length > 0;
-  }
-
-  async _markMigrationApplied(key) {
-    await this.pool.query(
-      `INSERT INTO app_meta (key, value) VALUES ($1, 'done')
-       ON CONFLICT (key) DO NOTHING`,
-      [key]
-    );
   }
 
   async init() {
@@ -2387,15 +2291,6 @@ class PgStore {
         date TEXT PRIMARY KEY,
         payload JSONB NOT NULL,
         created_at TIMESTAMPTZ DEFAULT now()
-      )`);
-    // Durable key/value store for one-time boot-pass completion
-    // flags (crash fix, 2026-12-04; see _migrationApplied). A row
-    // is written only after its pass completes in full.
-    await this.pool.query(`
-      CREATE TABLE IF NOT EXISTS app_meta (
-        key TEXT PRIMARY KEY,
-        value TEXT NOT NULL DEFAULT '',
-        updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
       )`);
     // One-time, idempotent migration: legacy briefing_subscribers
     // become confirmed Daily Brief subscribers. Rows already
@@ -2695,18 +2590,6 @@ class PgStore {
     // store's (owner instruction, 2026-11-03): strip bracketed
     // citation markers from stored Opinion bodies and drop any
     // typed-out Sources section at the end of the body.
-    // Gated (crash fix, 2026-12-04): this pass and the punctuation
-    // repair below are the two boot passes that pull sets of
-    // article rows — bodies here, bodies plus every plate image
-    // there — into process memory, and both only ever write when
-    // a stored row still needs fixing. Each now runs once,
-    // records completion in app_meta, and is skipped on later
-    // boots; the flag is set only after the pass completes in
-    // full, so a failure retries next boot. The remaining boot
-    // passes are DDL, in-database guarded UPDATEs, or
-    // single-slug reads — none materializes the article table in
-    // memory — so they keep running every boot exactly as before.
-    if (!(await this._migrationApplied('opinion-body-cleanup-2026-11-03'))) {
     const opinionRows = await this.pool.query(
       "SELECT slug, dek, sections FROM articles WHERE section = 'opinion'"
     );
@@ -2724,8 +2607,6 @@ class PgStore {
         );
       }
     }
-      await this._markMigrationApplied('opinion-body-cleanup-2026-11-03');
-    }
     // One-time, idempotent punctuation-spacing repair (owner report,
     // 2026-11-21): the newsroom's text cleaner manufactured a space
     // before commas whenever it converted a spaced em dash ("word —
@@ -2735,9 +2616,6 @@ class PgStore {
     // no space before , . ; : ! ? % and a single space after. It
     // touches only spacing, never words. Idempotent: once a row is
     // clean it no longer changes, so later boots change nothing.
-    // Gated (crash fix, 2026-12-04; see the Opinion cleanup gate
-    // above): runs once, then app_meta skips it on later boots.
-    if (!(await this._migrationApplied('punctuation-spacing-repair-2026-11-21'))) {
     const punctRows = await this.pool.query(
       'SELECT slug, headline, dek, topic_label, sections, why_it_matters, image, sources, seo_title, meta_description FROM articles'
     );
@@ -2793,8 +2671,6 @@ class PgStore {
           ]
         );
       }
-    }
-      await this._markMigrationApplied('punctuation-spacing-repair-2026-11-21');
     }
     // One-time, idempotent Satire order swap (see SATIRE_ORDER_SWAP):
     // each UPDATE lands only while the comic still carries its
@@ -3061,55 +2937,6 @@ class PgStore {
     };
   }
 
-  /**
-   * Row mapper for the light listing projection (see
-   * LIGHT_ARTICLE_COLUMNS and lightArticleCopy): the _row shape,
-   * with sections reduced to the first section's heading/lead and
-   * the image reduced to its metadata (the stored data-URI
-   * payload is never selected; its url arrives as the marker
-   * 'data:').
-   */
-  _rowLight(r) {
-    if (!r) return null;
-    return {
-      slug: r.slug,
-      headline: r.headline,
-      dek: r.dek || '',
-      byline: r.byline || '',
-      publishedAt: new Date(r.published_at).toISOString(),
-      modifiedAt: r.modified_at
-        ? new Date(r.modified_at).toISOString()
-        : new Date(r.published_at).toISOString(),
-      section: r.section,
-      format: r.format || '',
-      breaking: r.breaking === true,
-      series: r.series || '',
-      lastReviewed: r.last_reviewed || '',
-      topicLabel: r.topic_label || '',
-      region: r.region || '',
-      spotlight: r.spotlight || null,
-      sections:
-        r.first_lead != null || r.first_heading != null
-          ? [{ heading: r.first_heading || '', lead: r.first_lead || '', paragraphs: [] }]
-          : [],
-      whyItMatters: r.why_it_matters || '',
-      image: r.has_image
-        ? normalizeImage({
-            url: r.image_url || '',
-            alt: r.image_alt || '',
-            caption: r.image_caption || '',
-          })
-        : null,
-      sourceName: r.source_name || '',
-      sourceUrl: r.source_url || '',
-      sources: normalizeSources(
-        typeof r.sources === 'string' ? JSON.parse(r.sources) : r.sources
-      ),
-      seoTitle: r.seo_title || '',
-      metaDescription: r.meta_description || '',
-    };
-  }
-
   async insertArticle(a) {
     const res = await this.pool.query(
       `INSERT INTO articles
@@ -3322,45 +3149,6 @@ class PgStore {
       ` ORDER BY published_at DESC LIMIT $${params.length}`;
     const res = await this.pool.query(sql, params);
     return res.rows.map((r) => this._row(r));
-  }
-
-  /**
-   * Light twin of listArticles (crash fix, 2026-12-04): identical
-   * filters, ordering and hidden-article rules, but the query
-   * selects LIGHT_ARTICLE_COLUMNS — no body, no plate payload —
-   * and rows come back through _rowLight. For metadata-only
-   * listing surfaces (sitemap, news sitemap, RSS, llms.txt, the
-   * breaking ticker, headline strips). Surfaces that render
-   * figures or read times keep using listArticles.
-   */
-  async listArticlesLight({ section = null, region = null, spotlight = null, search = null, limit = 50 } = {}) {
-    const where = [];
-    const params = [];
-    if (section) { params.push(section); where.push(`section = $${params.length}`); }
-    if (region) {
-      // Stored region is free text ("Northern Colorado"); compare slugified.
-      params.push(region);
-      where.push(`trim(both '-' from regexp_replace(lower(region), '[^a-z0-9]+', '-', 'g')) = $${params.length}`);
-    }
-    if (spotlight) { params.push(spotlight); where.push(`spotlight = $${params.length}`); }
-    if (search) {
-      params.push('%' + search + '%');
-      where.push(`(headline ILIKE $${params.length} OR dek ILIKE $${params.length} OR topic_label ILIKE $${params.length} OR region ILIKE $${params.length})`);
-    }
-    if (RETRACTED_SLUGS.size) {
-      params.push([...RETRACTED_SLUGS]);
-      where.push(`slug <> ALL($${params.length})`);
-    }
-    // Opinion and Satire are not public (owner order, 2026-11-08;
-    // see isHiddenArticle above).
-    where.push("section <> 'opinion'");
-    params.push(limit);
-    const sql =
-      'SELECT ' + LIGHT_ARTICLE_COLUMNS + ' FROM articles' +
-      (where.length ? ' WHERE ' + where.join(' AND ') : '') +
-      ` ORDER BY published_at DESC LIMIT $${params.length}`;
-    const res = await this.pool.query(sql, params);
-    return res.rows.map((r) => this._rowLight(r));
   }
 
   async countArticles() {
@@ -3668,27 +3456,6 @@ class PgStore {
           [limit]
         );
     return res.rows.map((r) => this._row(r)).filter(Boolean);
-  }
-
-  /**
-   * Light twin of listArticlesAll (crash fix, 2026-12-04): every
-   * stored article including Opinion (retracted still excluded),
-   * newest first, in the light projection. The digest builder
-   * matches on section/region/format/date and renders headline,
-   * dek and the first section's lead — all carried by the light
-   * rows — so it no longer pulls every body and plate to do it.
-   */
-  async listArticlesAllLight({ limit = 500 } = {}) {
-    const res = RETRACTED_SLUGS.size
-      ? await this.pool.query(
-          'SELECT ' + LIGHT_ARTICLE_COLUMNS + ' FROM articles WHERE slug <> ALL($1) ORDER BY published_at DESC LIMIT $2',
-          [[...RETRACTED_SLUGS], limit]
-        )
-      : await this.pool.query(
-          'SELECT ' + LIGHT_ARTICLE_COLUMNS + ' FROM articles ORDER BY published_at DESC LIMIT $1',
-          [limit]
-        );
-    return res.rows.map((r) => this._rowLight(r)).filter(Boolean);
   }
 
   /* -------- Podcast brief pages -------- */

@@ -148,11 +148,8 @@ app.use((req, res, next) => {
  */
 async function localStripStories() {
   const [locals, ...byRegion] = await Promise.all([
-    // Light projection (crash fix, 2026-12-04): the strip renders
-    // only slug + headline, so the full bodies and plates the full
-    // method pulls are never needed here.
-    store.listArticlesLight({ section: 'local', limit: 8 }),
-    ...REGIONS.map((r) => store.listArticlesLight({ region: r.slug, limit: 8 })),
+    store.listArticles({ section: 'local', limit: 8 }),
+    ...REGIONS.map((r) => store.listArticles({ region: r.slug, limit: 8 })),
   ]);
   const seen = new Set();
   return locals
@@ -351,10 +348,7 @@ app.use(async (req, res, next) => {
     return next();
   }
   try {
-    // Light projection (crash fix, 2026-12-04): the ticker reads
-    // only slug, headline, section, format and series — this runs
-    // on every page view, so it must not pull bodies and plates.
-    const pool = (await store.listArticlesLight({ limit: 60 })).filter(
+    const pool = (await store.listArticles({ limit: 60 })).filter(
       (a) => a.section !== 'opinion' && !isSatire(a) && !isExplained(a)
     );
     render.setTickerItems({
@@ -1358,9 +1352,7 @@ app.post('/admin/newsletter/breaking', async (req, res) => {
 /* ------------------------------ SEO ------------------------------- */
 
 app.get('/sitemap.xml', async (req, res) => {
-  // Light projection (crash fix, 2026-12-04): the sitemap needs
-  // slug, date, headline and image presence/alt/caption only.
-  const articles = await store.listArticlesLight({ limit: 5000 });
+  const articles = await store.listArticles({ limit: 5000 });
   const briefPages = await store.listBriefPages();
   const base = render.siteUrl();
   const urls = [
@@ -1487,8 +1479,7 @@ function xmlEscape(s) {
  * valid empty urlset with the news namespace declared.
  */
 app.get('/news-sitemap.xml', async (req, res) => {
-  // Light projection (crash fix, 2026-12-04): slug, date, headline only.
-  const articles = await store.listArticlesLight({ limit: 5000 });
+  const articles = await store.listArticles({ limit: 5000 });
   const base = render.siteUrl();
   const cutoff = Date.now() - 48 * 60 * 60 * 1000;
   const recent = articles.filter((a) => {
@@ -1526,9 +1517,7 @@ app.get('/news-sitemap.xml', async (req, res) => {
  */
 app.get('/rss.xml', async (req, res) => {
   const base = render.siteUrl();
-  // Light projection (crash fix, 2026-12-04): headline, dek,
-  // section, format and date only.
-  const articles = await store.listArticlesLight({ limit: 5000 });
+  const articles = await store.listArticles({ limit: 5000 });
   const xesc = (s) =>
     String(s == null ? '' : s)
       .replace(/&/g, '&amp;')
@@ -1577,9 +1566,7 @@ app.get('/rss.xml', async (req, res) => {
  */
 app.get('/llms.txt', async (req, res) => {
   const base = render.siteUrl();
-  // Light projection (crash fix, 2026-12-04): headline, dek,
-  // section, format and date only.
-  const articles = await store.listArticlesLight({ limit: 5000 });
+  const articles = await store.listArticles({ limit: 5000 });
   const briefPages = await store.listBriefPages();
   const clean = (s) => String(s == null ? '' : s).replace(/[\[\]\r\n]+/g, ' ').trim();
   const sectionDesc = {
