@@ -4568,12 +4568,12 @@ const SPORTS_LEADERBOARDS = [
  */
 // SKI-REPORT-DATA-START
 const SKI_REPORT = {
-  updated: 'Thu, Dec 3 · 3:59 p.m. MT',
+  updated: 'Thu, Dec 3 · 7:58 p.m. MT',
   rows: [
     { name: 'Monarch', s24: '7\u2033', s48: '7\u2033', base: '22\u2033', surf: 'Powder / Packed Powder', lifts: '2/8', g: '80%', b: '45%', k: '15%', d: '0%' },
-    { name: 'Snowmass', s24: '7\u2033', s48: '7\u2033', base: '15\u2033', surf: 'Powder / Packed Powder', lifts: '5/20', g: '50%', b: '0%', k: '0%', d: '0%' },
+    { name: 'Snowmass', s24: '7\u2033', s48: '7\u2033', base: '15\u2033', surf: 'Packed Powder', lifts: '5/20', g: '50%', b: '0%', k: '0%', d: '0%' },
     { name: 'Winter Park', s24: '7\u2033', s48: '7\u2033', base: '18\u2033', surf: 'Packed Powder / Machine-Made', lifts: '8/23', g: '13%', b: '4%', k: '0%', d: '0%' },
-    { name: 'Aspen Mountain', s24: '5\u2033', s48: '5\u2033', base: '13\u2033', surf: 'Powder / Packed Powder', lifts: '2/9', g: '—', b: '12%', k: '0%', d: '0%' },
+    { name: 'Aspen Mountain', s24: '5\u2033', s48: '5\u2033', base: '13\u2033', surf: 'Packed Powder', lifts: '2/9', g: '—', b: '16%', k: '8%', d: '0%' },
     { name: 'Arapahoe Basin', s24: '4\u2033', s48: '4\u2033', base: '18\u2033', surf: 'Powder / Packed Powder', lifts: '4/9', g: '20%', b: '6%', k: '0%', d: '0%' },
     { name: 'Copper Mountain', s24: '4\u2033', s48: '4\u2033', base: '18\u2033', surf: 'Powder', lifts: '6/24', g: '14%', b: '15%', k: '0%', d: '0%' },
     { name: 'Eldora', s24: '3\u2033', s48: '3\u2033', base: '20\u2033', surf: 'Machine-Made', lifts: '4/10', g: '17%', b: '17%', k: '0%', d: '0%' },
