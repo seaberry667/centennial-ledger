@@ -756,7 +756,7 @@ function homeRailAdSlot() {
 function railStoryRow(a, grouped) {
   const thumb =
     a.image && a.image.url
-      ? '<a class="rail-thumb" href="/article/' + esc(a.slug) + '"><img src="' + esc(plateUrl(a, 200)) +
+      ? '<a class="rail-thumb" href="/article/' + esc(a.slug) + '" aria-label="' + esc(a.headline) + '"><img src="' + esc(plateUrl(a, 200)) +
         '" alt="' + esc(a.image.alt || '') + '" loading="lazy"></a>'
       : '';
   return (
@@ -2313,7 +2313,7 @@ ${tickerHtml()}
   <div class="masthead-banner"><a href="/" aria-label="${SITE_NAME}"><picture><source media="(max-width: 767px)" srcset="/mobile-masthead-banner.webp" type="image/webp"><source srcset="/masthead-banner.webp" type="image/webp"><img src="/masthead-banner.png" alt="The Centennial Ledger" width="990" height="101"></picture></a></div>
   <div class="tagline">${TAGLINE}</div>
 </header>
-<nav class="main"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav-list">Menu <svg class="nav-toggle-caret" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="nav-rows" id="main-nav-list"><ul class="nav-list nav-row-1">${navRow1}</ul><ul class="nav-list nav-row-2">${navRow2}</ul></div></nav>
+<nav class="main" aria-label="Primary"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav-list">Menu <svg class="nav-toggle-caret" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="nav-rows" id="main-nav-list"><ul class="nav-list nav-row-1">${navRow1}</ul><ul class="nav-list nav-row-2">${navRow2}</ul></div></nav>
 <main class="wrap">
 ${body}
 </main>
@@ -2537,7 +2537,7 @@ function podcastBox(episode, briefDates) {
           ? episode.title + ' — Colorado Daily News Brief podcast cover art'
           : episode.imageAlt || 'Colorado Daily News Brief podcast artwork';
       inner +=
-        '<a href="' + PODCAST_SPOTIFY_URL + '" target="_blank" rel="noopener">' +
+        '<a href="' + PODCAST_SPOTIFY_URL + '" target="_blank" rel="noopener" aria-label="Listen to this episode on Spotify">' +
         '<img class="podcast-art" src="' + esc(episode.image) +
         '" alt="' + esc(artAlt) + '" width="560" height="560" loading="lazy"></a>';
     }
@@ -2656,7 +2656,11 @@ function topicCheckboxes(selected) {
     '<div class="nl-checks">' +
     SECTIONS.map(
       (s) =>
-        '<label class="nl-check"><input type="checkbox" name="topics" value="' +
+        '<label class="nl-check" for="topic-' +
+        esc(s.slug) +
+        '"><input id="topic-' +
+        esc(s.slug) +
+        '" type="checkbox" name="topics" value="' +
         esc(s.slug) +
         '"' +
         (sel.has(s.slug) ? ' checked' : '') +
@@ -2675,7 +2679,11 @@ function regionCheckboxes(selected) {
     '<div class="nl-checks">' +
     REGIONS.map(
       (r) =>
-        '<label class="nl-check"><input type="checkbox" name="regions" value="' +
+        '<label class="nl-check" for="region-' +
+        esc(r.slug) +
+        '"><input id="region-' +
+        esc(r.slug) +
+        '" type="checkbox" name="regions" value="' +
         esc(r.slug) +
         '"' +
         (sel.has(r.slug) ? ' checked' : '') +
@@ -2779,7 +2787,7 @@ function shareControl(a) {
   const et = encodeURIComponent(a.headline || '');
   return (
     '<span class="share-wrap">' +
-    '<button type="button" class="btn-share" aria-haspopup="true" aria-expanded="false">🔗 Share</button>' +
+    '<button type="button" class="btn-share" aria-label="Share this story" aria-haspopup="true" aria-expanded="false">🔗 Share</button>' +
     '<span class="share-menu" role="menu" hidden>' +
     '<a role="menuitem" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' +
     eu + '">Facebook</a>' +
@@ -2971,7 +2979,7 @@ function eventHeroBanner() {
   }
   const pic = heroPicture(pick.file, pick.alt, pick.w, pick.h);
   const inner = pick.url
-    ? '<a href="' + pick.url + '" target="_blank" rel="noopener">' + pic + '</a>'
+    ? '<a href="' + pick.url + '" target="_blank" rel="noopener" aria-label="' + esc(pick.alt.split(',')[0]) + ' official website">' + pic + '</a>'
     : pic;
   return '<div class="win-banner">' + inner + '</div>' + featureDivider();
 }
@@ -3004,7 +3012,7 @@ function marketHeroBanner() {
   const pick = open[dayOfYear % open.length];
   const pic = heroPicture(pick.file, pick.alt, pick.w, pick.h);
   const inner = pick.url
-    ? '<a href="' + pick.url + '" target="_blank" rel="noopener">' + pic + '</a>'
+    ? '<a href="' + pick.url + '" target="_blank" rel="noopener" aria-label="' + esc(pick.alt.split(',')[0]) + ' official website">' + pic + '</a>'
     : pic;
   return '<div class="win-banner">' + inner + '</div>' + featureDivider();
 }
@@ -3045,7 +3053,7 @@ function featureStory(a, opts = {}) {
     '<div class="feature-actions"><a class="btn-read" href="/article/' + esc(a.slug) +
     '">Read Full Story &rarr;</a>' +
     '<button type="button" class="btn-save" data-save-slug="' + esc(a.slug) +
-    '" aria-pressed="false">📌 Save</button>' + shareControl(a) + '</div>';
+    '" aria-pressed="false" aria-label="Save this story">📌 Save</button>' + shareControl(a) + '</div>';
   if (a.whyItMatters) {
     s +=
       '<div class="why-feature"><div class="why-label">Why It Matters</div><p>' +
@@ -3410,7 +3418,7 @@ function editorialStrip(opinion) {
     '<div class="feature-actions"><a class="btn-read" href="/article/' + esc(opinion.slug) +
     '">Read Full Story &rarr;</a>' +
     '<button type="button" class="btn-save" data-save-slug="' + esc(opinion.slug) +
-    '" aria-pressed="false">📌 Save</button>' + shareControl(opinion) + '</div>' +
+    '" aria-pressed="false" aria-label="Save this story">📌 Save</button>' + shareControl(opinion) + '</div>' +
     '</div>' +
     '</div>' +
     '</section>'
@@ -3451,7 +3459,7 @@ function explainedFeature(a, opts) {
       // (owner order, 2026-12-03, for the homepage module's
       // featured explainer).
       '<button type="button" class="btn-save" data-save-slug="' + esc(a.slug) +
-      '" aria-pressed="false">📌 Save</button>' + shareControl(a) + '</div>';
+      '" aria-pressed="false" aria-label="Save this story">📌 Save</button>' + shareControl(a) + '</div>';
     s += '</article>';
     return s;
   }
@@ -5259,7 +5267,7 @@ function articlePage(a, related, localStories, explainedRelated, podcast, briefD
   // article pages too; their behavior ships in layout()).
   body +=
     '<div class="feature-actions"><button type="button" class="btn-save" data-save-slug="' + esc(a.slug) +
-    '" aria-pressed="false">📌 Save</button>' + shareControl(a) + '</div>';
+    '" aria-pressed="false" aria-label="Save this story">📌 Save</button>' + shareControl(a) + '</div>';
 
   // Full-width hero illustration, in its own figure directly under
   // the byline: no float, no crop, caption beneath.
@@ -5521,7 +5529,7 @@ function subscribePage(opts) {
     '<input id="nl-zip" type="text" name="zip_code" inputmode="numeric" autocomplete="postal-code" placeholder="ZIP code"></div>' +
     '</div>' +
     '<h2>Free Weekday Newsletter</h2>' +
-    '<label class="nl-check"><input type="checkbox" name="daily_brief" checked> <span>Send me the free weekday morning newsletter.</span></label>' +
+    '<label class="nl-check" for="nl-daily-brief"><input id="nl-daily-brief" type="checkbox" name="daily_brief" checked> <span>Send me the free weekday morning newsletter.</span></label>' +
     '<h2>Topics</h2>' +
     '<p class="nl-note-small" style="margin:0 0 .4rem">Pick the sections you want in a personal digest email. Leave them all blank if you only want the weekday newsletter.</p>' +
     topicCheckboxes([]) +
@@ -5572,7 +5580,11 @@ function preferencesLandingPage(opts) {
 function preferencesPage({ sub, token, saved, error }) {
   const action = '/preferences/' + esc(token);
   const freqRadio = (value, label, hint) =>
-    '<label class="nl-radio"><input type="radio" name="digest_frequency" value="' +
+    '<label class="nl-radio" for="freq-' +
+    value +
+    '"><input id="freq-' +
+    value +
+    '" type="radio" name="digest_frequency" value="' +
     value +
     '"' +
     (sub.digestFrequency === value ? ' checked' : '') +
@@ -5610,7 +5622,7 @@ function preferencesPage({ sub, token, saved, error }) {
     '<input id="pref-zip" type="text" name="zip_code" inputmode="numeric" autocomplete="postal-code" value="' + esc(sub.zipCode || '') + '"></div>' +
     '</div>' +
     '<h2>Free Weekday Newsletter</h2>' +
-    '<label class="nl-check"><input type="checkbox" name="daily_brief"' +
+    '<label class="nl-check" for="pref-daily-brief"><input id="pref-daily-brief" type="checkbox" name="daily_brief"' +
     (sub.dailyBrief ? ' checked' : '') +
     '> <span>Send me the free weekday newsletter, Monday to Friday.</span></label>' +
     '<h2>Topics</h2>' +
@@ -5623,11 +5635,11 @@ function preferencesPage({ sub, token, saved, error }) {
     freqRadio('weekly', 'Weekly', 'Monday, covering the past week') +
     freqRadio('off', 'No digest') +
     '<h2>Breaking news</h2>' +
-    '<label class="nl-check"><input type="checkbox" name="breaking"' +
+    '<label class="nl-check" for="pref-breaking"><input id="pref-breaking" type="checkbox" name="breaking"' +
     (sub.breakingOptIn ? ' checked' : '') +
     '> <span>Email me when major Colorado news breaks.</span></label>' +
     '<h2>Pause</h2>' +
-    '<label class="nl-check"><input type="checkbox" name="paused"' +
+    '<label class="nl-check" for="pref-paused"><input id="pref-paused" type="checkbox" name="paused"' +
     (sub.paused ? ' checked' : '') +
     '> <span>Pause all newsletter email for now. Your settings stay saved.</span></label>' +
     '<button class="nl-primary" type="submit">Save Preferences</button>' +
@@ -5765,12 +5777,12 @@ function adminNewsletterPage(d) {
         '<form method="post" action="/admin/newsletter/campaign/' + c.id + '/test' + key + '" style="display:inline-block">' +
         '<button type="submit">Send test to ' + esc(d.testEmail || 'NEWSLETTER_TEST_EMAIL (not set)') + '</button></form>' +
         '<form method="post" action="/admin/newsletter/campaign/' + c.id + '/sponsor' + key + '" style="margin-top:1rem">' +
-        '<div class="nl-field"><label>Sponsor name (optional; block hidden when any field is empty)</label>' +
-        '<input type="text" name="sponsor_name" value="' + esc(c.sponsorName || '') + '"></div>' +
-        '<div class="nl-field"><label>Sponsor message</label>' +
-        '<input type="text" name="sponsor_message" value="' + esc(c.sponsorMessage || '') + '"></div>' +
-        '<div class="nl-field"><label>Sponsor link</label>' +
-        '<input type="text" name="sponsor_url" value="' + esc(c.sponsorUrl || '') + '"></div>' +
+        '<div class="nl-field"><label for="sponsor-name">Sponsor name (optional; block hidden when any field is empty)</label>' +
+        '<input id="sponsor-name" type="text" name="sponsor_name" value="' + esc(c.sponsorName || '') + '"></div>' +
+        '<div class="nl-field"><label for="sponsor-message">Sponsor message</label>' +
+        '<input id="sponsor-message" type="text" name="sponsor_message" value="' + esc(c.sponsorMessage || '') + '"></div>' +
+        '<div class="nl-field"><label for="sponsor-url">Sponsor link</label>' +
+        '<input id="sponsor-url" type="text" name="sponsor_url" value="' + esc(c.sponsorUrl || '') + '"></div>' +
         '<button type="submit">Save Sponsor Block</button></form>';
     }
     body += '</div>';
@@ -5779,13 +5791,17 @@ function adminNewsletterPage(d) {
   body +=
     '<div class="admin-section"><h2>Breaking news (manual only)</h2>' +
     '<form method="post" action="/admin/newsletter/breaking' + key + '">' +
-    '<div class="nl-field"><label>Subject line</label>' +
-    '<input type="text" name="subject" required placeholder="Breaking: ..."></div>' +
+    '<div class="nl-field"><label for="breaking-subject">Subject line</label>' +
+    '<input id="breaking-subject" type="text" name="subject" required placeholder="Breaking: ..."></div>' +
     '<p class="nl-note-small">Pick the stories to include. The campaign is created as a draft; sending still takes the Approve &amp; Send button on its preview. Only subscribers who opted in to breaking news receive it.</p>' +
     d.breakingCandidates
       .map(
         (a) =>
-          '<label class="nl-check"><input type="checkbox" name="articles" value="' +
+          '<label class="nl-check" for="breaking-' +
+          esc(a.slug) +
+          '"><input id="breaking-' +
+          esc(a.slug) +
+          '" type="checkbox" name="articles" value="' +
           esc(a.slug) +
           '"> <span>' +
           esc(a.headline) +
