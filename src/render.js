@@ -4576,19 +4576,19 @@ const SPORTS_LEADERBOARDS = [
  */
 // SKI-REPORT-DATA-START
 const SKI_REPORT = {
-  updated: 'Sat, Dec 5 · 12:00 a.m. MT',
+  updated: 'Sat, Dec 5 · 8:00 a.m. MT',
   rows: [
-    { name: 'Eldora', s24: '2\u2033', s48: '5\u2033', base: '20\u2033', surf: 'Machine-Made', lifts: '4/10', g: '17%', b: '17%', k: '0%', d: '0%' },
-    { name: 'Monarch', s24: '2\u2033', s48: '9\u2033', base: '22\u2033', surf: 'Powder / Packed Powder', lifts: '4/8', g: '94%', b: '52%', k: '54%', d: '0%' },
-    { name: 'Arapahoe Basin', s24: '1\u2033', s48: '5\u2033', base: '18\u2033', surf: 'Powder / Packed Powder', lifts: '4/9', g: '20%', b: '6%', k: '0%', d: '0%' },
-    { name: 'Copper Mountain', s24: '1\u2033', s48: '5\u2033', base: '18\u2033', surf: 'Packed Powder / Machine-Made', lifts: '6/24', g: '14%', b: '15%', k: '0%', d: '0%' },
-    { name: 'Purgatory', s24: '1\u2033', s48: '7\u2033', base: '22\u2033', surf: 'Powder / Packed Powder', lifts: '3/11', g: '42%', b: '49%', k: '17%', d: '19%' },
-    { name: 'Steamboat', s24: '1\u2033', s48: '3\u2033', base: '9\u2033', surf: 'Machine-Made / Packed Powder', lifts: '9/23', g: '19%', b: '5%', k: '0%', d: '0%' },
-    { name: 'Winter Park', s24: '1\u2033', s48: '8\u2033', base: '18\u2033', surf: 'Packed Powder / Machine-Made', lifts: '8/23', g: '31%', b: '7%', k: '0%', d: '0%' },
-    { name: 'Aspen Mountain', s24: '0\u2033', s48: '5\u2033', base: '14\u2033', surf: 'Powder / Packed Powder', lifts: '2/9', g: '—', b: '24%', k: '8%', d: '0%' },
-    { name: 'Granby Ranch', s24: '0\u2033', s48: '2\u2033', base: '19\u2033', surf: 'Machine-Made', lifts: '5/5', g: '50%', b: '43%', k: '34%', d: '—' },
-    { name: 'Loveland', s24: '0\u2033', s48: '3\u2033', base: '22\u2033', surf: 'Packed Powder / Machine-Made', lifts: '4/10', g: '18%', b: '3%', k: '0%', d: '0%' },
-    { name: 'Snowmass', s24: '0\u2033', s48: '7\u2033', base: '15\u2033', surf: 'Powder / Packed Powder', lifts: '5/20', g: '50%', b: '0%', k: '0%', d: '0%' },
+    { name: 'Purgatory', s24: '6\u2033', s48: '7\u2033', base: '24\u2033', surf: 'Powder / Packed Powder', lifts: '4/11', g: '42%', b: '55%', k: '40%', d: '25%' },
+    { name: 'Monarch', s24: '4\u2033', s48: '6\u2033', base: '25\u2033', surf: 'Powder', lifts: '6/8', g: '94%', b: '60%', k: '68%', d: '0%' },
+    { name: 'Snowmass', s24: '4\u2033', s48: '4\u2033', base: '16\u2033', surf: 'Powder / Packed Powder', lifts: '5/20', g: '50%', b: '0%', k: '0%', d: '0%' },
+    { name: 'Copper Mountain', s24: '3\u2033', s48: '4\u2033', base: '18\u2033', surf: 'Packed Powder / Machine-Made', lifts: '7/24', g: '17%', b: '15%', k: '0%', d: '0%' },
+    { name: 'Loveland', s24: '3\u2033', s48: '3\u2033', base: '22\u2033', surf: 'Powder / Packed Powder', lifts: '4/10', g: '18%', b: '5%', k: '0%', d: '0%' },
+    { name: 'Steamboat', s24: '3\u2033', s48: '4\u2033', base: '11\u2033', surf: 'Packed Powder / Machine-Made', lifts: '10/23', g: '19%', b: '5%', k: '0%', d: '0%' },
+    { name: 'Arapahoe Basin', s24: '2\u2033', s48: '3\u2033', base: '18\u2033', surf: 'Powder / Packed Powder', lifts: '4/9', g: '20%', b: '6%', k: '0%', d: '0%' },
+    { name: 'Aspen Mountain', s24: '2\u2033', s48: '2\u2033', base: '15\u2033', surf: 'Powder / Packed Powder', lifts: '2/9', g: '—', b: '24%', k: '8%', d: '0%' },
+    { name: 'Granby Ranch', s24: '2\u2033', s48: '2\u2033', base: '19\u2033', surf: 'Machine-Made', lifts: '5/5', g: '50%', b: '43%', k: '34%', d: '—' },
+    { name: 'Winter Park', s24: '1\u2033', s48: '2\u2033', base: '18\u2033', surf: 'Packed Powder / Machine-Made', lifts: '8/23', g: '31%', b: '7%', k: '0%', d: '0%' },
+    { name: 'Eldora', s24: '0\u2033', s48: '2\u2033', base: '20\u2033', surf: 'Machine-Made / Packed Powder', lifts: '4/10', g: '17%', b: '17%', k: '0%', d: '0%' },
   ],
   opening: 'Opening soon: Sunlight & Telluride — Dec 11 · Aspen Highlands & Buttermilk — Dec 12 · Silverton — Dec 31 · Cooper, Echo Mountain, Howelsen Hill & Powderhorn — dates to come',
 };
