@@ -4576,7 +4576,7 @@ const SPORTS_LEADERBOARDS = [
  */
 // SKI-REPORT-DATA-START
 const SKI_REPORT = {
-  updated: 'Fri, Dec 4 · 4:00 p.m. MT',
+  updated: 'Fri, Dec 4 · 8:00 p.m. MT',
   rows: [
     { name: 'Eldora', s24: '2\u2033', s48: '5\u2033', base: '20\u2033', surf: 'Machine-Made', lifts: '4/10', g: '17%', b: '17%', k: '0%', d: '0%' },
     { name: 'Monarch', s24: '2\u2033', s48: '9\u2033', base: '22\u2033', surf: 'Powder / Packed Powder', lifts: '4/8', g: '94%', b: '52%', k: '54%', d: '0%' },
