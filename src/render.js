@@ -4576,7 +4576,7 @@ const SPORTS_LEADERBOARDS = [
  */
 // SKI-REPORT-DATA-START
 const SKI_REPORT = {
-  updated: 'Sat, Dec 5 · 8:00 a.m. MT',
+  updated: 'Sat, Dec 5 · 11:58 a.m. MT',
   rows: [
     { name: 'Purgatory', s24: '6\u2033', s48: '7\u2033', base: '24\u2033', surf: 'Powder / Packed Powder', lifts: '4/11', g: '42%', b: '55%', k: '40%', d: '25%' },
     { name: 'Monarch', s24: '4\u2033', s48: '6\u2033', base: '25\u2033', surf: 'Powder', lifts: '6/8', g: '94%', b: '60%', k: '68%', d: '0%' },
@@ -4588,7 +4588,7 @@ const SKI_REPORT = {
     { name: 'Aspen Mountain', s24: '2\u2033', s48: '2\u2033', base: '15\u2033', surf: 'Powder / Packed Powder', lifts: '2/9', g: '—', b: '24%', k: '8%', d: '0%' },
     { name: 'Granby Ranch', s24: '2\u2033', s48: '2\u2033', base: '19\u2033', surf: 'Machine-Made', lifts: '5/5', g: '50%', b: '43%', k: '34%', d: '—' },
     { name: 'Winter Park', s24: '1\u2033', s48: '2\u2033', base: '18\u2033', surf: 'Packed Powder / Machine-Made', lifts: '8/23', g: '31%', b: '7%', k: '0%', d: '0%' },
-    { name: 'Eldora', s24: '0\u2033', s48: '2\u2033', base: '20\u2033', surf: 'Machine-Made / Packed Powder', lifts: '4/10', g: '17%', b: '17%', k: '0%', d: '0%' },
+    { name: 'Eldora', s24: '0\u2033', s48: '2\u2033', base: '20\u2033', surf: 'Machine-Made / Packed Powder', lifts: '5/10', g: '42%', b: '17%', k: '0%', d: '0%' },
   ],
   opening: 'Opening soon: Sunlight & Telluride — Dec 11 · Aspen Highlands & Buttermilk — Dec 12 · Silverton — Dec 31 · Cooper, Echo Mountain, Howelsen Hill & Powderhorn — dates to come',
 };
