@@ -4225,12 +4225,12 @@ function sectionTaglineHtml(key, style) {
  * 2026-12-02 after no verifiable file could be found online.
  */
 const SPORTS_SCOREBOARD = {
-  asOf: 'Results through Thursday, December 3, 2026',
+  asOf: 'Results through Friday, December 4, 2026',
   groups: [
     {
       label: 'Professional',
       rows: [
-        { team: 'Denver Broncos', logo: '/logos/broncos.png', record: '8-3', latest: 'Cornerback Ja\u2019Quan McMillian agreed Thursday to a four-year, $52 million extension through 2030, making him the NFL\u2019s second-highest-paid nickel corner, and waived running back J.K. Dobbins cleared waivers the same day to become a free agent. The Broncos waived Dobbins on Wednesday with a non-injury settlement, days after his one-game suspension for conduct detrimental to the team; he finished with 324 rushing yards and three touchdowns, and RJ Harvey was designated for return from injured reserve. The club is also mourning defensive line coach Jamar Cain, 46, who died suddenly at his Parker home on Monday. Denver is tied with Kansas City atop the AFC West and is 5-0 at home.', score: '5-27', scoreNote: 'Lost at Pittsburgh', next: 'Next: vs. Miami — Sun, 2:05 p.m. MT' },
+        { team: 'Denver Broncos', logo: '/logos/broncos.png', record: '8-3', latest: 'Cornerback Ja\u2019Quan McMillian agreed Thursday to a four-year, $52 million extension through 2030, making him the NFL\u2019s second-highest-paid nickel corner, and waived running back J.K. Dobbins cleared waivers the same day to become a free agent. The Broncos waived Dobbins on Wednesday with a non-injury settlement, days after his one-game suspension for conduct detrimental to the team; he finished with 324 rushing yards and three touchdowns, and RJ Harvey, designated for return from injured reserve, practiced in full all week and is listed as questionable for Sunday against Miami, pending activation to the 53-man roster. The club is also mourning defensive line coach Jamar Cain, 46, who died suddenly at his Parker home on Monday. Denver is tied with Kansas City atop the AFC West and is 5-0 at home.', score: '5-27', scoreNote: 'Lost at Pittsburgh', next: 'Next: vs. Miami — Sun, 2:05 p.m. MT' },
         { team: 'Colorado Avalanche', logo: '/logos/avalanche.png', record: '18-7-3', latest: 'A sixth straight win — a 4-0 shutout at Detroit on Thursday, with Scott Wedgewood stopping all 31 shots and Adam Beckman scoring his first NHL goal. Points in 11 of the last 12, and second in the Central behind Minnesota.', score: '4-0', scoreNote: 'Won at Detroit', next: 'Next: at New York Rangers — Sat, 5 p.m. MT' },
         { team: 'Denver Nuggets', logo: '/logos/nuggets.png', record: '11-9', latest: 'A third straight loss, this one to a shorthanded Philadelphia team missing its stars; Tyrese Maxey and VJ Edgecombe scored 26 apiece for the 76ers, and Jamal Murray passed 12,000 career points in the loss.', score: '103-119', scoreNote: 'Lost at Philadelphia', next: 'Next: vs. Sacramento — Sun, 7 p.m. MT' },
         { team: 'Colorado Rockies', logo: '/logos/rockies.png', record: 'Offseason', latest: 'The rotation rebuild landed just before the Dec. 1 lockout froze transactions: Luis Castillo and Davis Martin acquired from the White Sox, David Peterson (two years, $32 million) and Patrick Sandoval (three years, $42 million) signed — $74 million after a major league-worst 6.28 rotation ERA and a fourth straight 100-loss season.', score: '', scoreNote: '', next: '' },
@@ -4241,12 +4241,12 @@ const SPORTS_SCOREBOARD = {
       label: 'College Men',
       rows: [
         { team: 'Colorado Buffaloes Football', logo: '/logos/cu.png', record: '5-7', latest: 'Closed the season Saturday behind 306 rushing yards, finishing 5-7 (3-6 in the Big 12). Athletic director Fernando Lovo said Monday that Deion Sanders returns in 2027.', score: '47-28', scoreNote: 'Beat UCF', next: '' },
-        { team: 'Colorado State Rams Football', logo: '/logos/csu.png', record: '3-9', latest: 'Jim Mora fired for cause on Dec. 1 after one 3-9 season — the university cited a pattern of intimidating and demeaning conduct, and the for-cause firing avoids a buyout of roughly $8 million. Athletic director John Weber was fired on Dec. 2; Kyle Krantz and Colton Bosnos co-lead the program during the search.', score: '', scoreNote: '', next: '' },
+        { team: 'Colorado State Rams Football', logo: '/logos/csu.png', record: '3-9', latest: 'Fired coach Jim Mora sued CSU and Chancellor Tony Frank on Dec. 4, seeking more than $50 million and calling his Dec. 1 for-cause firing a sham investigation meant to avoid his roughly $8 million buyout. Mora was fired after one 3-9 season — the university cited a pattern of intimidating and demeaning conduct. Athletic director John Weber, fired on Dec. 2, has also sued; Kyle Krantz and Colton Bosnos co-lead the program during the search.', score: '', scoreNote: '', next: '' },
         { team: 'Air Force Falcons Football', logo: '/logos/af.png', record: '9-3', latest: 'The state\u2019s best mark at 9-3 (5-3 Mountain West); a four-game win streak ended Friday at New Mexico. A bowl assignment is still to come.', score: '19-42', scoreNote: 'Lost at New Mexico', next: 'Next: bowl assignment pending' },
-        { team: 'Denver Pioneers Hockey', logo: '/logos/du.png', record: '10-4-2', latest: 'Ranked No. 7 in the nation and unbeaten in regulation in 12 straight, after a weekend split at Boston University — a 5-3 win Friday and the overtime loss Saturday.', score: '2-3 OT', scoreNote: 'Lost at Boston U.', next: 'Next: vs. North Dakota — Fri & Sat' },
-        { team: 'Colorado College Hockey', logo: '/logos/cc.png', record: '8-7-1', latest: 'Ranked No. 20 in the USA Hockey poll. The Tigers are on the road this weekend while Denver hosts North Dakota.', score: '', scoreNote: '', next: 'Next: at Arizona State — Fri & Sat' },
-        { team: 'Colorado Buffaloes Basketball', logo: '/logos/cu.png', record: '4-4', latest: 'A rout of the Miners in Boulder on Tuesday night. Saturday brings the rivalry game — Colorado State won last season\u2019s meeting 91-86 in Fort Collins.', score: '88-56', scoreNote: 'Beat UTEP', next: 'Next: vs. Colorado State — Sat, Boulder' },
-        { team: 'Colorado State Rams Basketball', logo: '/logos/csu.png', record: '6-3', latest: 'A second straight win on Tuesday night, and the Rams hold the rivalry\u2019s most recent word — a 91-86 win over CU in Fort Collins last season.', score: '95-74', scoreNote: 'Beat UT Arlington', next: 'Next: at Colorado — Sat, Boulder' },
+        { team: 'Denver Pioneers Hockey', logo: '/logos/du.png', record: '10-5-2', latest: 'Ranked No. 7, the Pioneers let a 2-0 lead slip Friday night at Magness Arena — Kyle Chyzowski scored both Denver goals, but No. 8 North Dakota rallied with two third-period goals and won on Will Zellers\u2019 power-play goal in overtime. The series finale is Saturday, Denver\u2019s final home game of 2026.', score: '2-3 OT', scoreNote: 'Lost to North Dakota', next: 'Next: vs. North Dakota — Sat, 6 p.m. MT' },
+        { team: 'Colorado College Hockey', logo: '/logos/cc.png', record: '9-7-1', latest: 'Ranked No. 20, the Tigers opened the inaugural Ed Robson Cup series with a 5-3 win at Arizona State on Friday, with Max Burkholder scoring twice; one point Saturday wins CC the Cup.', score: '5-3', scoreNote: 'Won at Arizona State', next: 'Next: at Arizona State — Sat, 5 p.m. MT' },
+        { team: 'Colorado Buffaloes Basketball', logo: '/logos/cu.png', record: '4-4', latest: 'A rout of the Miners in Boulder on Tuesday night. Saturday brings the rivalry game — Colorado State won last season\u2019s meeting 91-86 in Fort Collins.', score: '88-56', scoreNote: 'Beat UTEP', next: 'Next: vs. Colorado State — Sat, 8 p.m. MT' },
+        { team: 'Colorado State Rams Basketball', logo: '/logos/csu.png', record: '6-3', latest: 'A second straight win on Tuesday night, and the Rams hold the rivalry\u2019s most recent word — a 91-86 win over CU in Fort Collins last season.', score: '95-74', scoreNote: 'Beat UT Arlington', next: 'Next: at Colorado — Sat, 8 p.m. MT' },
       ],
     },
     {
@@ -4500,19 +4500,19 @@ const SPORTS_LEADERBOARDS = [
     title: 'Colorado Rodeo Roundup',
     theme: 'rodeo',
     sub: 'NFR World Standings · Las Vegas, Dec 3–12',
-    intro: 'The Wrangler National Finals Rodeo is under way at the Thomas & Mack Center in Las Vegas — ten go-rounds over ten nights, Dec 3–12, where the world championships are settled. Round 1 went Thursday night, and Hayden\u2019s Keenan Hayes shared the bareback win at 88 points. Five Coloradans made the field of 15 in their events, led by Ignacio bull rider Luke Mackey and Hayes, the 2023 bareback champion; Ordway\u2019s Waitley Sharon is the saddle bronc field\u2019s only rookie. Every dollar won in Las Vegas counts toward the world standings, so the table below can reshuffle nightly — the titles are decided on the final night, Saturday, Dec 12.',
+    intro: 'The Wrangler National Finals Rodeo is under way at the Thomas & Mack Center in Las Vegas — ten go-rounds over ten nights, Dec 3–12, where the world championships are settled. Through two rounds, Ignacio bull rider Luke Mackey has climbed to third in the world after a fourth-place ride Friday night, and Hayden\u2019s Keenan Hayes — who shared the Round 1 bareback win at 88 points — stands third in the bareback average. Five Coloradans made the field of 15 in their events, led by Mackey and Hayes, the 2023 bareback champion; Ordway\u2019s Waitley Sharon is the saddle bronc field\u2019s only rookie. Every dollar won in Las Vegas counts toward the world standings, so the table below can reshuffle nightly — the titles are decided on the final night, Saturday, Dec 12.',
     foot: '',
     groups: [
       {
         label: '',
         rows: [
-          { tag: '4', name: 'Luke Mackey — Ignacio', note: 'Bull Riding', fig: '$296,358' },
-          { tag: '4', name: 'Keenan Hayes — Hayden', note: 'Bareback Riding · 2023 world champion · shared the Round 1 win (88 points)', fig: '$240,116' },
+          { tag: '3', name: 'Luke Mackey — Ignacio', note: 'Bull Riding · fourth in Round 2 (84.75 points) · second in the NFR average', fig: '$319,539' },
+          { tag: '4', name: 'Keenan Hayes — Hayden', note: 'Bareback Riding · 2023 world champion · shared the Round 1 win (88 points) · third in the NFR average', fig: '$244,593' },
           { tag: '11', name: 'Waitley Sharon — Ordway', note: 'Saddle Bronc Riding · the event\u2019s only rookie', fig: '$200,947' },
-          { tag: '11', name: 'Colten Fritzlan — Rifle', note: 'Bull Riding', fig: '$184,285' },
-          { tag: '15', name: 'Trey Yates — Pueblo', note: 'Team Roping (Heeling) · fifth NFR', fig: '$133,489' },
+          { tag: '13', name: 'Colten Fritzlan — Rifle', note: 'Bull Riding', fig: '$184,285' },
+          { tag: '15', name: 'Trey Yates — Pueblo', note: 'Team Roping (Heeling) · fifth NFR', fig: '$133,497' },
         ],
-        foot: 'Standings after Round 1 · Dec 3 (PRCA figures include the $10,000 NFR qualifier bonus)',
+        foot: 'Standings after Round 2 · Dec 4 (PRCA figures include the $10,000 NFR qualifier bonus)',
       },
       {
         label: 'Upcoming Events',
